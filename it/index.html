@@ -18,7 +18,7 @@ body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:linear-gradien
 b.en,span.en{display:inline-block}
 .hero{padding:30px 0 6px;text-align:center}
 .hero h1{font-size:clamp(30px,6.5vw,50px);font-weight:900;margin:0 0 4px;line-height:1.3}
-.hero h1 .hl{color:var(--cyan)}
+.hero h1 .hl{color:var(--amber)}
 .hero p{color:var(--muted);margin:0 auto;max-width:660px;font-size:17px}
 .scope{margin:18px auto 4px;max-width:760px;background:var(--card);border:1.5px solid var(--amber);border-radius:18px;padding:14px 18px;text-align:right}
 .scope b.t{color:var(--amber);font-size:18px}
@@ -31,8 +31,8 @@ b.en,span.en{display:inline-block}
 nav.tabs{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);margin:16px -16px 0;padding:10px 16px}
 nav.tabs .row{display:flex;gap:8px;flex-wrap:wrap}
 nav.tabs a{color:var(--ink);text-decoration:none;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-weight:800;font-size:14.5px;min-height:38px;display:inline-flex;align-items:center}
-nav.tabs a:hover{border-color:var(--cyan);color:var(--cyan)}
-section{margin-top:38px;scroll-margin-top:76px}
+nav.tabs a:hover{border-color:var(--amber)}
+section{margin-top:38px;scroll-margin-top:124px}
 h2.sec{font-size:clamp(23px,4.5vw,32px);font-weight:900;margin:0 0 4px;line-height:1.4}
 h2.sec .tag{color:var(--cyan);font-size:.62em;display:block}
 p.lead{color:var(--muted);margin:0 0 16px;max-width:760px}
@@ -110,25 +110,38 @@ p.lead .en-lead{display:block;direction:ltr;text-align:left;font-size:14.5px;mar
 @media(max-width:720px){nav.tabs a{padding:6px 10px;font-size:13px;min-height:34px}section{scroll-margin-top:150px}.cheat-sheet{padding:14px 10px}}
 .cheat-actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
 @media print{body *{visibility:hidden}#cheatSheet,#cheatSheet *{visibility:visible}#cheatSheet{position:absolute;inset:0;border:none}}
-.countdown{margin:22px auto 0;max-width:760px;background:var(--card);border:1.5px solid var(--amber);border-radius:20px;padding:18px 16px 16px;text-align:center}
-.countdown h2{margin:0 0 4px;font-size:clamp(20px,4.5vw,27px);font-weight:900;line-height:1.45}
+.countdown{margin:20px auto 4px;max-width:640px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;text-align:center}
+.countdown h2{margin:0 0 4px;font-size:19px;font-weight:900;line-height:1.5}
 .countdown h2 .hl{color:var(--amber)}
 .countdown .sub{color:var(--muted);font-weight:700;margin:0 0 14px;font-size:15px}
 .cd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;direction:ltr}
 .cd-unit{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px 4px 10px}
-.cd-unit b{display:block;font-size:clamp(30px,7vw,46px);font-weight:900;color:var(--cyan);line-height:1.15;font-variant-numeric:tabular-nums;font-family:'IBM Plex Mono',monospace}
+.cd-unit b{display:block;font-size:clamp(24px,6vw,38px);font-weight:900;color:var(--cyan);line-height:1.15;font-variant-numeric:tabular-nums;font-family:'IBM Plex Mono',monospace}
 .cd-unit span{color:var(--muted);font-size:14px;font-weight:800}
 .cd-done{display:none;font-size:clamp(22px,5vw,32px);font-weight:900;color:var(--amber);padding:14px 0 6px;line-height:1.5}
 .countdown.finished .cd-grid{display:none}
 .countdown.finished .cd-done{display:block}
 @media(max-width:480px){.cd-grid{gap:7px}.cd-unit{padding:10px 2px 8px;border-radius:13px}}
+h2.sec .en-tag{color:var(--cyan);font-size:.58em;font-weight:800;direction:ltr;display:inline-block}
+.lec{margin-top:36px;scroll-margin-top:124px}
+.lec-head{display:flex;gap:14px;align-items:center;margin-bottom:6px}
+.lec-num{flex:0 0 auto;min-width:52px;height:52px;padding:0 10px;border-radius:16px;background:var(--amber);color:#1a1200;font-size:22px;font-weight:900;display:flex;align-items:center;justify-content:center;direction:ltr}
+.lec-head h3{margin:0;font-size:clamp(19px,4vw,24px);font-weight:900;line-height:1.45}
+.lec-sub{color:var(--muted);margin:0;font-size:14px;font-weight:700}
+.lec-sub .en{color:var(--cyan)}
+.lec-chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.lec-chips a{color:var(--ink);text-decoration:none;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-weight:800;font-size:14.5px;min-height:40px;display:inline-flex;align-items:center}
+.lec-chips a:hover{border-color:var(--amber)}
 </style>
 </head>
 <body>
 <div class="wrap">
+<header class="hero">
+  <h1><span class="en">IT101</span> مصطفي — <span class="hl">شرح وتلخيص وكويزات</span><span class="en" style="display:block;font-size:.42em;color:var(--muted);margin-top:6px">IT101 Mostafa — Explanation, Summary &amp; Quizzes</span></h1>
+  <p>شرح المحاضرات بالعامية، ملخص المادة الكامل، ورقة غش للمراجعة السريعة، مفكّك سؤال المادة، وكويزات تفاعلية بالإنجليزي زي الامتحان — كل حاجة بالإنجليزي والعربي مع بعض في لينك واحد.<span class="en-lead" style="display:block;direction:ltr;text-align:center;font-size:14.5px;margin-top:6px;color:var(--cyan);font-weight:700">Lecture explanations, the complete summary, a last-minute cheat sheet, the question decoder, and interactive English quizzes — everything in English + Arabic in one link.</span></p>
 <div class="countdown" id="examCountdown" role="timer" aria-label="IT exam countdown — العد التنازلي لامتحان الـ IT">
-  <h2><span class="en">IT Exam</span> — امتحان الـ <span class="en">IT</span> — <span class="hl">Monday 11/1, 1:30 PM • الاتنين 11/1 الساعة 1:30 ظهرًا</span></h2>
-  <p class="sub"><span class="en">Time left until the exam</span> • فاضل على الامتحان:</p>
+  <h2>⏳ فاضل على امتحان الـ <span class="en">IT</span> <span class="en" style="color:var(--cyan);font-size:.78em">• Time Left Until the IT Exam</span></h2>
+  <p class="sub">الاتنين 11/1 الساعة 1:30 ظهرًا بتوقيت القاهرة • <span class="en">Monday 11/1, 1:30 PM (Cairo time)</span></p>
   <div class="cd-grid" aria-hidden="true">
     <div class="cd-unit"><b id="cdDays">–</b><span><span class="en">Days</span> • يوم</span></div>
     <div class="cd-unit"><b id="cdHours">–</b><span><span class="en">Hours</span> • ساعة</span></div>
@@ -137,9 +150,6 @@ p.lead .en-lead{display:block;direction:ltr;text-align:left;font-size:14.5px;mar
   </div>
   <div class="cd-done"><span class="en">The exam has started — good luck, Mostafa</span><br>الامتحان بدأ — بالتوفيق يا مصطفي</div>
 </div>
-<header class="hero">
-  <h1><span class="en">IT101</span> مصطفي — <span class="hl">شرح وتلخيص وكويزات</span><span class="en" style="display:block;font-size:.42em;color:var(--muted);margin-top:6px">IT101 Mostafa — Explanation, Summary &amp; Quizzes</span></h1>
-  <p>ركنا الإلكترونكس وبدأنا الـ IT. شرح بالعامية من المحاضرات نفسها، كل مصطلح إنجليزي جنبه معناه، وكل قاعدة جنبها مثال محلول خطوة خطوة، وكويزات بالإنجليزي زي صياغة الامتحان.<span class="en-lead" style="display:block;direction:ltr;text-align:center;font-size:14.5px;margin-top:6px;color:var(--cyan);font-weight:700">Everything here is in English + Arabic: every English term sits next to its Arabic meaning, with a worked example and exam-style quizzes.</span></p>
   <div class="scope">
     <b class="t"><span class="en">Exact scope</span> — التحديد بالظبط — ده اللي في الصفحة بس:</b>
     <ul>
@@ -157,17 +167,23 @@ p.lead .en-lead{display:block;direction:ltr;text-align:left;font-size:14.5px;mar
   </div>
 </header>
 <nav class="tabs"><div class="row">
-  <a href="#lec123"><span class="en">Lectures 1–3</span> • ليكتشر 1–3</a>
-  <a href="#gates"><span class="en">Logic Gates</span> • البوابات المنطقية</a>
-  <a href="#lec456"><span class="en">Lectures 4–6</span> • ليكتشر 4–6</a>
-  <a href="#lec810"><span class="en">Lectures 8–10</span> • ليكتشر 8–10</a>
-  <a href="#cheat"><span class="en">Summary</span> • الملخص</a>
-  <a href="#cheatsheet"><span class="en">Cheat Sheet</span> • ورقة الغش</a>
-  <a href="#decoder"><span class="en">Question Decoder</span> • مفكّك سؤال المادة</a>
-  <a href="#quiz"><span class="en">Quizzes</span> • الكويزات</a>
+  <a href="#lectures">📚 الشرح • <span class="en">Lectures</span></a>
+  <a href="#summary">🧮 الملخص الكامل • <span class="en">Summary</span></a>
+  <a href="#cheat">📄 ورقة الغش • <span class="en">Cheat Sheet</span></a>
+  <a href="#decoder">🔍 مفكّك السؤال • <span class="en">Decoder</span></a>
+  <a href="#quiz">🎯 <span class="en">Quizzes</span> • الكويزات</a>
 </div></nav>
-<section id="lec123">
-  <h2 class="sec"><span class="tag">Lectures 1, 2 &amp; 3 — Introduction, Hardware &amp; Software</span>المقدمة والهاردوير والسوفتوير</h2>
+<section id="lectures">
+  <h2 class="sec">📚 شرح المحاضرات <span class="en-tag">Lecture Explanations</span></h2>
+  <p class="lead">محاضرات <span class="en">IT101</span> على التحديد بس، مشروحة بالعامية محاضرة محاضرة، وكل مصطلح إنجليزي جنبه معناه وكل قاعدة جنبها مثال محلول خطوة خطوة.<span class="en-lead">IT101 lectures explained one by one, exactly on scope — every English term next to its Arabic meaning, with a worked example for every rule.</span></p>
+  <div class="lec-chips">
+    <a href="#lec123">ليكتشر 1–3 • <span class="en">Lectures 1–3</span></a>
+    <a href="#gates">البوابات المنطقية • <span class="en">Logic Gates</span></a>
+    <a href="#lec456">ليكتشر 4–6 • <span class="en">Lectures 4–6</span></a>
+    <a href="#lec810">ليكتشر 8–10 (أول 5 صفحات) • <span class="en">Lectures 8–10</span></a>
+  </div>
+<article class="lec" id="lec123">
+  <div class="lec-head"><span class="lec-num">1–3</span><div><h3>ليكتشر 1 و2 و3: المقدمة والهاردوير والسوفتوير</h3><p class="lec-sub"><span class="en">Lectures 1, 2 &amp; 3 — Introduction, Hardware &amp; Software</span></p></div></div>
   <p class="lead">الجزء ده تعريفات ومقارنات. الفكرة كلها: الكمبيوتر بياخد بيانات، يعالجها، يطلّع معلومات، ويخزّنها. وكل قطعة وكل برنامج ليهم وظيفة واحدة واضحة — لو فهمت الوظيفة، التعريف هيتحفظ لوحده.<span class="en-lead">Definitions and comparisons: a computer takes data, processes it, outputs information, and stores it. Learn each part's function and the definition follows.</span></p>
 
   <div class="card">
@@ -422,9 +438,9 @@ p.lead .en-lead{display:block;direction:ltr;text-align:left;font-size:14.5px;mar
       </ul>
     </div>
   </div>
-</section>
-<section id="gates">
-  <h2 class="sec"><span class="tag">Lecture 3 — Logic Gates</span>البوابات المنطقية وجداول الحقيقة</h2>
+</article>
+<article class="lec" id="gates">
+  <div class="lec-head"><span class="lec-num">3</span><div><h3>ليكتشر 3: البوابات المنطقية وجداول الحقيقة</h3><p class="lec-sub"><span class="en">Lecture 3 — Logic Gates &amp; Truth Tables</span></p></div></div>
   <p class="lead">الهاردوير في الأساس دوائر، والدوائر متكونة من بوابات منطقية رقمية كتير، والبوابات متكونة من ترانزستورات. البوابة بتاخد مدخل أو اتنين (0 أو 1) وتطلّع مخرج واحد. عشان تفهمها لازم جبر بوليان الأول — وهو أبسط مما تتخيل.<span class="en-lead">Hardware is circuits, circuits are logic gates, and gates are made of transistors. Each gate takes 0/1 inputs and gives one output — Boolean algebra first.</span></p>
 
   <div class="card">
@@ -504,9 +520,9 @@ p.lead .en-lead{display:block;direction:ltr;text-align:left;font-size:14.5px;mar
       <p style="margin:0">المعادلة الطويلة اختصرت لـ <span class="en">F = x + x'y'z</span>، ودي اللي بتترسم دائرة. الفكرة اللي تحفظها: <span class="kw">z' + z = 1</span> و<span class="kw">y' + y = 1</span> هما مفتاح كل تبسيط.</p>
     </div>
   </div>
-</section>
-<section id="lec456">
-  <h2 class="sec"><span class="tag">Lecture 4 &amp; 5 &amp; 6 — Problem Solving</span>حل المشكلات: خوارزميات وفلوتشارت</h2>
+</article>
+<article class="lec" id="lec456">
+  <div class="lec-head"><span class="lec-num">4–6</span><div><h3>ليكتشر 4 و5 و6: حل المشكلات — خوارزميات وفلوتشارت</h3><p class="lec-sub"><span class="en">Lecture 4 &amp; 5 &amp; 6 — Problem Solving</span></p></div></div>
   <p class="lead">الجزء ده هو اللي انت شاطر فيه من الفلوتشارت. الفكرة: الكمبيوتر ميعرفش يعمل غير اللي المبرمج يقوله، فالمبرمج لازم يعرف يحل المشكلة الأول على الورق، وبعدين يترجم الحل لكود.<span class="en-lead">The computer only does what the programmer says, so solve the problem on paper first, then translate the solution into code.</span></p>
 
   <div class="card">
@@ -746,9 +762,9 @@ Step 5: Print x1, x2</pre>
     </div>
     <p>وأمثلة المحاضرة التانية بنفس الروح: فلوتشارت يقرأ رقمين ويحسب مجموعهم، وفلوتشارت يقرأ تلات أرقام ويلاقي الأكبر، ووصف عملية غسل الإيدين كخوارزمية من الحياة اليومية.</p>
   </div>
-</section>
-<section id="lec810">
-  <h2 class="sec"><span class="tag">Lectures 8, 9 &amp; 10 — Introduction to C (First 5 Pages Only)</span>لغة C — أول 5 صفحات بس</h2>
+</article>
+<article class="lec" id="lec810">
+  <div class="lec-head"><span class="lec-num">8–10</span><div><h3>ليكتشر 8 و9 و10: لغة C — أول 5 صفحات بس</h3><p class="lec-sub"><span class="en">Lectures 8, 9 &amp; 10 — Introduction to C (First 5 Pages Only)</span></p></div></div>
   <p class="lead">التحديد من الجزء ده صغير جدًا: أول 5 صفحات بس، وهي مقدمة تعريفية بلغة C. تلات أفكار بس: إيه هي C، وليه نتعلمها، والفرق بينها وبين C++. الباقي بره التحديد تمامًا.<span class="en-lead">Only the first 5 pages: what C is, why learn it, and C vs C++. Everything else is out of scope.</span></p>
   <div class="grid2">
     <div class="card">
@@ -784,10 +800,11 @@ Step 5: Print x1, x2</pre>
     </table></div>
     <div class="ex"><b class="t"><span class="en">Answer Rule:</span> قاعدة الحل:</b> أي سؤال فيه كلمة <span class="kw">classes and objects</span> إجابته <span class="en">C++</span> على طول. وأي سؤال عن <span class="kw">1972 / Dennis Ritchie / UNIX</span> إجابته <span class="en">C</span>.</div>
   </div>
+</article>
 </section>
 
-<section id="cheat">
-  <h2 class="sec"><span class="tag">Summary — The Whole Scope on One Page</span>الملخص — كل التحديد في صفحة واحدة</h2>
+<section id="summary">
+  <h2 class="sec">🧮 ملخص المادة الكامل <span class="en-tag">Complete Summary — The Whole Scope on One Page</span></h2>
   <p class="lead">دي ورقة المراجعة السريعة قبل الامتحان. كل سطر فيها سؤال محتمل.<span class="en-lead">Your quick revision sheet before the exam — every line is a possible question.</span></p>
   <div class="card">
     <h3>ليكتشر 1–3 في سطور <span class="en">Lectures 1–3 in Lines</span></h3>
@@ -840,8 +857,8 @@ Step 5: Print x1, x2</pre>
   </div>
 </section>
 
-<section id="cheatsheet">
-  <h2 class="sec"><span class="tag">Cheat Sheet — One Concentrated Page</span>ورقة الغش — صفحة واحدة مركزة</h2>
+<section id="cheat">
+  <h2 class="sec">📄 ورقة الغش — مراجعة آخر لحظة <span class="en-tag">Cheat Sheet — Last-Minute Review</span></h2>
   <p class="lead">دي غير الملخص اللي فوق: أهم التعريفات والجداول والقوانين بس، على التحديد بالظبط، بالإنجليزي والعربي مع بعض. نزّلها لوحدها وخليها قدامك ليلة الامتحان.<span class="en-lead">Separate from the summary above: only the key definitions, tables, and rules, exactly on scope, in English + Arabic. Download it on its own for exam night.</span></p>
   <div class="cheat-actions">
     <button class="btn primary" id="downloadCheat" type="button"><span class="en">Download Cheat Sheet</span> • نزّل ورقة الغش</button>
@@ -890,7 +907,7 @@ Step 5: Print x1, x2</pre>
   </div>
 </section>
 <section id="decoder">
-  <h2 class="sec"><span class="tag">Question Decoder — Before the Quizzes</span>مفكّك سؤال المادة — قبل الكويزات</h2>
+  <h2 class="sec">🔍 مفكّك سؤال المادة <span class="en-tag">Question Decoder — Before the Quizzes</span></h2>
   <p class="lead">الكلمة الإنجليزي اللي تشوفها في السؤال: معناها وتعمل إيه، على التحديد بس. امتحان الـ IT اختياري بالإنجليزي، وأغلب الأسئلة تعريفات ومقارنات — متترجمش السؤال كله، دوّر على الكلمة المفتاحية وهي هتدلّك على الإجابة. خلي القسم ده قدامك وانت بتحل الكويزات اللي تحت.<span class="en-lead">The English keyword you see in the question: its meaning and what to do. Keep this section open while you solve the quizzes below.</span></p>
   <div class="card">
     <h3>ابدأ من هنا: ليكتشر 4 لحد 6 — حل المشكلات <span class="en">Start Here: Lectures 4–6 — Problem Solving</span></h3>
@@ -968,7 +985,7 @@ Step 5: Print x1, x2</pre>
   </div>
 </section>
 <section id="quiz">
-  <h2 class="sec"><span class="tag">Interactive Quiz — In English, Like the Exam</span>الكويزات — بالإنجليزي زي الامتحان</h2>
+  <h2 class="sec">🎯 الكويزات التفاعلية <span class="en-tag">Interactive Quizzes — In English, Like the Exam</span></h2>
   <p class="lead">الأسئلة من محتوى المحاضرات نفسها وبنفس صياغتها، وتحت كل سؤال ترجمته بالعربي. اختار إجابة وهتعرف فورًا صح ولا غلط وليه. الكلمة المفتاحية في الشرح مظللة — دي اللي تدوّر عليها في الامتحان.<span class="en-lead">Questions from the lectures themselves, with an Arabic translation under each one. Pick an answer and see instantly if it is right, and why.</span></p>
   <div class="filters" id="filters">
     <button type="button" data-f="all" class="on"><span class="en">All Questions</span> • كل الأسئلة</button>
