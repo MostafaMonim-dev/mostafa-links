@@ -1,0 +1,1246 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>IT101 Mostafa — Explanation, Summary &amp; Quizzes | IT مصطفي — شرح وتلخيص وكويزات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a1120;--bg2:#0e1a30;--card:#121f3a;--card2:#182a4d;--ink:#eef3ff;--muted:#a3b4d4;--line:#273c63;--amber:#ffb020;--cyan:#22d3ee;--green:#34d399;--red:#fb7185;--chip:#1b2c4d}
+@media (prefers-color-scheme:light){:root{--bg:#eef2f9;--bg2:#e0e9f6;--card:#fff;--card2:#f2f6fd;--ink:#12203c;--muted:#52678c;--line:#cbd9ef;--amber:#b45309;--cyan:#0284c7;--green:#047857;--red:#e11d48;--chip:#e5edfa}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--ink);line-height:1.8;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px 70px}
+.en{direction:ltr;text-align:left;font-family:'IBM Plex Mono',monospace}
+b.en,span.en{display:inline-block}
+.hero{padding:30px 0 6px;text-align:center}
+.hero h1{font-size:clamp(30px,6.5vw,50px);font-weight:900;margin:0 0 4px;line-height:1.3}
+.hero h1 .hl{color:var(--cyan)}
+.hero p{color:var(--muted);margin:0 auto;max-width:660px;font-size:17px}
+.scope{margin:18px auto 4px;max-width:760px;background:var(--card);border:1.5px solid var(--amber);border-radius:18px;padding:14px 18px;text-align:right}
+.scope b.t{color:var(--amber);font-size:18px}
+.scope ul{margin:6px 0 0;padding-inline-start:22px}
+.scope .out{color:var(--red);font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 4px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center}
+.stat b{display:block;font-size:26px;font-weight:900;color:var(--amber);line-height:1.25}
+.stat span{color:var(--muted);font-size:13px;font-weight:700}
+nav.tabs{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);margin:16px -16px 0;padding:10px 16px}
+nav.tabs .row{display:flex;gap:8px;flex-wrap:wrap}
+nav.tabs a{color:var(--ink);text-decoration:none;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-weight:800;font-size:14.5px;min-height:38px;display:inline-flex;align-items:center}
+nav.tabs a:hover{border-color:var(--cyan);color:var(--cyan)}
+section{margin-top:38px;scroll-margin-top:76px}
+h2.sec{font-size:clamp(23px,4.5vw,32px);font-weight:900;margin:0 0 4px;line-height:1.4}
+h2.sec .tag{color:var(--cyan);font-size:.62em;display:block}
+p.lead{color:var(--muted);margin:0 0 16px;max-width:760px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:14px 0}
+.card h3{margin:0 0 8px;font-size:20px;font-weight:900}
+.card h3 .en{color:var(--cyan);font-size:17px}
+.card p{margin:6px 0}
+.card ul{margin:6px 0;padding-inline-start:22px}
+.term{background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:0 8px;font-weight:800;overflow-wrap:anywhere}
+.term .en{color:var(--cyan)}
+.kw{color:var(--amber);font-weight:900}
+.ex{background:var(--card2);border:1px dashed var(--cyan);border-radius:14px;padding:12px 16px;margin:12px 0}
+.ex b.t{color:var(--cyan)}
+.ex ol{margin:6px 0;padding-inline-start:22px}
+.warn{background:color-mix(in srgb,var(--red) 12%,transparent);border:1px solid var(--red);border-radius:14px;padding:10px 16px;margin:12px 0}
+.warn b{color:var(--red)}
+#decoder .kwtab td.en{width:36%;color:var(--cyan);font-weight:700;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:right;vertical-align:top}
+th{background:var(--chip);font-weight:900}
+td.c,th.c{text-align:center}
+.tblwrap{overflow-x:auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid2 .card{margin:0}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:14px 0;direction:ltr}
+.flow .step{background:var(--chip);border:1.5px solid var(--cyan);border-radius:14px;padding:8px 14px;text-align:center;font-weight:800;line-height:1.45}
+.flow .step small{display:block;color:var(--muted);font-weight:700}
+.flow .arr{color:var(--amber);font-weight:900;font-size:20px}
+pre.code{background:#0a1428;color:#d7e6ff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;overflow-x:auto;line-height:1.65;font-size:14.5px;margin:12px 0;font-family:'IBM Plex Mono',monospace;direction:ltr;text-align:left}
+.sim{text-align:center}
+.gates{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.gates button,.toggle,.btn{font-family:inherit;font-weight:900;cursor:pointer;border-radius:999px;border:1.5px solid var(--line);background:var(--chip);color:var(--ink);padding:8px 18px;font-size:15px;min-height:42px}
+.gates button.on{border-color:var(--amber);color:var(--amber)}
+.simrow{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;margin:14px 0;direction:ltr}
+.toggle{width:74px;height:74px;border-radius:20px;font-size:26px}
+.toggle small{display:block;font-size:12px;color:var(--muted)}
+.toggle.v1{border-color:var(--green);color:var(--green)}
+.outbox{width:96px;height:96px;border-radius:24px;border:2px solid var(--cyan);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:38px;font-weight:900;color:var(--cyan);background:var(--card2)}
+.outbox small{font-size:12px;color:var(--muted)}
+.simnote{color:var(--muted);font-weight:700}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.filters button{font-family:inherit;font-weight:900;cursor:pointer;border-radius:999px;border:1.5px solid var(--line);background:var(--chip);color:var(--ink);padding:8px 16px;font-size:14.5px;min-height:42px}
+.filters button.on{border-color:var(--amber);color:var(--amber)}
+.qmeta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--muted);font-weight:800;font-size:14.5px}
+.qbar{height:10px;background:var(--chip);border-radius:999px;overflow:hidden;margin:8px 0 16px}
+.qbar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--amber));width:0;transition:width .3s}
+.qq{font-size:19px;font-weight:800;direction:ltr;text-align:left;font-family:'IBM Plex Mono',monospace;line-height:1.6}
+.qar{color:var(--muted);margin:4px 0 14px}
+.opts{display:grid;gap:10px}
+.opts button{font-family:'IBM Plex Mono',monospace;direction:ltr;text-align:left;cursor:pointer;background:var(--card2);border:1.5px solid var(--line);color:var(--ink);border-radius:14px;padding:13px 16px;font-size:16px;font-weight:600;min-height:50px;line-height:1.55}
+.opts button:hover{border-color:var(--cyan)}
+.opts button.right{border-color:var(--green);background:color-mix(in srgb,var(--green) 16%,transparent)}
+.opts button.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 14%,transparent)}
+.opts button:disabled{cursor:default}
+.explain{display:none;margin-top:14px;background:var(--card2);border:1px dashed var(--amber);border-radius:14px;padding:12px 16px}
+.explain.show{display:block}
+.explain b{color:var(--amber)}
+.qnav{display:flex;gap:10px;justify-content:space-between;margin-top:16px;flex-wrap:wrap}
+.btn.primary{background:var(--amber);color:#1a1200;border-color:var(--amber)}
+.btn:disabled{opacity:.45;cursor:default}
+.scorebig{font-size:44px;font-weight:900;color:var(--amber);text-align:center;line-height:1.3}
+footer{margin-top:50px;text-align:center;color:var(--muted);font-weight:700}
+@media(max-width:720px){table{font-size:13.5px}th,td{padding:6px 7px;overflow-wrap:anywhere}pre.code{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}.card{padding:16px 14px}.qq{font-size:17px}}
+body{overflow-x:hidden}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.qbar i{transition:none}}
+.en-gloss{direction:ltr;text-align:left;color:var(--muted);font-size:14.5px;font-weight:700;margin:2px 0 10px;line-height:1.65}
+.en-gloss b{color:var(--cyan)}
+p.lead .en-lead{display:block;direction:ltr;text-align:left;font-size:14.5px;margin-top:5px;color:var(--cyan);font-weight:700}
+.cheat-sheet{border:2px solid var(--amber);border-radius:20px;background:var(--card);padding:18px}
+.cheat-sheet h3{margin:14px 0 6px;font-size:18px}
+.cheat-sheet h3:first-of-type{margin-top:4px}
+.cheat-sheet table{font-size:14px;margin:6px 0}
+.cheat-sheet td:first-child,.cheat-sheet th:first-child{width:30%}
+@media(max-width:720px){nav.tabs a{padding:6px 10px;font-size:13px;min-height:34px}section{scroll-margin-top:150px}.cheat-sheet{padding:14px 10px}}
+.cheat-actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+@media print{body *{visibility:hidden}#cheatSheet,#cheatSheet *{visibility:visible}#cheatSheet{position:absolute;inset:0;border:none}}
+.countdown{margin:22px auto 0;max-width:760px;background:var(--card);border:1.5px solid var(--amber);border-radius:20px;padding:18px 16px 16px;text-align:center}
+.countdown h2{margin:0 0 4px;font-size:clamp(20px,4.5vw,27px);font-weight:900;line-height:1.45}
+.countdown h2 .hl{color:var(--amber)}
+.countdown .sub{color:var(--muted);font-weight:700;margin:0 0 14px;font-size:15px}
+.cd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;direction:ltr}
+.cd-unit{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px 4px 10px}
+.cd-unit b{display:block;font-size:clamp(30px,7vw,46px);font-weight:900;color:var(--cyan);line-height:1.15;font-variant-numeric:tabular-nums;font-family:'IBM Plex Mono',monospace}
+.cd-unit span{color:var(--muted);font-size:14px;font-weight:800}
+.cd-done{display:none;font-size:clamp(22px,5vw,32px);font-weight:900;color:var(--amber);padding:14px 0 6px;line-height:1.5}
+.countdown.finished .cd-grid{display:none}
+.countdown.finished .cd-done{display:block}
+@media(max-width:480px){.cd-grid{gap:7px}.cd-unit{padding:10px 2px 8px;border-radius:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="countdown" id="examCountdown" role="timer" aria-label="IT exam countdown — العد التنازلي لامتحان الـ IT">
+  <h2><span class="en">IT Exam</span> — امتحان الـ <span class="en">IT</span> — <span class="hl">Monday 11/1, 1:30 PM • الاتنين 11/1 الساعة 1:30 ظهرًا</span></h2>
+  <p class="sub"><span class="en">Time left until the exam</span> • فاضل على الامتحان:</p>
+  <div class="cd-grid" aria-hidden="true">
+    <div class="cd-unit"><b id="cdDays">–</b><span><span class="en">Days</span> • يوم</span></div>
+    <div class="cd-unit"><b id="cdHours">–</b><span><span class="en">Hours</span> • ساعة</span></div>
+    <div class="cd-unit"><b id="cdMins">–</b><span><span class="en">Minutes</span> • دقيقة</span></div>
+    <div class="cd-unit"><b id="cdSecs">–</b><span><span class="en">Seconds</span> • ثانية</span></div>
+  </div>
+  <div class="cd-done"><span class="en">The exam has started — good luck, Mostafa</span><br>الامتحان بدأ — بالتوفيق يا مصطفي</div>
+</div>
+<header class="hero">
+  <h1><span class="en">IT101</span> مصطفي — <span class="hl">شرح وتلخيص وكويزات</span><span class="en" style="display:block;font-size:.42em;color:var(--muted);margin-top:6px">IT101 Mostafa — Explanation, Summary &amp; Quizzes</span></h1>
+  <p>ركنا الإلكترونكس وبدأنا الـ IT. شرح بالعامية من المحاضرات نفسها، كل مصطلح إنجليزي جنبه معناه، وكل قاعدة جنبها مثال محلول خطوة خطوة، وكويزات بالإنجليزي زي صياغة الامتحان.<span class="en-lead" style="display:block;direction:ltr;text-align:center;font-size:14.5px;margin-top:6px;color:var(--cyan);font-weight:700">Everything here is in English + Arabic: every English term sits next to its Arabic meaning, with a worked example and exam-style quizzes.</span></p>
+  <div class="scope">
+    <b class="t"><span class="en">Exact scope</span> — التحديد بالظبط — ده اللي في الصفحة بس:</b>
+    <ul>
+      <li><b><span class="en">Lectures 1, 2 &amp; 3</span> — ليكتشر 1 و2 و3:</b> <span class="en">Introduction + Computer Hardware &amp; Software + Logic Gates</span></li>
+      <li><b><span class="en">Lectures 4, 5 &amp; 6</span> — ليكتشر 4 و5 و6:</b> <span class="en">Problem Solving</span> (<span class="en">Algorithms, Flowcharts &amp;</span> خوارزميات وفلوتشارت و<span class="en">Pseudocode</span>)</li>
+      <li><b><span class="en">Lectures 8, 9 &amp; 10</span> — ليكتشر 8 و9 و10:</b> <b><span class="en">first 5 pages only</span> — أول 5 صفحات بس</b> — <span class="en">Introduction to</span> مقدمة لغة <span class="en">C</span>، <span class="en">the rest is out</span> والباقي بره</li>
+      <li class="out"><span class="en">Lecture 7 is out of scope</span> — ليكتشر 7 بره التحديد خالص — مش موجودة هنا.</li>
+    </ul>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>9</b><span><span class="en">Lectures in scope</span><br>ليكتشرز في التحديد</span></div>
+    <div class="stat"><b>8</b><span><span class="en">Logic gates with truth tables</span><br>بوابات منطقية بجداولها</span></div>
+    <div class="stat"><b id="qcount">–</b><span><span class="en">English quiz questions</span><br>سؤال كويز بالإنجليزي</span></div>
+    <div class="stat"><b>5</b><span><span class="en">Pages only from 8–10</span><br>صفحات بس من 8–10</span></div>
+  </div>
+</header>
+<nav class="tabs"><div class="row">
+  <a href="#lec123"><span class="en">Lectures 1–3</span> • ليكتشر 1–3</a>
+  <a href="#gates"><span class="en">Logic Gates</span> • البوابات المنطقية</a>
+  <a href="#lec456"><span class="en">Lectures 4–6</span> • ليكتشر 4–6</a>
+  <a href="#lec810"><span class="en">Lectures 8–10</span> • ليكتشر 8–10</a>
+  <a href="#cheat"><span class="en">Summary</span> • الملخص</a>
+  <a href="#cheatsheet"><span class="en">Cheat Sheet</span> • ورقة الغش</a>
+  <a href="#decoder"><span class="en">Question Decoder</span> • مفكّك سؤال المادة</a>
+  <a href="#quiz"><span class="en">Quizzes</span> • الكويزات</a>
+</div></nav>
+<section id="lec123">
+  <h2 class="sec"><span class="tag">Lectures 1, 2 &amp; 3 — Introduction, Hardware &amp; Software</span>المقدمة والهاردوير والسوفتوير</h2>
+  <p class="lead">الجزء ده تعريفات ومقارنات. الفكرة كلها: الكمبيوتر بياخد بيانات، يعالجها، يطلّع معلومات، ويخزّنها. وكل قطعة وكل برنامج ليهم وظيفة واحدة واضحة — لو فهمت الوظيفة، التعريف هيتحفظ لوحده.<span class="en-lead">Definitions and comparisons: a computer takes data, processes it, outputs information, and stores it. Learn each part's function and the definition follows.</span></p>
+
+  <div class="card">
+    <h3>يعني إيه كمبيوتر؟ <span class="en">Computer Definition</span></h3>
+    <p class="en-gloss"><b>Computer:</b> an electronic device under the control of instructions stored in its own memory — Input, Process, Output, Storage.</p>
+    <p>التعريف اللي في المحاضرة: <span class="term"><span class="en">Electronic device</span> جهاز إلكتروني</span> شغال تحت تحكم <span class="term"><span class="en">instructions stored in its own memory</span> تعليمات متخزنة في ذاكرته</span>. يعني الكمبيوتر مش بيخترع من عنده — بينفّذ التعليمات المتخزنة فيه بالحرف.</p>
+    <p>وبيعمل 3 حاجات بالترتيب:</p>
+    <div class="flow">
+      <div class="step">Input<small>يستقبل البيانات</small></div><span class="arr">→</span>
+      <div class="step">Process<small>يعالجها</small></div><span class="arr">→</span>
+      <div class="step">Output<small>يطلّع النتيجة</small></div><span class="arr">+</span>
+      <div class="step">Storage<small>يخزّنها</small></div>
+    </div>
+    <p>ودي اسمها <span class="term"><span class="en">Information Processing Cycle</span> دورة معالجة المعلومات</span>، وبتزيد عليها <span class="term"><span class="en">Communication</span> الاتصال</span> لما يبعت ويستقبل من أجهزة تانية.</p>
+    <div class="ex"><b class="t"><span class="en">Example — Two Confused Words:</span> مثال يفرّق بين كلمتين بيتلخبطوا:</b>
+      <ul>
+        <li><span class="term"><span class="en">Data</span> بيانات</span> = حقائق خام: أرقام ورموز من غير معنى لوحدها. زي درجاتك: 40، 35، 48.</li>
+        <li><span class="term"><span class="en">Information</span> معلومات</span> = بيانات اتنظمت وبقى ليها معنى مفيد: «متوسط درجاتك 41».</li>
+      </ul>
+      <p style="margin:0">الكلمة المفتاحية: <span class="kw">organized, meaningful, and useful</span> (منظمة وليها معنى ومفيدة) = <span class="en">Information</span>. وكلمة <span class="kw">raw facts</span> (حقائق خام) = <span class="en">Data</span>.</p>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>أجهزة الإدخال والإخراج <span class="en">Input &amp; Output Devices</span></h3>
+    <p class="en-gloss"><b>Input / Output devices &amp; system unit:</b> what goes in, what comes out, and the box that processes it.</p>
+      <ul>
+        <li><span class="term"><span class="en">Input device</span> جهاز إدخال</span>: هاردوير بيدخّل البيانات والتعليمات — كيبورد، ماوس.</li>
+        <li><span class="term"><span class="en">Output device</span> جهاز إخراج</span>: هاردوير بيوصّل المعلومة للمستخدم — شاشة، سماعات، طابعة.</li>
+        <li><span class="term"><span class="en">System unit</span> وحدة النظام</span>: الصندوق اللي فيه المكونات الإلكترونية اللي بتعالج البيانات، واسمه التاني <span class="en">chassis</span>.</li>
+      </ul>
+      <p>جوّه الـ <span class="en">system unit</span>: البروسيسور، الذاكرة، كروت الإضافة (<span class="en">adapter cards</span>: صوت، فيديو، شبكة، مودم)، المنافذ <span class="en">ports</span>، أماكن الدرايفات <span class="en">drive bays</span>، والباور سبلاي <span class="en">power supply</span>.</p>
+    </div>
+    <div class="card">
+      <h3>الماذربورد والشريحة <span class="en">Motherboard &amp; Chip</span></h3>
+    <p class="en-gloss"><b>Motherboard (system board) &amp; chip:</b> the main board holding the CPU and memory chips.</p>
+      <ul>
+        <li><span class="term"><span class="en">Motherboard</span> اللوحة الأم</span>: اللوحة الرئيسية في الـ <span class="en">system unit</span>، عليها كروت الإضافة وشريحة البروسيسور وشرائح الذاكرة. اسمها التاني <span class="en">system board</span> — لو جت في الاختيارات هي هي.</li>
+        <li><span class="term"><span class="en">Chip</span> شريحة</span>: حتة صغيرة من مادة شبه موصلة محفور عليها دوائر متكاملة <span class="en">integrated circuits</span> فيها مسارات ميكروسكوبية بتمرر التيار.</li>
+      </ul>
+      <p>أهم حاجتين على الماذربورد: الـ <span class="en">CPU</span> والـ <span class="en">Memory</span>. دول اللي جايين دلوقتي.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>المعالج <span class="en">CPU — Central Processing Unit</span></h3>
+    <p class="en-gloss"><b>CPU:</b> the brain — Control Unit directs, ALU calculates, registers hold data temporarily.</p>
+    <p>هو «مخ» الكمبيوتر <span class="kw">brain</span>، واسمه التاني <span class="en">processor</span>. بيستقبل البيانات وينفّذ التعليمات الثنائية (<span class="en">binary instructions</span>) وبيتواصل مع أجهزة الإدخال والإخراج. جواه جزئين أساسيين، ودي مقارنة امتحان كلاسيكية:</p>
+    <div class="tblwrap"><table>
+      <tr><th><span class="en">Part</span> • الجزء</th><th><span class="en">Function</span> • وظيفته</th><th><span class="en">Keyword</span> • الكلمة المفتاحية</th></tr>
+      <tr><td class="en">Control Unit (CU)</td><td>بيوجّه وينسّق كل العمليات في الكمبيوتر — المدير</td><td class="en">directs and coordinates</td></tr>
+      <tr><td class="en">ALU — Arithmetic Logic Unit</td><td>بينفّذ العمليات الحسابية والمقارنات والمنطقية — اللي بيحسب بإيده</td><td class="en">arithmetic, comparison, logical</td></tr>
+      <tr><td class="en">Registers</td><td>أماكن تخزين مؤقتة فائقة السرعة جوّه المعالج، بتحمل البيانات والتعليمات أثناء الشغل</td><td class="en">temporary high-speed storage</td></tr>
+    </table></div>
+    <ul>
+      <li><span class="term"><span class="en">Machine cycle</span> دورة الآلة</span>: العمليات الأربع اللي الـ CPU بيعملها لكل تعليمة: يجلبها، يفكّها، ينفّذها، ويخزّن النتيجة. والمحاضرة بتسميها كمان <span class="en">fetch/execute cycle</span>: هات تعليمة، نفّذها، وكرر.</li>
+      <li><span class="term"><span class="en">Pipelining</span></span>: الـ CPU يبدأ يجلب التعليمة التانية قبل ما يخلّص دورة الأولى — زي خط إنتاج، فالمعالجة تبقى أسرع.</li>
+      <li><span class="term"><span class="en">System clock</span> ساعة النظام</span>: بتتحكم في توقيت كل العمليات بنبضات منتظمة اسمها <span class="en">ticks</span>، وكل نبضة = <span class="en">clock cycle</span>. سرعتها اسمها <span class="en">clock speed</span> وبتتقاس بالـ <span class="en">GHz</span> (الجيجاهرتز = مليار نبضة في الثانية). وسرعة البروسيسور ممكن تتقاس كمان بـ <span class="en">MIPS</span> = ملايين التعليمات في الثانية.</li>
+      <li><span class="term"><span class="en">Heat sink</span></span>: قطعة بزعانف بتبرد البروسيسور، والـ <span class="en">heat pipe</span> نسخة أصغر للابتوب.</li>
+      <li><span class="term"><span class="en">Parallel processing</span> المعالجة المتوازية</span>: استخدام أكتر من بروسيسور في نفس الوقت لتنفيذ برنامج أسرع، وبيحتاج سوفتوير خاص يقسّم المشكلة ويجمع النتائج.</li>
+    </ul>
+    <div class="ex"><b class="t"><span class="en">Example:</span> مثال:</b> فتحت آلة حاسبة وكتبت 7+5. الـ <span class="en">CU</span> وجّهت: هات الرقمين من الذاكرة وحطهم في الـ <span class="en">registers</span>. الـ <span class="en">ALU</span> جمعت فعلًا: 12. الـ <span class="en">CU</span> بعتت النتيجة للشاشة. المدير بيوجّه، والـ ALU بتحسب.</div>
+  </div>
+
+  <div class="card">
+    <h3>الذاكرة <span class="en">Memory</span> — أهم مقارنة في الجزء ده</h3>
+    <p class="en-gloss"><b>Memory:</b> RAM holds running programs and is volatile; the hard drive keeps saved files.</p>
+    <p>الـ CPU لازم يجيب تعليماته وبياناته من مكان: ده الـ <span class="en">memory</span>. أي برنامج شغال دلوقتي (قدامك أو في الخلفية) موجود في الـ <span class="en">RAM</span>، والـ CPU بياخد بياناته منها على طول.</p>
+    <div class="tblwrap"><table>
+      <tr><th><span class="en">Compare</span> • مقارنة</th><th class="en">RAM</th><th class="en">Hard Drive</th></tr>
+      <tr><td><b>الوظيفة</b></td><td>البرامج الشغالة دلوقتي</td><td>الملفات المحفوظة لما تعمل <span class="en">save</span></td></tr>
+      <tr><td><b>السرعة</b></td><td>سريعة جدًا، الوصول ليها سهل</td><td>بطيئة في الوصول</td></tr>
+      <tr><td><b>الحجم</b></td><td>4 لـ 16 جيجا تقريبًا</td><td>256 جيجا لـ 1 تيرا</td></tr>
+      <tr><td><b>قطع الكهربا</b></td><td><span class="kw">volatile</span> — كل اللي فيها بيتمسح</td><td>البيانات بتفضل</td></tr>
+    </table></div>
+    <p>عشان كده لازم تحفظ شغلك قبل ما تقفل الجهاز: الحفظ بينقل من الـ <span class="en">RAM</span> للهارد.</p>
+    <h3 style="margin-top:16px">أنواع الـ <span class="en">RAM</span> التلاتة <span class="en">The Three Types of RAM</span></h3>
+    <div class="tblwrap"><table>
+      <tr><th><span class="en">Type</span> • النوع</th><th><span class="en">How It Stores</span> • بيخزّن إزاي؟</th><th><span class="en">Key Property</span> • أهم صفة</th><th><span class="en">Used For</span> • بيستخدم في إيه؟</th></tr>
+      <tr><td class="en">DRAM</td><td>كل بت في مكثف <span class="en">capacitor</span> لوحده</td><td>محتاج <span class="kw">refresh</span> آلاف المرات في الثانية عشان البيانات متضيعش — أرخص وأكثف</td><td>الذاكرة الرئيسية</td></tr>
+      <tr><td class="en">SRAM</td><td>دوائر <span class="en">bistable latching</span></td><td><span class="kw">no refresh</span> — أسرع وأغلى من DRAM</td><td>الكاش <span class="en">cache</span> (L1, L2, L3)</td></tr>
+      <tr><td class="en">MRAM</td><td>حالات مغناطيسية <span class="en">magnetic states</span></td><td><span class="kw">non-volatile</span> — مش بيتمسح مع قطع الكهربا، استهلاك أقل، أغلى</td><td>أنظمة مدمجة وموبايلات</td></tr>
+    </table></div>
+    <p>التلاتة <span class="en">volatile</span> ما عدا <span class="en">MRAM</span>. ونسخ أسرع من <span class="en">DRAM</span> اسمها <span class="en">SDRAM</span> و<span class="en">RDRAM</span>.</p>
+    <ul>
+      <li><span class="term"><span class="en">Cache memory</span> ذاكرة الكاش</span>: بتسرّع الشغل بتخزين التعليمات والبيانات اللي بتتستخدم كتير <span class="kw">frequently used</span>. <span class="en">L1</span> مبنية جوّه البروسيسور، <span class="en">L2</span> أبطأ بس أكبر، <span class="en">L3</span> منفصلة على الماذربورد.</li>
+      <li><span class="term"><span class="en">ROM — Read-Only Memory</span></span>: شرائح بتخزّن بيانات وتعليمات دائمة، <span class="kw">nonvolatile</span> مش بتتمسح. أنواعها: <span class="en">Firmware</span> مكتوبة نهائيًا من المصنع، <span class="en">PROM</span> فاضية والمبرمج يكتب عليها مرة واحدة نهائيًا، <span class="en">EEPROM</span> ممكن تتمسح كهربائيًا ويتكتب عليها تاني.</li>
+      <li><span class="term"><span class="en">Access time</span> زمن الوصول</span>: الوقت اللي البروسيسور بياخده عشان يقرأ من الذاكرة، وبيتقاس بالنانوثانية <span class="en">nanosecond</span> = واحد من مليار من الثانية.</li>
+    </ul>
+    <div class="tblwrap"><table>
+      <tr><th><span class="en">Time Unit</span> • وحدة الزمن</th><th><span class="en">Meaning</span> • معناها</th><th><span class="en">Size Unit</span> • وحدة الحجم</th><th><span class="en">Approx. Meaning</span> • معناها التقريبي</th></tr>
+      <tr><td class="en">Millisecond</td><td>واحد من ألف من الثانية</td><td class="en">Kilobyte (KB)</td><td>ألف بايت</td></tr>
+      <tr><td class="en">Microsecond</td><td>واحد من مليون</td><td class="en">Megabyte (MB)</td><td>مليون بايت</td></tr>
+      <tr><td class="en">Nanosecond</td><td>واحد من مليار</td><td class="en">Gigabyte (GB)</td><td>مليار بايت</td></tr>
+      <tr><td class="en">Picosecond</td><td>واحد من تريليون</td><td class="en">Terabyte (TB)</td><td>تريليون بايت</td></tr>
+    </table></div>
+    <p>كل بايت في الذاكرة ليه عنوان فريد <span class="en">address</span> — زي رقم الكرسي في القطر بالظبط.</p>
+  </div>
+
+  <div class="card">
+    <h3>إزاي البيانات بتتمثل؟ <span class="en">Data Representation</span></h3>
+    <p class="en-gloss"><b>Data representation:</b> bits (0/1), a byte = 8 bits = 256 combinations, ASCII / EBCDIC / Unicode.</p>
+    <p>أغلب الكمبيوترات <span class="term"><span class="en">digital</span> رقمية</span>: بتعرف حالتين بس، شغال أو مطفي (<span class="en">on / off</span>)، وبتستخدم النظام الثنائي <span class="en">binary</span> برقمين بس: 0 و1، وكل رقم اسمه <span class="term"><span class="en">bit</span> بت</span> (اختصار <span class="en">binary digit</span>).</p>
+    <div class="ex"><b class="t"><span class="en">Worked Example — The Byte:</span> مثال محلول — البايت:</b>
+      <ol>
+        <li><span class="term"><span class="en">Byte</span> بايت</span> = 8 بت متجمعين مع بعض كوحدة واحدة.</li>
+        <li>كل بت ليه احتمالين (0 أو 1)، فعدد التركيبات = 2<sup>8</sup> = <b>256</b> تركيبة.</li>
+        <li>الـ 256 دول كفاية يمثلوا الأرقام والحروف الكبيرة والصغيرة وعلامات الترقيم.</li>
+      </ol>
+      <p style="margin:0">لو سألك «البايت يمثل كام حرف؟» الإجابة 256، ولو سألك «البايت كام بت؟» الإجابة 8.</p>
+    </div>
+    <p>تلات أنظمة ترميز مشهورة بتحوّل الحروف لأرقام ثنائية:</p>
+    <div class="tblwrap"><table>
+      <tr><th><span class="en">System</span> • النظام</th><th><span class="en">Full Name / Property</span> • الاسم الكامل / الصفة</th></tr>
+      <tr><td class="en">ASCII</td><td class="en">American Standard Code for Information Interchange</td></tr>
+      <tr><td class="en">EBCDIC</td><td class="en">Extended Binary Coded Decimal Interchange Code</td></tr>
+      <tr><td class="en">Unicode</td><td>يقدر يمثل <span class="kw">كل لغات العالم</span> — دي كلمته المفتاحية</td></tr>
+    </table></div>
+    <div class="ex"><b class="t"><span class="en">Lecture Example — Letter D Round Trip:</span> مثال من المحاضرة — حرف D رايح جاي:</b>
+      <ol>
+        <li>دوست <span class="en">Shift + D</span> على الكيبورد.</li>
+        <li>إشارة إلكترونية للحرف الكبير D اتبعتت للـ <span class="en">system unit</span>.</li>
+        <li>الإشارة اتحولت لكود <span class="en">ASCII</span> الثنائي: <span class="en">01000100</span> واتخزنت في الذاكرة للمعالجة.</li>
+        <li>بعد المعالجة، الكود الثنائي اتحول لصورة الحرف وظهر على الشاشة.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>التخزين <span class="en">Storage</span></h3>
+    <p class="en-gloss"><b>Storage:</b> media vs device, hard disk, flash/SSD, CD/DVD capacities.</p>
+    <ul>
+      <li><span class="term"><span class="en">Storage</span></span>: بيحتفظ بالبيانات والتعليمات والمعلومات لاستخدام مستقبلي.</li>
+      <li><span class="term"><span class="en">Storage media</span> وسائط التخزين</span>: المادة الفيزيائية نفسها اللي البيانات عليها.</li>
+      <li><span class="term"><span class="en">Storage device</span> جهاز التخزين</span>: اللي بيسجّل وبيسترجع من الوسيط.</li>
+      <li><span class="term"><span class="en">Hard disk</span></span>: سعة أكبر بكتير من الفلوبي، وساكن جوّه الـ <span class="en">system unit</span>.</li>
+      <li><span class="term"><span class="en">Flash storage / SSD</span></span>: ذاكرة سريعة مش محتاجة كهربا زي الـ RAM، أسرع من الهارد التقليدي اللي بيعتمد على أقراص بتلف وموتور ومغناطيسية. عيوبها: غالية، وليها حدود في إعادة الكتابة.</li>
+      <li><span class="en">CD</span> سعته 673 لـ 768 ميجا، والـ <span class="en">DVD</span> من 4.7 لـ 17.1 جيجا. وكروت الذاكرة الصغيرة <span class="en">memory cards</span> بتستخدم في الكاميرات الرقمية والأجهزة المحمولة.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>السوفتوير <span class="en">Software</span> — تلات أنواع متتلخبطش بينهم</h3>
+    <p class="en-gloss"><b>Software:</b> system software, operating system, utilities, and application software — do not mix them up.</p>
+    <p><span class="term"><span class="en">Program / Software</span></span> = سلسلة تعليمات بتقول للكمبيوتر يعمل إيه. و<span class="term"><span class="en">Application</span> تطبيق</span> = أي برنامج بتشغّله (Word، Chrome)، ملفه <span class="en">.exe</span> على ويندوز و<span class="en">.app</span> على ماك، وتقدر تستخدمه من غير ما تعرف بيشتغل إزاي من جوّه — ده اسمه <span class="term"><span class="en">abstraction</span> التجريد</span>.</p>
+    <div class="tblwrap"><table>
+      <tr><th><span class="en">Type</span> • النوع</th><th><span class="en">What It Does</span> • بيعمل إيه؟</th><th><span class="en">Example / Keyword</span> • مثال / كلمة مفتاحية</th></tr>
+      <tr><td class="en">System software</td><td>بيتحكم في تشغيل الكمبيوتر وأجهزته</td><td class="en">controls the operations</td></tr>
+      <tr><td class="en">Operating System (OS)</td><td>مجموعة برامج بتنسّق كل الأنشطة بين الهاردوير وبتخليك تشغّل التطبيقات</td><td class="en">coordinates all activities</td></tr>
+      <tr><td class="en">Utility programs</td><td>مهام صيانة: إدارة الجهاز أو أجهزته أو برامجه</td><td class="en">maintenance-type tasks</td></tr>
+      <tr><td class="en">Application software</td><td>مهام محددة للمستخدم</td><td>Word، جداول، عروض، قواعد بيانات، رسوميات</td></tr>
+    </table></div>
+    <p><span class="term"><span class="en">Suite</span></span> = تطبيقات مشهورة متجمعة كوحدة واحدة. و<span class="term"><span class="en">GUI — Graphical User Interface</span></span> = واجهة بتتفاعل بيها مع السوفتوير بالرسوميات والأيقونات، وبتتحكم في إدخال البيانات وعرضها على الشاشة.</p>
+    <div class="ex"><b class="t"><span class="en">Quick Classification — Try It:</span> تصنيف سريع بنفسك:</b> ويندوز = <span class="en">OS</span>. برنامج تنظيف القرص = <span class="en">utility</span>. Word = <span class="en">application</span>. لو السؤال قال <span class="kw">specific tasks for users</span> يبقى application، ولو قال <span class="kw">maintenance</span> يبقى utility.</div>
+  </div>
+
+  <div class="card">
+    <h3>نظام التشغيل بيعمل إيه فعلًا؟ <span class="en">The Operating System</span></h3>
+    <p class="en-gloss"><b>Operating System:</b> boots up, manages memory and programs, handles errors and reboot.</p>
+    <p>الـ <span class="en">OS</span> بيبدأ يشتغل لما الجهاز «يقلع» <span class="en">boots up</span>، وهو المدير والمشرف: بيبدأ البرامج ويشغّلها ويوقفها، بيدير الموارد المشتركة زي الذاكرة، وبيشغّل أكتر من برنامج في نفس الوقت. ومهما البرنامج انتهى، كل موارده لازم تتحرر. كمان مسؤول عن نظام الملفات <span class="en">file system</span> وإدارة النوافذ وبعض البرامج الأساسية.</p>
+    <p><b>دورة حياة البرنامج:</b> الـ OS بيحمّل ملف البرنامج من التخزين الدائم، وكل برنامج بياخد ذاكرته الخاصة (الكود + البيانات اللي بيشتغل عليها)، وينسخ الكود للـ <span class="en">RAM</span>، والـ CPU يبدأ من أول سطر: هات تعليمة، نفّذها، كرر. وفي الآخر الـ OS بيوقف الجلب ويتأكد إن البرنامج رجّع الذاكرة.</p>
+    <div class="tblwrap"><table>
+      <tr><th><span class="en">Situation</span> • الموقف</th><th><span class="en">What Happens</span> • بيحصل إيه؟</th></tr>
+      <tr><td class="en">Normal exit</td><td>قفلت البرنامج بنفسك، والـ OS استرجع موارده ومنطقته في الـ RAM</td></tr>
+      <tr><td class="en">Not responding</td><td>البرنامج علّق — الـ OS بيوقفه غصب عنه، وبتستخدم <span class="en">Task Manager</span> (ويندوز) أو <span class="en">Activity Monitor</span> (ماك)</td></tr>
+      <tr><td class="en">Out of memory</td><td>البرنامج طلب RAM أكتر من المتاح، فالـ OS رفض والبرنامج طلّع رسالة خطأ</td></tr>
+      <tr><td class="en">Memory access error</td><td>برنامج حاول يوصل لذاكرة برنامج تاني (غلطة أو برمجية خبيثة) — الـ OS بيمنعه وممكن يقتل البرنامج</td></tr>
+      <tr><td class="en">Reboot</td><td>إعادة التشغيل بتمسح كل اللي في الـ RAM وتبدأ الـ OS من جديد نضيف — عشان كده «اقفل وافتح» بيصلّح حاجات</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h3>الكود ولغات البرمجة <span class="en">Code &amp; Programming Languages</span></h3>
+    <p class="en-gloss"><b>Code &amp; languages:</b> machine code, syntax vs logic errors, compiled vs interpreted, open source.</p>
+    <p>البشر بيكتبوا كود مقروء للبشر، والآلة محتاجة كود مقروء للآلة: <span class="term"><span class="en">machine code</span></span> ثنائي (واحدات وأصفار). الكود بتاعنا بيتحول للثنائي بالترجمة أو التفسير، واللي بياخد التعليمات ويفهمها هو الـ <span class="en">CPU</span>.</p>
+    <ul>
+      <li><b>نقاط قوة الكمبيوتر:</b> سريع جدًا (مليارات العمليات في الثانية) ودقيق جدًا.</li>
+      <li><b>نقاط ضعفه:</b> عمليات بسيطة بس (جمع، مقارنة، مساواة) ومعندوش بصيرة <span class="en">no insight</span> — بيعمل اللي بتقوله بالحرف من غير ما يفسّر قصدك.</li>
+      <li><span class="term"><span class="en">Programmer</span> المبرمج</span>: بيطوّر سوفتوير تطبيقات أو نظام، وبيحوّل متطلبات البشر لكود وبيطوّر خوارزميات.</li>
+      <li>أول عملية كود: <span class="en">print</span> للطباعة على الشاشة. <span class="en">print("hello");</span> بتطبع <span class="en">hello</span>.</li>
+    </ul>
+    <div class="grid2">
+      <div class="ex" style="margin:0"><b class="t"><span class="en">Programming Errors — Two Types:</span> أخطاء البرمجة — نوعين:</b>
+        <ul>
+          <li><span class="term"><span class="en">Syntax error</span> خطأ صياغة</span>: خالفت قواعد اللغة — زي نسيان الفاصلة المنقوطة <span class="en">;</span></li>
+          <li><span class="term"><span class="en">Logic error</span> خطأ منطقي</span>: نوع من أخطاء وقت التشغيل <span class="en">runtime</span>، بيطلّع ناتج غلط أو يوقّع البرنامج — زي القسمة على صفر.</li>
+        </ul>
+      </div>
+      <div class="ex" style="margin:0"><b class="t"><span class="en">Language Level:</span> مستوى اللغة:</b>
+        <ul>
+          <li><span class="term"><span class="en">High-level</span></span>: أقرب لطريقة تفكير البشر.</li>
+          <li><span class="term"><span class="en">Low-level</span></span>: أقرب للكمبيوتر، بس أسرع بكتير.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tblwrap"><table>
+      <tr><th><span class="en">Compare</span> • مقارنة</th><th class="en">Compiled</th><th class="en">Interpreted</th></tr>
+      <tr><td><b>بيحصل إيه؟</b></td><td><span class="en">Source code</span> بيتحول لـ <span class="en">object code</span> مرة واحدة</td><td>تعليمات الآلة بتتولد على الطاير <span class="kw">on the fly</span></td></tr>
+      <tr><td><b>التشبيه</b></td><td>ترجمة كتاب للغة تانية: تترجم مرة وتقرأ كتير</td><td>مترجم فوري في محادثة</td></tr>
+      <tr><td><b>النتيجة</b></td><td>يترجم مرة ويشتغل مرات كتير</td><td>أبطأ في التشغيل، بس مفيش خطوة ترجمة</td></tr>
+    </table></div>
+    <ul>
+      <li><span class="term"><span class="en">Source code</span> الكود المصدري</span>: اللي المبرمج بيكتبه وقابل للتعديل. ملفات <span class="en">.exe / .app</span> مجرد machine code، ومش هتعرف تغيّر برنامج من غير الـ source code. الترخيص <span class="en">license</span> للاستخدام مش للتعديل.</li>
+      <li><span class="term"><span class="en">Open source</span> مفتوح المصدر</span>: ادّي الكود المصدري للكل — مفيش تراخيص، والمستخدمين ليهم حق التعديل وبيتشجعوا يساهموا، فالجودة أعلى. أمثلة: لغات برمجة ومتصفحات وأنظمة تشغيل ومترجمات، وهو اللي وصّلنا لـ <span class="en">Linux</span>، وبيتنشر على <span class="en">GitHub</span>.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>المنافذ والباصات وكروت الإضافة <span class="en">Ports, Buses &amp; Adapter Cards</span></h3>
+    <p class="en-gloss"><b>Ports &amp; buses:</b> serial = one bit, parallel = more bits, USB = up to 127 devices; bus width vs word size.</p>
+    <ul>
+      <li><span class="term"><span class="en">Adapter card</span> كارت إضافة</span> (اسمه التاني <span class="en">expansion card</span>): بيحسّن الـ system unit أو بيوصّل أجهزة خارجية اسمها <span class="en">peripherals</span>. وبيتركب في <span class="term"><span class="en">expansion slot</span></span> فتحة على الماذربورد، ومع <span class="en">Plug and Play</span> الكمبيوتر بيظبط الكارت تلقائيًا أول ما تركبه.</li>
+      <li><span class="en">PC card</span> بيضيف ذاكرة وصوت ومودم للابتوب، و<span class="en">flash memory card</span> بينقل بيانات من الموبايل للكمبيوتر، و<span class="en">hot plugging</span> يعني تركّب وتشيل والجهاز شغال.</li>
+      <li><span class="term"><span class="en">Port</span> منفذ</span>: بيوصّل الأجهزة الخارجية بالـ system unit. و<span class="term"><span class="en">Connector</span> موصّل</span>: بيربط الكابل بالجهاز الطرفي.</li>
+    </ul>
+    <div class="tblwrap"><table>
+      <tr><th><span class="en">Port</span> • المنفذ</th><th><span class="en">What It Does</span> • بيعمل إيه؟</th><th><span class="en">Keyword</span> • الكلمة المفتاحية</th></tr>
+      <tr><td class="en">Serial port</td><td>بينقل بت واحد في المرة — لأجهزة بطيئة: ماوس، كيبورد، مودم</td><td class="en">one bit at a time</td></tr>
+      <tr><td class="en">Parallel port</td><td>بينقل أكتر من بت في المرة — زي الطابعة</td><td class="en">more than one bit</td></tr>
+      <tr><td class="en">USB port</td><td>بيوصّل لحد <b>127 جهاز</b> بنوع موصّل واحد، والأجهزة بتتوصل ورا بعض <span class="en">daisy chain</span></td><td class="en">127 peripherals</td></tr>
+      <tr><td class="en">Special-purpose</td><td>لأجهزة متخصصة أو لاسلكي: <span class="en">FireWire, MIDI, SCSI, IrDA, Bluetooth</span></td><td class="en">specialized peripherals</td></tr>
+    </table></div>
+    <ul>
+      <li><span class="term"><span class="en">Bus</span> باص</span>: قناة بتخلي الأجهزة جوّه الكمبيوتر تتكلم مع بعض. <span class="en">System bus</span> بيوصّل البروسيسور بالـ RAM، و<span class="en">expansion bus</span> بيوصّل البروسيسور بالأجهزة الطرفية.</li>
+      <li><span class="term"><span class="en">Bus width</span> عرض الباص</span>: عدد البتات اللي بتتنقل في المرة. و<span class="term"><span class="en">Word size</span></span>: عدد البتات اللي البروسيسور يقدر يفسّرها وينفّذها في المرة.</li>
+      <li><span class="term"><span class="en">Bay</span></span>: مساحة مفتوحة جوّه الـ system unit لتركيب معدات إضافية، و<span class="en">drive bays</span> بتحمل الدرايفات.</li>
+    </ul>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>أنواع الكمبيوترات <span class="en">Types of Computers</span></h3>
+    <p class="en-gloss"><b>Types of computers:</b> personal, notebook, tablet, midrange server, mainframe, supercomputer.</p>
+      <ul>
+        <li><span class="en">Personal computers</span>: الـ PC ومتوافقاته (ويندوز) والـ <span class="en">Apple Macintosh</span> (Mac OS). الـ <span class="en">desktop</span> مصمم يقعد على مكتب أو تحته، والـ <span class="en">notebook / laptop</span> محمول صغير يقعد على حجرك وأغلى عادة.</li>
+        <li><span class="en">Tablet PC</span>: شبه لوح، وبتكتب على شاشته بقلم <span class="en">stylus</span>. والـ <span class="en">PDA</span> منظم شخصي: تقويم ومواعيد وجهات اتصال وآلة حاسبة ونوتة. والموبايل المتصل بالويب هو الـ <span class="en">smart phone</span>.</li>
+        <li><span class="en">Midrange server</span>: قوي وكبير، بيدعم لحد كام ألف كمبيوتر.</li>
+        <li><span class="en">Mainframe</span>: قوي جدًا وغالي، بيدعم آلاف الكمبيوترات.</li>
+        <li><span class="en">Supercomputer</span>: الأسرع والأقوى والأغلى، لحسابات رياضية معقدة.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>نظام المعلومات والشبكات <span class="en">Information Systems &amp; Networks</span></h3>
+    <p class="en-gloss"><b>Information system &amp; networks:</b> people, procedures, data, software, hardware; server vs client, Internet vs WWW.</p>
+      <p>عناصر نظام المعلومات خمسة: <span class="en">People</span> ناس، <span class="en">Procedures</span> إجراءات، <span class="en">Data</span> بيانات، <span class="en">Software</span>، <span class="en">Hardware</span>. الناس بتطوّر الإجراءات، وبتستخدم السوفتوير تدخّل البيانات في الهاردوير، والسوفتوير بيعالج ويوجّه الهاردوير يخزّن أو يطلّع المعلومات.</p>
+      <ul>
+        <li><span class="term"><span class="en">Network</span> شبكة</span>: مجموعة كمبيوترات وأجهزة متوصلة ببعض، عشان مشاركة الموارد وتوفير الوقت والفلوس.</li>
+        <li><span class="term"><span class="en">Server</span> خادم</span>: بيدير موارد الشبكة. و<span class="term"><span class="en">Client</span> عميل</span>: بيوصل لموارد السيرفر.</li>
+        <li><span class="term"><span class="en">Internet</span></span>: مجموعة شبكات عالمية بتوصل ملايين الكمبيوترات.</li>
+        <li><span class="term"><span class="en">WWW</span></span>: مليارات المستندات اسمها صفحات ويب <span class="en">Web pages</span>، والموقع <span class="en">Web site</span> مجموعة صفحات مرتبطة ببعض.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section id="gates">
+  <h2 class="sec"><span class="tag">Lecture 3 — Logic Gates</span>البوابات المنطقية وجداول الحقيقة</h2>
+  <p class="lead">الهاردوير في الأساس دوائر، والدوائر متكونة من بوابات منطقية رقمية كتير، والبوابات متكونة من ترانزستورات. البوابة بتاخد مدخل أو اتنين (0 أو 1) وتطلّع مخرج واحد. عشان تفهمها لازم جبر بوليان الأول — وهو أبسط مما تتخيل.<span class="en-lead">Hardware is circuits, circuits are logic gates, and gates are made of transistors. Each gate takes 0/1 inputs and gives one output — Boolean algebra first.</span></p>
+
+  <div class="card">
+    <h3>جبر بوليان <span class="en">Boolean Algebra</span> في تلات سطور</h3>
+    <p class="en-gloss"><b>Boolean algebra:</b> NOT flips, OR is +, AND is × — and 1 + 1 = 1.</p>
+    <div class="tblwrap"><table>
+      <tr><th><span class="en">Operation</span> • العملية</th><th><span class="en">Symbol</span> • رمزها</th><th><span class="en">Rule</span> • القاعدة</th><th><span class="en">Try It</span> • مثال بإيدك</th></tr>
+      <tr><td class="en">NOT</td><td>شرطة فوق الرقم أو <span class="en">x'</span> أو <span class="en">~x</span></td><td>بيقلب: <span class="en">0' = 1</span> و <span class="en">1' = 0</span></td><td>لو x=1 يبقى x'=0</td></tr>
+      <tr><td class="en">OR</td><td>زائد <span class="en">+</span></td><td class="en">0+0=0, 0+1=1, 1+0=1, 1+1=1</td><td>1+1=1 مش 2! لأن الناتج لازم يفضل 0 أو 1</td></tr>
+      <tr><td class="en">AND</td><td>ضرب <span class="en">×</span> أو نقطة أو من غير رمز</td><td class="en">0×0=0, 0×1=0, 1×0=0, 1×1=1</td><td>xy معناها x AND y</td></tr>
+    </table></div>
+    <div class="warn"><b><span class="en">The famous trap</span> — الفخ الأشهر:</b> <span class="en">1 + 1 = 1</span> في بوليان، لأن الزائد هنا OR مش جمع حسابي. لو جت في الامتحان متختارش 2 ولا 10.</div>
+  </div>
+
+  <div class="card sim">
+    <h3>جرّب بإيدك — محاكي البوابات <span class="en">Try It Yourself — Gate Simulator</span></h3>
+    <p class="en-gloss"><b>Gate simulator:</b> pick a gate, flip A and B between 0 and 1, and watch output X.</p>
+    <p class="simnote"><span class="en">Pick a gate, tap A and B to flip them between 0 and 1, and watch output X.</span> اختار البوابة، ودوس على A وB عشان تقلبهم بين 0 و1، وشوف المخرج X بيطلع إيه. دي أسرع طريقة تحفظ بيها جداول الحقيقة من غير حفظ.</p>
+    <div class="gates" id="gateBtns"></div>
+    <div class="simrow">
+      <button class="toggle" id="inA" type="button"><small>A</small><span>0</span></button>
+      <button class="toggle" id="inB" type="button"><small>B</small><span>0</span></button>
+      <span style="font-size:26px;font-weight:900;color:var(--amber)">→</span>
+      <div class="outbox"><small>X output</small><span id="outX">0</span></div>
+    </div>
+    <p class="simnote" id="gateNote"></p>
+  </div>
+
+  <div class="card">
+    <h3>البوابات التمانية — الجدول الكامل من المحاضرة <span class="en">The Eight Gates — Full Table from the Lecture</span></h3>
+    <p class="en-gloss"><b>Eight gates:</b> AND, OR, NOT, Buffer, NAND, NOR, XOR, XNOR with their truth tables.</p>
+    <div class="tblwrap"><table>
+      <tr><th><span class="en">Gate</span> • البوابة</th><th><span class="en">Function</span> • الدالة</th><th><span class="en">Outputs 1 When?</span> • بتطلّع 1 إمتى؟</th><th class="c" colspan="4"><span class="en">Truth Table</span> جدول الحقيقة A B → X</th></tr>
+      <tr><td class="en">AND</td><td class="en">X = A·B</td><td>بس لو الاتنين 1</td><td class="c en">00→0</td><td class="c en">01→0</td><td class="c en">10→0</td><td class="c en">11→1</td></tr>
+      <tr><td class="en">OR</td><td class="en">X = A+B</td><td>لو واحد على الأقل 1</td><td class="c en">00→0</td><td class="c en">01→1</td><td class="c en">10→1</td><td class="c en">11→1</td></tr>
+      <tr><td class="en">NOT</td><td class="en">X = A'</td><td>عكس المدخل (مدخل واحد)</td><td class="c en" colspan="2">0→1</td><td class="c en" colspan="2">1→0</td></tr>
+      <tr><td class="en">Buffer</td><td class="en">X = A</td><td>زي المدخل بالظبط (مدخل واحد)</td><td class="c en" colspan="2">0→0</td><td class="c en" colspan="2">1→1</td></tr>
+      <tr><td class="en">NAND</td><td class="en">X = (AB)'</td><td>عكس AND: بتطلّع 0 بس لو الاتنين 1</td><td class="c en">00→1</td><td class="c en">01→1</td><td class="c en">10→1</td><td class="c en">11→0</td></tr>
+      <tr><td class="en">NOR</td><td class="en">X = (A+B)'</td><td>عكس OR: بتطلّع 1 بس لو الاتنين 0</td><td class="c en">00→1</td><td class="c en">01→0</td><td class="c en">10→0</td><td class="c en">11→0</td></tr>
+      <tr><td class="en">XOR</td><td class="en">X = A⊕B = A'B + AB'</td><td>لو المدخلين مختلفين</td><td class="c en">00→0</td><td class="c en">01→1</td><td class="c en">10→1</td><td class="c en">11→0</td></tr>
+      <tr><td class="en">XNOR</td><td class="en">X = (A⊕B)' = A'B' + AB</td><td>لو المدخلين زي بعض (مساواة)</td><td class="c en">00→1</td><td class="c en">01→0</td><td class="c en">10→0</td><td class="c en">11→1</td></tr>
+    </table></div>
+    <p><span class="en">XOR</span> اسمها <span class="en">exclusive OR</span> (أو الحصرية): بتطلّع 0 لو الاتنين 1 أو الاتنين 0. و<span class="en">XNOR</span> اسمها <span class="en">exclusive NOR</span> أو <span class="en">equivalence</span> (المساواة). وحرف الـ <span class="en">N</span> في الأول معناه دايمًا: اعمل البوابة وبعدين اقلب الناتج بـ NOT.</p>
+    <div class="ex"><b class="t"><span class="en">Worked Example, Step by Step:</span> مثال محلول خطوة خطوة:</b> لو A=1 وB=0، المخرج كام لكل بوابة؟
+      <ol>
+        <li><span class="en">AND</span>: الاتنين 1؟ لأ، B بصفر ← <b>0</b></li>
+        <li><span class="en">OR</span>: واحد على الأقل 1؟ أيوه، A ← <b>1</b></li>
+        <li><span class="en">XOR</span>: مختلفين؟ أيوه ← <b>1</b></li>
+        <li><span class="en">NAND</span>: عكس AND ← <b>1</b>، و<span class="en">NOR</span>: عكس OR ← <b>0</b>، و<span class="en">XNOR</span>: عكس XOR ← <b>0</b></li>
+      </ol>
+      <p style="margin:0">جرّبها في المحاكي اللي فوق بنفس القيم وتأكد بنفسك.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>من الدائرة للمعادلة ومن المعادلة للدائرة <span class="en">From Circuit to Equation &amp; Back</span></h3>
+    <p class="en-gloss"><b>Circuit ↔ equation:</b> walk from inputs to output; z′ + z = 1 is the key to simplifying.</p>
+    <p>المحاضرة بتحوّل بين <span class="en">logic diagram</span> (رسمة الدائرة) و<span class="en">Boolean expression</span> (المعادلة). القاعدة: امشِ من المداخل للمخرج، وكل بوابة اكتب دالتها مكانها.</p>
+    <div class="ex"><b class="t"><span class="en">Lecture Example:</span> مثال من المحاضرة:</b> دائرة فيها x وy داخلين بوابة OR، والناتج داخل بوابة AND مع ȳ (y معكوسة):
+      <ol>
+        <li>مخرج الـ OR = <span class="en">x + y</span></li>
+        <li>المخرج النهائي = <span class="en">(x + y)ȳ</span> — لأن AND هي الضرب، فبنحطهم جنب بعض.</li>
+      </ol>
+      <p style="margin:0">والعكس: المعادلة <span class="en">(x + y)x</span> بتترسم: x وy في OR، وناتجها مع x في AND. والمعادلة <span class="en">x + ȳ</span>: اقلب y بـ NOT الأول، وبعدين OR مع x.</p>
+    </div>
+    <div class="ex"><b class="t"><span class="en">Writing XOR with AND, OR &amp; NOT:</span> كتابة XOR بـ AND وOR وNOT:</b>
+      <p style="margin:4px 0"><span class="en">x ⊕ y = x'·y + x·y'</span> — يعني: (مش x وy) أو (x ومش y). تحقق بإيدك: لو x=1 وy=0: ‏(0×0)+(1×1)=0+1=1 ✓. ولو x=1 وy=1: ‏(0×1)+(1×0)=0 ✓. دي نفس فكرة «المختلفين بس».</p>
+    </div>
+    <div class="ex"><b class="t"><span class="en">Designing a Circuit from a Truth Table — Full Lecture Example:</span> تصميم دائرة من جدول حقيقة — مثال المحاضرة الكامل:</b>
+      <p>جدول فيه 3 مداخل x, y, z والمخرج F بيبقى 1 في الحالات: 001، 100، 101، 110، 111.</p>
+      <ol>
+        <li>اكتب حد لكل صف مخرجه 1 (المتغير بشرطة لو صفر، ومن غير لو واحد):<br><span class="en">F = x'y'z + xy'z' + xy'z + xyz' + xyz</span></li>
+        <li>جمّع الحدود الشبه بعض: <span class="en">F = x'y'z + xy'(z' + z) + xy(z' + z)</span> — ولاحظ <span class="en">z' + z = 1</span> دايمًا.</li>
+        <li>يبقى: <span class="en">F = x'y'z + xy' + xy</span></li>
+        <li>جمّع تاني: <span class="en">F = x'y'z + x(y' + y) = x'y'z + x</span></li>
+      </ol>
+      <p style="margin:0">المعادلة الطويلة اختصرت لـ <span class="en">F = x + x'y'z</span>، ودي اللي بتترسم دائرة. الفكرة اللي تحفظها: <span class="kw">z' + z = 1</span> و<span class="kw">y' + y = 1</span> هما مفتاح كل تبسيط.</p>
+    </div>
+  </div>
+</section>
+<section id="lec456">
+  <h2 class="sec"><span class="tag">Lecture 4 &amp; 5 &amp; 6 — Problem Solving</span>حل المشكلات: خوارزميات وفلوتشارت</h2>
+  <p class="lead">الجزء ده هو اللي انت شاطر فيه من الفلوتشارت. الفكرة: الكمبيوتر ميعرفش يعمل غير اللي المبرمج يقوله، فالمبرمج لازم يعرف يحل المشكلة الأول على الورق، وبعدين يترجم الحل لكود.<span class="en-lead">The computer only does what the programmer says, so solve the problem on paper first, then translate the solution into code.</span></p>
+
+  <div class="card">
+    <h3>المصطلحات الأساسية <span class="en">Basic Terms</span></h3>
+    <p class="en-gloss"><b>Basic terms:</b> hardware, software, programmer, user, algorithm.</p>
+    <div class="tblwrap"><table>
+      <tr><th><span class="en">Term</span> • المصطلح</th><th><span class="en">Meaning</span> • معناه</th></tr>
+      <tr><td class="en">Hardware</td><td>المكونات الفيزيائية: الأجهزة الطرفية، الـ CPU، الدرايفات، وكل الأجهزة الميكانيكية والكهربائية</td></tr>
+      <tr><td class="en">Software</td><td>البرامج — مجموعة تعليمات للكمبيوتر</td></tr>
+      <tr><td class="en">Programmer</td><td>شخص بيحل مشكلات بكتابة برامج: بيحلل المشكلة، يطوّر خطة، وبعدين يكتب البرنامج ويختبره</td></tr>
+      <tr><td class="en">User</td><td>أي شخص بيستخدم برنامج</td></tr>
+      <tr><td class="en">Algorithm</td><td>سلسلة خطوات مرتبة لحل مشكلة — الوصفة <span class="en">recipe</span> مثال عليها</td></tr>
+    </table></div>
+    <p>أغلب البرامج بتعمل 3 حاجات: تاخد بيانات، تعالجها، وتطلّع معلومة مطلوبة — <span class="en">input, processing, output</span>.</p>
+    <p><b>حل المشكلة</b> يعني: تقرأ المشكلة بعناية عشان تحدد البيانات المعطاة والمخرجات المطلوبة، وبعدين تصمم إجراء خطوة بخطوة يعالج البيانات ويطلّع المطلوب — والإجراء ده هو الخوارزمية — وفي الآخر تكتب برنامج ينفّذها.</p>
+  </div>
+
+  <div class="card">
+    <h3>دورة تطوير البرنامج <span class="en">Program Development Cycle</span> — خمس خطوات بالترتيب</h3>
+    <p class="en-gloss"><b>Program development cycle:</b> Analyze → Design → Code → Test &amp; Debug → Document.</p>
+    <div class="flow">
+      <div class="step">1. Analyze<small>عرّف المشكلة</small></div><span class="arr">→</span>
+      <div class="step">2. Design<small>خطط الحل</small></div><span class="arr">→</span>
+      <div class="step">3. Code<small>اكتب الكود</small></div><span class="arr">→</span>
+      <div class="step">4. Test &amp; Debug<small>اختبر واصلح</small></div><span class="arr">→</span>
+      <div class="step">5. Document<small>وثّق</small></div>
+    </div>
+    <ol style="margin:6px 0;padding-inline-start:22px">
+      <li><span class="term"><span class="en">Analyze</span> حلّل</span>: عرّف المشكلة — المدخلات والمعالجة والمخرجات.</li>
+      <li><span class="term"><span class="en">Design</span> صمّم</span>: خطط الحل — الخوارزمية.</li>
+      <li><span class="term"><span class="en">Code</span> اكتب الكود</span>: ترجم الخوارزمية للغة برمجة.</li>
+      <li><span class="term"><span class="en">Test and debug</span> اختبر وصحّح</span>: حدّد الأخطاء وشيلها.</li>
+      <li><span class="term"><span class="en">Complete the documentation</span> أكمل التوثيق</span>: نظّم كل المواد اللي بتوصف البرنامج.</li>
+    </ol>
+    <div class="ex"><b class="t"><span class="en">Lecture Example — Car: 50 Miles in 2 Hours, What Speed?</span> مثال المحاضرة — عربية ماشية 50 ميل في ساعتين، سرعتها كام؟</b>
+      <ul>
+        <li><span class="en">Output</span> المخرج: رقم يدي السرعة بالميل في الساعة.</li>
+        <li><span class="en">Input</span> المدخلات: المسافة والزمن.</li>
+        <li><span class="en">Process</span> المعالجة: <span class="en">speed = distance / time = 50 / 2 = 25</span> ميل/ساعة.</li>
+      </ul>
+      <p style="margin:0">لاحظ الترتيب في التفكير: حدّد المخرج الأول، وبعدين المدخلات، وبعدين المعالجة اللي تحوّل المدخلات للمخرج. ده سؤال امتحان جاهز.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>أدوات حل المشكلات التلاتة <span class="en">The Three Problem-Solving Tools</span></h3>
+    <p class="en-gloss"><b>Three tools:</b> hierarchy chart, flowchart, pseudocode — all independent of the programming language.</p>
+    <div class="tblwrap"><table>
+      <tr><th><span class="en">Tool</span> • الأداة</th><th><span class="en">What It Does</span> • بتعمل إيه؟</th><th><span class="en">Keyword</span> • الكلمة المفتاحية</th></tr>
+      <tr><td class="en">Hierarchy chart</td><td>بيوري أجزاء البرنامج المختلفة وعلاقتها ببعض — أسماؤه التانية: <span class="en">structure chart / HIPO / top-down / VTOC</span></td><td class="en">how parts relate</td></tr>
+      <tr><td class="en">Flowchart</td><td>بيرسم الخطوات المنطقية وعلاقتها ببعض</td><td class="en">graphically depicts</td></tr>
+      <tr><td class="en">Pseudocode</td><td>جمل شبه إنجليزي مع شوية مصطلحات برمجة لعرض خطة البرنامج</td><td class="en">English-like phrases</td></tr>
+    </table></div>
+    <p>التلاتة أدوات تخطيط <span class="kw">مش معتمدة على لغة البرمجة</span> المستخدمة — بتخطط بيهم قبل ما تختار لغة أصلًا. الفلوتشارت بياخد وقت في الكتابة وصعب يتحدّث، فالمبرمجين المحترفين بيفضلوا الـ pseudocode والـ hierarchy charts، بس الفلوتشارت ممتاز في التعليم لأنه بيوري التدفق المنطقي بوضوح. والـ pseudocode ليه أساليب كتير: شكل مخطط، أو شكل شبه لغة برمجة.</p>
+    <p><span class="term"><span class="en">Divide-and-conquer</span> فرّق تسد</span>: خد المشكلة الكبيرة وقسّمها لمشكلات أصغر، وحل الصغيرين الأول — يعني تقسيم المشكلة لوحدات <span class="en">modules</span>.</p>
+  </div>
+
+  <div class="card">
+    <h3>مثال الطوابع — نفس الحل بالأدوات كلها <span class="en">Stamps Example — Same Solution with Every Tool</span></h3>
+    <p class="en-gloss"><b>Stamps example:</b> one stamp per 5 sheets or fraction — divide, then round up.</p>
+    <p><b>المشكلة:</b> هتحتاج كام طابع عشان تبعت جواب؟ القاعدة: طابع لكل 5 ورقات أو جزء منها.</p>
+    <div class="ex"><b class="t"><span class="en">The Algorithm:</span> الخوارزمية:</b>
+      <ol>
+        <li>اطلب عدد الورق وسمّيه <span class="en">Sheets</span> <span class="kw">(input)</span></li>
+        <li>اقسم <span class="en">Sheets</span> على 5 <span class="kw">(processing)</span></li>
+        <li>قرّب الناتج لفوق لأقرب عدد صحيح وسمّيه <span class="en">Stamps</span> <span class="kw">(processing)</span></li>
+        <li>رد بعدد الطوابع <span class="kw">(output)</span></li>
+      </ol>
+      <p><b>نفسها Pseudocode:</b></p>
+      <pre class="code">Read Sheets
+Set Stamps = Sheets / 5
+Round Stamps up to the next whole number
+Display Stamps</pre>
+      <p style="margin:0"><b>جرّب بإيدك:</b> لو الورق 12: ‏12 ÷ 5 = 2.4، نقرّب لفوق = <b>3 طوابع</b>. ولو الورق 10 بالظبط: 10 ÷ 5 = 2، مفيش تقريب = <b>طابعين</b>. كلمة «أو جزء منها» هي سبب التقريب لفوق دايمًا.</p>
+    </div>
+    <h3 style="margin-top:16px">رموز الفلوتشارت <span class="en">Flowchart Symbols</span></h3>
+    <div class="tblwrap"><table>
+      <tr><th><span class="en">Shape</span> • الشكل</th><th><span class="en">Meaning</span> • معناه</th><th><span class="en">Example</span> • مثال</th></tr>
+      <tr><td>بيضاوي <span class="en">oval</span></td><td>بداية / نهاية <span class="en">Start / End</span></td><td class="en">Start</td></tr>
+      <tr><td>متوازي أضلاع <span class="en">parallelogram</span></td><td>إدخال / إخراج <span class="en">Input / Output</span></td><td class="en">Read Sheets</td></tr>
+      <tr><td>مستطيل <span class="en">rectangle</span></td><td>معالجة / عملية <span class="en">Process</span></td><td class="en">Stamps = Sheets / 5</td></tr>
+      <tr><td>معيّن <span class="en">diamond</span></td><td>قرار <span class="en">Decision</span> — سؤال إجابته نعم/لا</td><td class="en">Sheets &gt; 5?</td></tr>
+      <tr><td>سهم <span class="en">arrow</span></td><td>خط التدفق — اتجاه التنفيذ</td><td>من خطوة للي بعدها</td></tr>
+    </table></div>
+    <p>ولما تتبّع فلوتشارت، ابدأ من رمز البداية وامشِ مع خطوط التدفق لحد رمز النهاية.</p>
+  </div>
+
+  <div class="card">
+    <h3>تراكيب البرمجة <span class="en">Programming Constructs</span></h3>
+    <p class="en-gloss"><b>Programming constructs:</b> sequence, decision/selection, looping; Goto is forbidden in structured programming.</p>
+    <div class="tblwrap"><table>
+      <tr><th><span class="en">Construct</span> • التركيب</th><th><span class="en">Meaning</span> • معناه</th></tr>
+      <tr><td class="en">Sequence</td><td>تنفيذ التعليمات سطر ورا سطر من غير ما تنطّ أي سطر</td></tr>
+      <tr><td class="en">Decision / Selection</td><td>لو إجابة السؤال «نعم» تتنفذ مجموعة تعليمات، ولو «لا» تتنفذ مجموعة تانية</td></tr>
+      <tr><td class="en">Looping / Repetition</td><td>مجموعة تعليمات بتتنفذ مرة ورا مرة</td></tr>
+      <tr><td class="en">Unconditional branch</td><td>نطّ من مكان لمكان في البرنامج — بيظهر في صورة <span class="en">Goto</span>. البرمجة المهيكلة <span class="en">structured programming</span> بتستخدم التلاتة اللي فوق و<b>بتمنع</b> ده</td></tr>
+    </table></div>
+    <h3 style="margin-top:16px">عوامل المقارنة <span class="en">Relational Operators</span></h3>
+    <div class="tblwrap"><table>
+      <tr><th class="c"><span class="en">Operator</span> • العامل</th><th><span class="en">Meaning</span> • معناه</th><th class="c"><span class="en">Operator</span> • العامل</th><th><span class="en">Meaning</span> • معناه</th></tr>
+      <tr><td class="c en">&gt;</td><td>أكبر من <span class="en">greater than</span></td><td class="c en">&gt;=</td><td>أكبر من أو يساوي</td></tr>
+      <tr><td class="c en">&lt;</td><td>أصغر من <span class="en">less than</span></td><td class="c en">&lt;=</td><td>أصغر من أو يساوي</td></tr>
+      <tr><td class="c en">=</td><td>يساوي <span class="en">equal to</span></td><td class="c en">&lt;&gt;</td><td>لا يساوي <span class="en">not equal to</span></td></tr>
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h3>الاختيار <span class="en">Selection</span> — IF بأنواعها</h3>
+    <p class="en-gloss"><b>Selection:</b> single IF, double IF…ELSE, nested IF, and SWITCH for multiple selection.</p>
+    <div class="grid2">
+      <div class="ex" style="margin:0"><b class="t"><span class="en">Single-Selection</span> — اختيار واحد Single-Selection:</b>
+        <pre class="code">IF condition THEN
+    statement 1
+ENDIF
+(the rest of the program)</pre>
+        <p style="margin:0">الشرط صح؟ نفّذ. غلط؟ عدّي وكمّل باقي البرنامج.</p>
+      </div>
+      <div class="ex" style="margin:0"><b class="t"><span class="en">Double-Selection</span> — اختيار مزدوج Double-Selection:</b>
+        <pre class="code">IF condition THEN
+    statement 2
+ELSE
+    statement 3
+ENDIF
+statement 4</pre>
+        <p style="margin:0">صح؟ statement 2. غلط؟ statement 3. وفي الحالتين statement 4 بعدها.</p>
+      </div>
+    </div>
+    <div class="ex"><b class="t"><span class="en">Lecture Example — Pass or Fail:</span> مثال المحاضرة — ناجح ولا راسب:</b>
+      <pre class="code">Input a set of 4 marks
+Calculate their average by summing and dividing by 4
+IF average is below 50 THEN
+    Print "FAIL"
+ELSE
+    Print "PASS"
+ENDIF</pre>
+      <p style="margin:0"><b>جرّب بإيدك:</b> درجات 60، 40، 55، 45: المجموع 200، المتوسط 50. هل 50 أقل من 50؟ لأ — فبيطبع <span class="en">PASS</span>. كلمة <span class="kw">below</span> يعني أقل تمامًا، فالـ 50 نفسها ناجحة.</p>
+    </div>
+    <p><span class="term"><span class="en">Multiple selection</span> اختيار متعدد</span> بيبقى بـ <span class="en">SWITCH</span>: حالات <span class="en">case 1, case 2…</span> و<span class="en">default</span> لأي حاجة تانية.</p>
+    <div class="ex"><b class="t"><span class="en">Lecture Example — NYC Street Direction:</span> مثال المحاضرة — اتجاه شارع في نيويورك:</b> الشوارع الزوجية اتجاهها شرق <span class="en">Eastbound</span> والفردية غرب <span class="en">Westbound</span>.
+      <pre class="code">Get street
+If street is even Then
+    Display Eastbound
+Else
+    Display Westbound
+End If</pre>
+      <p style="margin:0">شارع 14 (زوجي) ← Eastbound. شارع 7 (فردي) ← Westbound.</p>
+    </div>
+    <div class="ex"><b class="t"><span class="en">Lecture Example — Largest of Three (Nested IF):</span> مثال المحاضرة — أكبر رقم من تلاتة (IF متداخلة):</b>
+      <pre class="code">Step 1: Declare variables a, b, and c
+Step 2: Read a, b, and c
+Step 3: IF (a &gt; b) THEN
+            IF (a &gt; c) THEN
+                Print a
+            ELSE
+                Print c
+            ENDIF
+        ELSE
+            IF (b &gt; c) THEN
+                Print b
+            ELSE
+                Print c
+            ENDIF
+        ENDIF</pre>
+      <p style="margin:0"><b>تتبّع بإيدك:</b> a=4, b=9, c=6: هل a&gt;b؟ 4&gt;9 لأ ← روح ELSE: هل b&gt;c؟ 9&gt;6 أيوه ← اطبع b = <b>9</b> ✓.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>التكرار <span class="en">Repetition</span> — الحلقات التلاتة</h3>
+    <p class="en-gloss"><b>Repetition:</b> WHILE checks first, DO WHILE runs at least once, FOR has a known count.</p>
+    <div class="tblwrap"><table>
+      <tr><th><span class="en">Loop</span> • الحلقة</th><th><span class="en">Form</span> • شكلها</th><th><span class="en">Key Difference</span> • الفرق الجوهري</th></tr>
+      <tr><td class="en">WHILE loop</td><td class="en">WHILE condition … ENDWHILE</td><td>الشرط بيتراجع <b>قبل</b> التنفيذ — ممكن متتنفذش ولا مرة</td></tr>
+      <tr><td class="en">DO WHILE loop</td><td class="en">DO … WHILE condition</td><td>الجسم بيتنفذ الأول وبعدين الشرط — بتتنفذ <b>مرة على الأقل</b></td></tr>
+      <tr><td class="en">FOR loop</td><td class="en">FOR bounds on repetition … ENDFOR</td><td>عدد مرات معروف من الأول (حدود التكرار)</td></tr>
+    </table></div>
+    <div class="ex"><b class="t"><span class="en">WHILE — Lecture Example:</span> WHILE — مثال المحاضرة:</b>
+      <pre class="code">Set x = 1
+WHILE x &lt;= 10
+    Print x
+    Set x = x + 1
+ENDWHILE</pre>
+      <p style="margin:0"><b>تتبّع:</b> x=1 اطبع 1 وخليها 2… لحد x=10 اطبع 10 وخليها 11. الشرط 11&lt;=10 غلط فتقف. الناتج: الأرقام من 1 لـ 10. سطر <span class="en">x = x + 1</span> هو اللي بيحرّك الحلقة لقدام — من غيره الحلقة تلف للأبد.</p>
+    </div>
+    <div class="ex"><b class="t"><span class="en">DO WHILE — Lecture Example:</span> DO WHILE — مثال المحاضرة:</b>
+      <pre class="code">DO
+    Print "Enter a positive number"
+    Input x
+WHILE (x &lt;= 0)</pre>
+      <p style="margin:0">بيطلب الرقم الأول (مرة على الأقل)، ولو دخلت صفر أو سالب يفضل يطلب تاني. ده استخدامها الطبيعي: التحقق من المدخلات.</p>
+    </div>
+    <div class="ex"><b class="t"><span class="en">FOR — Lecture Example:</span> FOR — مثال المحاضرة:</b>
+      <pre class="code">FOR month = 1 to 12 STEP 1
+    Print month "is great"
+ENDFOR</pre>
+      <p style="margin:0">بيطبع 12 سطر، من شهر 1 لشهر 12، و<span class="en">STEP 1</span> يعني الزيادة بواحد كل مرة.</p>
+    </div>
+    <div class="ex"><b class="t"><span class="en">Lecture Example — Class Average (Loop + Counter + Sum):</span> مثال المحاضرة — متوسط درجات فصل (حلقة + عدّاد + مجموع):</b>
+      <pre class="code">Initialize Counter and Sum to 0
+Do While there are more data
+    Get the next Grade
+    Add the Grade to the Sum
+    Increment the Counter
+Loop
+Average = Sum / Counter
+Display Average</pre>
+      <p style="margin:0"><b>تتبّع بإيدك:</b> درجات 80، 60، 100: المجموع بيبقى 80 ثم 140 ثم 240، والعدّاد 3. المتوسط = 240 ÷ 3 = <b>80</b>. الـ <span class="en">Counter</span> بيعدّ، والـ <span class="en">Sum</span> بيجمع — دول أهم متغيرين في أي حلقة تجميع.</p>
+    </div>
+    <div class="ex"><b class="t"><span class="en">Lecture Example — Multiples of 5 from 1 to 100:</span> مثال المحاضرة — مضاعفات 5 من 1 لـ 100:</b>
+      <pre class="code">N = 1
+WHILE N &lt;= 100
+    IF N % 5 == 0 THEN
+        Print N
+    ENDIF
+    N = N + 1
+ENDWHILE</pre>
+      <p style="margin:0">علامة <span class="en">%</span> هي باقي القسمة: <span class="en">N % 5 == 0</span> معناها N بتتقسم على 5 من غير باقي. الناتج: 5، 10، 15… لحد 100. ولاحظ <span class="en">==</span> للمقارنة (هل يساوي؟) غير <span class="en">=</span> للإسناد (خزّن القيمة).</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>مثال المعادلة التربيعية — من المشكلة للخوارزمية <span class="en">Quadratic Equation Example — Problem to Algorithm</span></h3>
+    <p class="en-gloss"><b>Quadratic equation:</b> input a, b, c, compute d, then x1 and x2, then print.</p>
+    <p><b>المشكلة:</b> احسب جذور <span class="en">ax² + bx + c = 0</span>، مع العلم إن <span class="en">d = sqrt(b² − 4ac)</span> والجذور <span class="en">x1 = (−b + d) / 2a</span> و<span class="en">x2 = (−b − d) / 2a</span>.</p>
+    <pre class="code">Step 1: Input a, b, c
+Step 2: d  &lt;- sqrt(b x b - 4 x a x c)
+Step 3: x1 &lt;- (-b + d) / (2 x a)
+Step 4: x2 &lt;- (-b - d) / (2 x a)
+Step 5: Print x1, x2</pre>
+    <div class="ex"><b class="t"><span class="en">Try It with Numbers:</span> جرّبها بأرقام:</b> ‏<span class="en">x² − 5x + 6 = 0</span> يعني a=1, b=−5, c=6.
+      <ol>
+        <li><span class="en">d = sqrt(25 − 24) = sqrt(1) = 1</span></li>
+        <li><span class="en">x1 = (5 + 1) / 2 = 3</span></li>
+        <li><span class="en">x2 = (5 − 1) / 2 = 2</span></li>
+      </ol>
+      <p style="margin:0">الجذران 3 و2. لاحظ إن الخوارزمية مجرد ترجمة للقانون لخطوات مرتبة: مدخلات، حساب وسيط، نتيجتين، طباعة.</p>
+    </div>
+    <p>وأمثلة المحاضرة التانية بنفس الروح: فلوتشارت يقرأ رقمين ويحسب مجموعهم، وفلوتشارت يقرأ تلات أرقام ويلاقي الأكبر، ووصف عملية غسل الإيدين كخوارزمية من الحياة اليومية.</p>
+  </div>
+</section>
+<section id="lec810">
+  <h2 class="sec"><span class="tag">Lectures 8, 9 &amp; 10 — Introduction to C (First 5 Pages Only)</span>لغة C — أول 5 صفحات بس</h2>
+  <p class="lead">التحديد من الجزء ده صغير جدًا: أول 5 صفحات بس، وهي مقدمة تعريفية بلغة C. تلات أفكار بس: إيه هي C، وليه نتعلمها، والفرق بينها وبين C++. الباقي بره التحديد تمامًا.<span class="en-lead">Only the first 5 pages: what C is, why learn it, and C vs C++. Everything else is out of scope.</span></p>
+  <div class="grid2">
+    <div class="card">
+      <h3>إيه هي C؟ <span class="en">What is C?</span></h3>
+    <p class="en-gloss"><b>What is C?</b> General-purpose, Dennis Ritchie, Bell Labs, 1972, built to write UNIX.</p>
+      <ul>
+        <li>لغة برمجة <span class="term"><span class="en">general-purpose</span> عامة الأغراض</span> — بتستخدم في كل حاجة تقريبًا.</li>
+        <li>عملها <span class="kw">Dennis Ritchie</span> في معامل <span class="kw">Bell Laboratories</span> سنة <span class="kw">1972</span>.</li>
+        <li>مشهورة جدًا رغم إنها قديمة.</li>
+        <li>مرتبطة بقوة بنظام <span class="kw">UNIX</span>، لأنها اتطورت أصلًا عشان يتكتب بيها نظام تشغيل UNIX.</li>
+      </ul>
+      <p>تلات حقائق تحفظهم زي ما هما: <b>الشخص</b> Dennis Ritchie، <b>المكان</b> Bell Labs، <b>السنة</b> 1972. دول أسئلة اختيار من متعدد جاهزة.</p>
+    </div>
+    <div class="card">
+      <h3>ليه نتعلم C؟ <span class="en">Why Learn C?</span></h3>
+    <p class="en-gloss"><b>Why learn C?</b> Popular, similar syntax to Java/Python/C++/C#, and fast because it is compiled.</p>
+      <ul>
+        <li>من أشهر لغات البرمجة في العالم.</li>
+        <li>لو عرفت C، مش هيبقى عندك مشكلة تتعلم لغات مشهورة تانية زي <span class="en">Java, Python, C++, C#</span> لأن الصياغة <span class="en">syntax</span> متشابهة.</li>
+        <li>سريعة جدًا لأنها لغة <span class="term"><span class="en">compiled</span> مترجمة</span>، مقارنة بلغات زي Java وPython.</li>
+      </ul>
+      <p>افتكر من ليكتشر 1–3: <span class="en">compiled</span> يعني الكود بيترجم مرة واحدة لـ machine code وبعدين يشتغل بسرعة — وده سبب سرعة C.</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3>الفرق بين C وC++ <span class="en">Difference between C and C++</span></h3>
+    <p class="en-gloss"><b>C vs C++:</b> same syntax almost; C++ adds classes and objects.</p>
+    <p>لغة <span class="en">C++</span> اتطورت كامتداد <span class="en">extension</span> للغة <span class="en">C</span>، واللغتين صياغتهما شبه واحدة تقريبًا. الفرق الرئيسي واحد بس:</p>
+    <div class="tblwrap"><table>
+      <tr><th><span class="en">Compare</span> • مقارنة</th><th class="en">C</th><th class="en">C++</th></tr>
+      <tr><td><b>الكلاسات والأوبجكتس</b></td><td>مش بتدعم <span class="en">classes and objects</span></td><td>بتدعم <span class="kw">classes and objects</span></td></tr>
+      <tr><td><b>الصياغة</b></td><td colspan="2" style="text-align:center">شبه واحدة تقريبًا في اللغتين</td></tr>
+    </table></div>
+    <div class="ex"><b class="t"><span class="en">Answer Rule:</span> قاعدة الحل:</b> أي سؤال فيه كلمة <span class="kw">classes and objects</span> إجابته <span class="en">C++</span> على طول. وأي سؤال عن <span class="kw">1972 / Dennis Ritchie / UNIX</span> إجابته <span class="en">C</span>.</div>
+  </div>
+</section>
+
+<section id="cheat">
+  <h2 class="sec"><span class="tag">Summary — The Whole Scope on One Page</span>الملخص — كل التحديد في صفحة واحدة</h2>
+  <p class="lead">دي ورقة المراجعة السريعة قبل الامتحان. كل سطر فيها سؤال محتمل.<span class="en-lead">Your quick revision sheet before the exam — every line is a possible question.</span></p>
+  <div class="card">
+    <h3>ليكتشر 1–3 في سطور <span class="en">Lectures 1–3 in Lines</span></h3>
+    <div class="tblwrap"><table>
+      <tr><th><span class="en">Item</span> • الحاجة</th><th><span class="en">Summary</span> • الخلاصة</th></tr>
+      <tr><td class="en">Computer</td><td>جهاز إلكتروني تحت تحكم تعليمات متخزنة في ذاكرته: Input ← Process ← Output + Storage</td></tr>
+      <tr><td class="en">Data / Information</td><td>بيانات خام / بيانات منظمة ليها معنى ومفيدة</td></tr>
+      <tr><td class="en">CPU</td><td>المخ = CU (بتوجّه وتنسّق) + ALU (حساب ومقارنة ومنطق) + Registers (تخزين مؤقت سريع)</td></tr>
+      <tr><td class="en">Pipelining / Clock</td><td>جلب التعليمة التالية قبل إنهاء الأولى / نبضات ticks بتتقاس GHz، والسرعة MIPS</td></tr>
+      <tr><td class="en">RAM</td><td>volatile، البرامج الشغالة، 4–16GB، سريعة</td></tr>
+      <tr><td class="en">DRAM / SRAM / MRAM</td><td>مكثف + refresh / أسرع من غير refresh للكاش / مغناطيسية non-volatile</td></tr>
+      <tr><td class="en">Cache / ROM</td><td>بيانات بتتستخدم كتير (L1 جوّه البروسيسور) / دائمة nonvolatile: Firmware, PROM, EEPROM</td></tr>
+      <tr><td class="en">Bit / Byte</td><td>0 أو 1 / ‏8 بت = 256 تركيبة</td></tr>
+      <tr><td class="en">ASCII / EBCDIC / Unicode</td><td>أنظمة ترميز — Unicode لكل لغات العالم، وD في ASCII = ‏01000100</td></tr>
+      <tr><td class="en">SSD / Flash</td><td>سريع من غير كهربا، أغلى، حدود إعادة كتابة — عكس الهارد اللي بيلف</td></tr>
+      <tr><td class="en">OS / Utility / Application</td><td>بينسّق كل حاجة / صيانة / مهام محددة للمستخدم</td></tr>
+      <tr><td class="en">Compiled / Interpreted</td><td>يترجم مرة ويشتغل كتير / على الطاير، أبطأ، من غير خطوة ترجمة</td></tr>
+      <tr><td class="en">Syntax / Logic error</td><td>مخالفة قواعد اللغة / ناتج غلط أو crash وقت التشغيل</td></tr>
+      <tr><td class="en">Serial / Parallel / USB</td><td>بت واحد / أكتر من بت / لحد 127 جهاز</td></tr>
+      <tr><td class="en">System bus / Bus width / Word size</td><td>بروسيسور↔RAM / بتات بتتنقل في المرة / بتات البروسيسور بينفّذها في المرة</td></tr>
+      <tr><td class="en">Supercomputer / Mainframe</td><td>الأسرع والأغلى لحسابات معقدة / قوي وغالي لآلاف الكمبيوترات</td></tr>
+      <tr><td class="en">Server / Client / WWW</td><td>بيدير موارد الشبكة / بيوصلها / مليارات صفحات الويب</td></tr>
+    </table></div>
+    <h3 style="margin-top:18px">البوابات في سطر واحد لكل واحدة <span class="en">Gates — One Line Each</span></h3>
+    <div class="tblwrap"><table>
+      <tr><th><span class="en">Gate</span> • البوابة</th><th><span class="en">Function</span> • الدالة</th><th><span class="en">Outputs 1 When…</span> • بتطلّع 1 لما…</th></tr>
+      <tr><td class="en">AND</td><td class="en">X = AB</td><td>الاتنين 1</td></tr>
+      <tr><td class="en">OR</td><td class="en">X = A+B</td><td>واحد على الأقل 1 (و1+1=1)</td></tr>
+      <tr><td class="en">NOT / Buffer</td><td class="en">X = A' / X = A</td><td>عكس المدخل / زي المدخل</td></tr>
+      <tr><td class="en">NAND / NOR</td><td class="en">X = (AB)' / X = (A+B)'</td><td>عكس AND / عكس OR</td></tr>
+      <tr><td class="en">XOR / XNOR</td><td class="en">X = A⊕B / X = (A⊕B)'</td><td>المدخلين مختلفين / المدخلين زي بعض</td></tr>
+    </table></div>
+    <h3 style="margin-top:18px">ليكتشر 4–6 في سطور <span class="en">Lectures 4–6 in Lines</span></h3>
+    <div class="tblwrap"><table>
+      <tr><th><span class="en">Item</span> • الحاجة</th><th><span class="en">Summary</span> • الخلاصة</th></tr>
+      <tr><td class="en">Algorithm</td><td>خطوات مرتبة لحل مشكلة (زي وصفة)</td></tr>
+      <tr><td class="en">Development cycle</td><td>Analyze ← Design ← Code ← Test &amp; Debug ← Document</td></tr>
+      <tr><td class="en">Hierarchy / Flowchart / Pseudocode</td><td>أجزاء البرنامج وعلاقتها / رسم الخطوات / جمل شبه إنجليزي — والتلاتة مستقلين عن اللغة</td></tr>
+      <tr><td class="en">Divide-and-conquer</td><td>قسّم الكبير لصغيرين (modules) وحلهم الأول</td></tr>
+      <tr><td class="en">Sequence / Decision / Loop</td><td>سطر ورا سطر / نعم ولا / تكرار — وGoto ممنوع في البرمجة المهيكلة</td></tr>
+      <tr><td class="en">WHILE / DO WHILE / FOR</td><td>شرط قبل / تنفيذ مرة على الأقل / عدد مرات معروف</td></tr>
+      <tr><td class="en">Stamps example</td><td>طابع لكل 5 ورقات أو جزء منها: اقسم وقرّب لفوق</td></tr>
+    </table></div>
+    <h3 style="margin-top:18px">ليكتشر 8–10 (أول 5 صفحات) في سطور <span class="en">Lectures 8–10 (First 5 Pages) in Lines</span></h3>
+    <div class="tblwrap"><table>
+      <tr><th><span class="en">Item</span> • الحاجة</th><th><span class="en">Summary</span> • الخلاصة</th></tr>
+      <tr><td class="en">C</td><td>عامة الأغراض، Dennis Ritchie، Bell Labs، 1972، اتعملت عشان UNIX، سريعة لأنها compiled</td></tr>
+      <tr><td class="en">C++</td><td>امتداد لـ C بنفس الصياغة تقريبًا + بتدعم classes and objects</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<section id="cheatsheet">
+  <h2 class="sec"><span class="tag">Cheat Sheet — One Concentrated Page</span>ورقة الغش — صفحة واحدة مركزة</h2>
+  <p class="lead">دي غير الملخص اللي فوق: أهم التعريفات والجداول والقوانين بس، على التحديد بالظبط، بالإنجليزي والعربي مع بعض. نزّلها لوحدها وخليها قدامك ليلة الامتحان.<span class="en-lead">Separate from the summary above: only the key definitions, tables, and rules, exactly on scope, in English + Arabic. Download it on its own for exam night.</span></p>
+  <div class="cheat-actions">
+    <button class="btn primary" id="downloadCheat" type="button"><span class="en">Download Cheat Sheet</span> • نزّل ورقة الغش</button>
+  </div>
+  <div class="cheat-sheet" id="cheatSheet">
+    <h3><span class="en">Lectures 1–3 — Basics</span> • ليكتشر 1–3 — الأساسيات</h3>
+    <div class="tblwrap"><table>
+      <tr><th><span class="en">Term</span> • المصطلح</th><th><span class="en">Key Line</span> • السطر اللي بييجي في الامتحان</th></tr>
+      <tr><td class="en">Computer</td><td><span class="en">Electronic device under instructions stored in its own memory</span> — جهاز إلكتروني تحت تعليمات متخزنة في ذاكرته: <span class="en">Input → Process → Output + Storage</span></td></tr>
+      <tr><td class="en">Data / Information</td><td><span class="en">Raw facts / organized, meaningful, useful</span> — حقائق خام / منظمة وليها معنى ومفيدة</td></tr>
+      <tr><td class="en">CPU = CU + ALU + Registers</td><td><span class="en">CU directs &amp; coordinates; ALU arithmetic/comparison/logical; registers temporary high-speed</span> — المدير / اللي بيحسب / تخزين مؤقت سريع. <span class="en">Brain = CPU</span></td></tr>
+      <tr><td class="en">RAM / ROM</td><td><span class="en">Volatile, running programs / nonvolatile, permanent</span> — بتتمسح مع الكهربا / دائمة. <span class="en">DRAM refresh, SRAM cache, MRAM magnetic non-volatile</span></td></tr>
+      <tr><td class="en">Bit / Byte / Unicode</td><td><span class="en">0 or 1 / 8 bits = 256 / all languages</span> — البايت 8 بت = 256، ويونيكود لكل لغات العالم، <span class="en">D = 01000100</span></td></tr>
+      <tr><td class="en">OS / Utility / Application</td><td><span class="en">Coordinates all activities / maintenance / specific tasks for users</span> — بينسّق / صيانة / مهام محددة</td></tr>
+      <tr><td class="en">Compiled / Interpreted</td><td><span class="en">Once, run many times / on the fly, slower</span> — يترجم مرة / على الطاير أبطأ. <span class="en">Syntax error ≠ logic error</span></td></tr>
+      <tr><td class="en">Serial / Parallel / USB</td><td><span class="en">One bit / more than one bit / up to 127 devices</span> — بت واحد / أكتر من بت / لحد 127 جهاز</td></tr>
+    </table></div>
+    <h3><span class="en">Logic Gates — Truth Tables</span> • البوابات المنطقية — جداول الحقيقة</h3>
+    <div class="tblwrap"><table>
+      <tr><th><span class="en">Gate</span> • البوابة</th><th><span class="en">Function</span> • الدالة</th><th><span class="en">Outputs 1 When</span> • بتطلّع 1 لما</th><th class="c"><span class="en">00 01 10 11</span></th></tr>
+      <tr><td class="en">AND</td><td class="en">X = AB</td><td><span class="en">both 1</span> — الاتنين 1</td><td class="c en">0 0 0 1</td></tr>
+      <tr><td class="en">OR</td><td class="en">X = A+B</td><td><span class="en">at least one 1 (1+1=1)</span> — واحد على الأقل</td><td class="c en">0 1 1 1</td></tr>
+      <tr><td class="en">NOT / Buffer</td><td class="en">X = A′ / X = A</td><td><span class="en">flipped / same</span> — عكس / زي المدخل</td><td class="c en">0→1, 1→0 / 0→0, 1→1</td></tr>
+      <tr><td class="en">NAND / NOR</td><td class="en">X = (AB)′ / (A+B)′</td><td><span class="en">opposite AND / opposite OR</span> — عكس AND / عكس OR</td><td class="c en">1 1 1 0 / 1 0 0 0</td></tr>
+      <tr><td class="en">XOR / XNOR</td><td class="en">X = A⊕B = A′B+AB′ / (A⊕B)′</td><td><span class="en">different / same</span> — مختلفين / زي بعض</td><td class="c en">0 1 1 0 / 1 0 0 1</td></tr>
+    </table></div>
+    <p><span class="en">Simplify key: z′ + z = 1</span> — مفتاح التبسيط: أي متغير أو عكسه = 1.</p>
+    <h3><span class="en">Lectures 4–6 — Problem Solving</span> • ليكتشر 4–6 — حل المشكلات</h3>
+    <div class="tblwrap"><table>
+      <tr><th><span class="en">Term</span> • المصطلح</th><th><span class="en">Key Line</span> • السطر اللي بييجي في الامتحان</th></tr>
+      <tr><td class="en">Algorithm</td><td><span class="en">Step-by-step series of instructions</span> — خطوات مرتبة لحل مشكلة</td></tr>
+      <tr><td class="en">Development Cycle</td><td class="en">Analyze → Design → Code → Test &amp; Debug → Document</td></tr>
+      <tr><td class="en">Hierarchy / Flowchart / Pseudocode</td><td><span class="en">Parts relate / graphically depicts / English-like phrases</span> — علاقة الأجزاء / رسم الخطوات / جمل شبه إنجليزي، والتلاتة مستقلين عن اللغة</td></tr>
+      <tr><td class="en">Flowchart Symbols</td><td><span class="en">Oval Start/End, parallelogram Input/Output, rectangle Process, diamond Decision</span> — بيضاوي بداية/نهاية، متوازي إدخال/إخراج، مستطيل عملية، معين قرار</td></tr>
+      <tr><td class="en">Sequence / Decision / Loop</td><td><span class="en">Line by line / yes-no / over and over; Goto forbidden</span> — سطر ورا سطر / نعم ولا / تكرار، وGoto ممنوع</td></tr>
+      <tr><td class="en">WHILE / DO WHILE / FOR</td><td><span class="en">Check first, may run 0 times / at least once / known count</span> — شرط قبل / مرة على الأقل / عدد معروف</td></tr>
+      <tr><td class="en">Stamps / Average</td><td><span class="en">Sheets ÷ 5, round up / Sum ÷ Counter</span> — اقسم على 5 وقرّب لفوق / المجموع على العدد</td></tr>
+    </table></div>
+    <h3><span class="en">Lectures 8–10 — C, First 5 Pages Only</span> • ليكتشر 8–10 — لغة C، أول 5 صفحات بس</h3>
+    <div class="tblwrap"><table>
+      <tr><th><span class="en">Term</span> • المصطلح</th><th><span class="en">Key Line</span> • السطر اللي بييجي في الامتحان</th></tr>
+      <tr><td class="en">C</td><td><span class="en">General-purpose, Dennis Ritchie, Bell Labs, 1972, written for UNIX, fast because compiled</span> — عامة الأغراض، اتعملت عشان UNIX، سريعة لأنها مترجمة</td></tr>
+      <tr><td class="en">C++</td><td><span class="en">Extension of C, almost same syntax + classes and objects</span> — امتداد لـ C بنفس الصياغة تقريبًا + كلاسات وأوبجكتس</td></tr>
+    </table></div>
+    <p><span class="en">Trap words: NOT / EXCEPT reverse the question.</span> — كلمات النفي والاستثناء بتعكس المطلوب: دور على الاختيار الغلط.</p>
+  </div>
+</section>
+<section id="decoder">
+  <h2 class="sec"><span class="tag">Question Decoder — Before the Quizzes</span>مفكّك سؤال المادة — قبل الكويزات</h2>
+  <p class="lead">الكلمة الإنجليزي اللي تشوفها في السؤال: معناها وتعمل إيه، على التحديد بس. امتحان الـ IT اختياري بالإنجليزي، وأغلب الأسئلة تعريفات ومقارنات — متترجمش السؤال كله، دوّر على الكلمة المفتاحية وهي هتدلّك على الإجابة. خلي القسم ده قدامك وانت بتحل الكويزات اللي تحت.<span class="en-lead">The English keyword you see in the question: its meaning and what to do. Keep this section open while you solve the quizzes below.</span></p>
+  <div class="card">
+    <h3>ابدأ من هنا: ليكتشر 4 لحد 6 — حل المشكلات <span class="en">Start Here: Lectures 4–6 — Problem Solving</span></h3>
+    <div class="tblwrap"><table class="kwtab">
+      <tr><th><span class="en">Word in the Question</span> • الكلمة في السؤال</th><th><span class="en">Meaning &amp; What to Do</span> • معناها وتعمل إيه</th></tr>
+      <tr><td class="en">Algorithm</td><td>خطوات حل المشكلة بالترتيب، خطوة ورا خطوة</td></tr>
+      <tr><td class="en">Flowchart</td><td>رسم الخطوات بأشكال: بيضاوي بداية ونهاية، معين قرار، مستطيل عملية</td></tr>
+      <tr><td class="en">Pseudocode</td><td>نفس الخطوات مكتوبة بكلام شبه الكود من غير لغة برمجة</td></tr>
+      <tr><td class="en">Selection / IF...ELSE</td><td>اختيار: الشرط صح؟ نفّذ ده، غلط؟ نفّذ التاني</td></tr>
+      <tr><td class="en">WHILE</td><td>تكرار والشرط بيتفحص الأول: ممكن ميدخلش ولا مرة</td></tr>
+      <tr><td class="en">DO...WHILE</td><td>تكرار بيتنفذ مرة على الأقل وبعدين يفحص الشرط</td></tr>
+      <tr><td class="en">FOR</td><td>تكرار بعدد مرات معروف من الأول</td></tr>
+      <tr><td class="en">SWITCH / CASE</td><td>اختيار من حالات كتير حسب قيمة واحدة</td></tr>
+      <tr><td class="en">Hierarchy Chart</td><td>تقسيم المشكلة لأجزاء صغيرة من فوق لتحت</td></tr>
+    </table></div>
+  </div>
+  <div class="card">
+    <h3>البوابات المنطقية <span class="en">Logic Gates</span></h3>
+    <div class="tblwrap"><table class="kwtab">
+      <tr><th><span class="en">Word in the Question</span> • الكلمة في السؤال</th><th><span class="en">Meaning &amp; What to Do</span> • معناها وتعمل إيه</th></tr>
+      <tr><td class="en">AND</td><td>الخرج 1 بس لو المدخلين الاتنين 1</td></tr>
+      <tr><td class="en">OR</td><td>الخرج 1 لو أي مدخل واحد على الأقل 1</td></tr>
+      <tr><td class="en">NOT</td><td>بيعكس: 1 تبقى 0 و0 تبقى 1</td></tr>
+      <tr><td class="en">XOR</td><td>الخرج 1 لو المدخلين مختلفين بس</td></tr>
+      <tr><td class="en">NAND / NOR</td><td>نفس البوابتين اللي فوق بس الخرج معكوس في الآخر</td></tr>
+      <tr><td class="en">Truth Table</td><td>جدول كل الاحتمالات وخرج كل احتمال</td></tr>
+    </table></div>
+  </div>
+  <div class="card">
+    <h3>ليكتشر 1 لحد 3: الأساسيات <span class="en">Lectures 1–3: The Basics</span></h3>
+    <div class="tblwrap"><table class="kwtab">
+      <tr><th><span class="en">Word in the Question</span> • الكلمة في السؤال</th><th><span class="en">Meaning &amp; What to Do</span> • معناها وتعمل إيه</th></tr>
+      <tr><td class="en">Input / Output</td><td>الإدخال بيدخّل بيانات للجهاز، والإخراج بيطلّع النتيجة ليك</td></tr>
+      <tr><td class="en">CPU</td><td>المعالج: بينفّذ التعليمات وبيعمل العمليات</td></tr>
+      <tr><td class="en">RAM — Volatile</td><td>ذاكرة مؤقتة: البيانات بتضيع لما الكهربا تفصل</td></tr>
+      <tr><td class="en">ROM / Storage — Non-volatile</td><td>تخزين دائم: البيانات بتفضل حتى والجهاز مطفي</td></tr>
+      <tr><td class="en">Operating System</td><td>نظام التشغيل: الوسيط بينك وبين الهاردوير والبرامج</td></tr>
+      <tr><td class="en">Source Code / Machine Code</td><td>كود المبرمج بيتحول لكود آلة يفهمه المعالج</td></tr>
+    </table></div>
+  </div>
+  <div class="card">
+    <h3>مقدمة لغة سي: أول 5 صفحات بس <span class="en">Introduction to C: First 5 Pages Only</span></h3>
+    <div class="tblwrap"><table class="kwtab">
+      <tr><th><span class="en">Word in the Question</span> • الكلمة في السؤال</th><th><span class="en">Meaning &amp; What to Do</span> • معناها وتعمل إيه</th></tr>
+      <tr><td class="en">General-purpose</td><td>لغة عامة: تنفع لأنواع برامج كتير</td></tr>
+      <tr><td class="en">Compiled / Fast</td><td>بتترجم مرة واحدة لملف تنفيذي، عشان كده سريعة</td></tr>
+      <tr><td class="en">UNIX</td><td>نظام التشغيل اللي اللغة اتعملت عشان تبنيه أصلًا سنة 1972</td></tr>
+      <tr><td class="en">C++ = C + Classes &amp; Objects</td><td>الفرق الأساسي: النسخة الأحدث فيها كلاسات وأوبجكتس</td></tr>
+    </table></div>
+  </div>
+  <div class="warn"><b><span class="en">Watch out for these traps</span> — خد بالك من الفخاخ دي:</b> <span class="en">NOT / EXCEPT</span> كلمات النفي والاستثناء في السؤال بتعكس المطلوب: دور على الاختيار الغلط. <span class="en">Negation words reverse what is asked — look for the wrong choice.</span></div>
+  <div class="card">
+    <h3>كلمات تانية هتقابلك في صياغة السؤال نفسه <span class="en">More Words in the Question Wording Itself</span></h3>
+    <div class="tblwrap"><table>
+      <tr><th><span class="en">You See in the Question</span> • تشوف في السؤال</th><th><span class="en">Meaning</span> • معناها</th><th><span class="en">What the Question Wants</span> • السؤال عاوز إيه؟</th></tr>
+      <tr><td class="en">What is meant by…?</td><td>إيه المقصود بـ…؟</td><td>تعريف المصطلح اللي بعده على طول</td></tr>
+      <tr><td class="en">Which of the following…?</td><td>أيّ من اللي جاي…؟</td><td>اختيار واحد صح — استبعد الغلط الأول</td></tr>
+      <tr><td class="en">volatile</td><td>متطايرة</td><td>بتتمسح لما الكهربا تقطع ← <span class="en">RAM</span></td></tr>
+      <tr><td class="en">nonvolatile / permanent</td><td>غير متطايرة / دائمة</td><td>بتفضل بعد قطع الكهربا ← <span class="en">ROM / Hard disk</span></td></tr>
+      <tr><td class="en">temporary holding place</td><td>مكان تخزين مؤقت</td><td><span class="en">Memory (RAM)</span></td></tr>
+      <tr><td class="en">brain of the computer</td><td>مخ الكمبيوتر</td><td><span class="en">CPU</span></td></tr>
+      <tr><td class="en">at least one input is 1</td><td>مدخل واحد على الأقل = 1</td><td>بوابة <span class="en">OR</span></td></tr>
+      <tr><td class="en">only if both inputs are 1</td><td>بس لو المدخلين 1</td><td>بوابة <span class="en">AND</span></td></tr>
+      <tr><td class="en">flipped / inverted</td><td>معكوس / مقلوب</td><td>بوابة <span class="en">NOT</span></td></tr>
+      <tr><td class="en">step-by-step procedure</td><td>خطوات مرتبة لحل مشكلة</td><td><span class="en">Algorithm</span></td></tr>
+      <tr><td class="en">graphically depicts</td><td>بيرسم الخطوات</td><td><span class="en">Flowchart</span></td></tr>
+      <tr><td class="en">English-like phrases</td><td>جمل شبه الإنجليزي</td><td><span class="en">Pseudocode</span></td></tr>
+      <tr><td class="en">over and over / repeated</td><td>بيتكرر مرة ورا مرة</td><td><span class="en">Looping</span></td></tr>
+      <tr><td class="en">classes and objects</td><td>كلاسات وأوبجكتس</td><td><span class="en">C++</span> مش <span class="en">C</span></td></tr>
+    </table></div>
+    <div class="ex"><b class="t"><span class="en">Decoding Example:</span> مثال تفكيك:</b>
+      <p class="en" style="margin:4px 0">Which memory is <u>volatile</u> and loses its data when the power is turned off?</p>
+      <p style="margin:0">متترجمش كله. كلمة <span class="kw">volatile</span> لوحدها كفاية: متطايرة = بتتمسح مع قطع الكهربا = <span class="en">RAM</span>. خلاص، اختار وكمّل.</p>
+    </div>
+  </div>
+</section>
+<section id="quiz">
+  <h2 class="sec"><span class="tag">Interactive Quiz — In English, Like the Exam</span>الكويزات — بالإنجليزي زي الامتحان</h2>
+  <p class="lead">الأسئلة من محتوى المحاضرات نفسها وبنفس صياغتها، وتحت كل سؤال ترجمته بالعربي. اختار إجابة وهتعرف فورًا صح ولا غلط وليه. الكلمة المفتاحية في الشرح مظللة — دي اللي تدوّر عليها في الامتحان.<span class="en-lead">Questions from the lectures themselves, with an Arabic translation under each one. Pick an answer and see instantly if it is right, and why.</span></p>
+  <div class="filters" id="filters">
+    <button type="button" data-f="all" class="on"><span class="en">All Questions</span> • كل الأسئلة</button>
+    <button type="button" data-f="lec123"><span class="en">Lectures 1–3</span> • ليكتشر 1–3</button>
+    <button type="button" data-f="gates"><span class="en">Logic Gates</span> • البوابات المنطقية</button>
+    <button type="button" data-f="lec456"><span class="en">Lectures 4–6</span> • ليكتشر 4–6</button>
+    <button type="button" data-f="lec810"><span class="en">Lectures 8–10</span> • ليكتشر 8–10</button>
+    <button type="button" data-f="random"><span class="en">Quick Exam: 15 Random</span> • امتحان سريع: 15 عشوائي</button>
+  </div>
+  <div class="card" id="quizCard">
+    <div class="qmeta"><span id="qpos"></span><span id="qscore"></span></div>
+    <div class="qbar"><i id="qfill"></i></div>
+    <div id="qbody"></div>
+    <div class="qnav">
+      <button class="btn" id="qprev" type="button"><span class="en">Previous</span> • السابق</button>
+      <button class="btn primary" id="qnext" type="button"><span class="en">Next</span> • التالي</button>
+    </div>
+  </div>
+</section>
+<footer><span class="en">Study in order: understand the explanation, try the simulator, then solve the quizzes until you get full marks. Good luck, Mostafa.</span><br>ذاكر بالترتيب: افهم الشرح، جرّب المحاكي بإيدك، وبعدين حل الكويزات لحد ما تجيب العلامة الكاملة. بالتوفيق يا مصطفي.</footer>
+</div>
+<script>
+var GATES = [
+  {n:"AND", f:function(a,b){return a&&b?1:0}, note:"AND outputs 1 only if both inputs are 1. X = A·B — AND: بتطلّع 1 بس لو المدخلين الاتنين 1. X = A·B", two:true},
+  {n:"OR", f:function(a,b){return (a||b)?1:0}, note:"OR outputs 1 if at least one input is 1. X = A+B, and 1+1=1 — OR: بتطلّع 1 لو مدخل واحد على الأقل 1. X = A+B — وافتكر 1+1=1", two:true},
+  {n:"NOT", f:function(a){return a?0:1}, note:"NOT: one input, output is flipped. X = A' — NOT: مدخل واحد، والمخرج عكسه. X = A'", two:false},
+  {n:"Buffer", f:function(a){return a}, note:"Buffer: one input, output is the same. X = A — Buffer: مدخل واحد، والمخرج زي المدخل بالظبط. X = A", two:false},
+  {n:"NAND", f:function(a,b){return (a&&b)?0:1}, note:"NAND is the opposite of AND: 0 only if both are 1. X = (AB)' — NAND: عكس AND. بتطلّع 0 بس لو الاتنين 1. X = (AB)'", two:true},
+  {n:"NOR", f:function(a,b){return (a||b)?0:1}, note:"NOR is the opposite of OR: 1 only if both are 0. X = (A+B)' — NOR: عكس OR. بتطلّع 1 بس لو الاتنين 0. X = (A+B)'", two:true},
+  {n:"XOR", f:function(a,b){return a!==b?1:0}, note:"XOR outputs 1 if the inputs are different. X = A⊕B — XOR: بتطلّع 1 لو المدخلين مختلفين. X = A⊕B = A'B + AB'", two:true},
+  {n:"XNOR", f:function(a,b){return a===b?1:0}, note:"XNOR outputs 1 if the inputs are the same. X = (A⊕B)' — XNOR: بتطلّع 1 لو المدخلين زي بعض. X = (A⊕B)' = A'B' + AB", two:true}
+];
+var gateIdx = 0, inA = 0, inB = 0;
+var gateBtns = document.getElementById("gateBtns");
+GATES.forEach(function(g,i){
+  var b = document.createElement("button");
+  b.type = "button"; b.textContent = g.n;
+  b.onclick = function(){ gateIdx = i; renderGate(); };
+  gateBtns.appendChild(b);
+});
+function renderGate(){
+  var g = GATES[gateIdx];
+  Array.prototype.forEach.call(gateBtns.children, function(b,i){ b.className = i===gateIdx ? "on" : ""; });
+  var bA = document.getElementById("inA"), bB = document.getElementById("inB");
+  bA.querySelector("span").textContent = inA;
+  bB.querySelector("span").textContent = inB;
+  bA.className = "toggle" + (inA ? " v1" : "");
+  bB.className = "toggle" + (inB ? " v1" : "");
+  bB.style.display = g.two ? "" : "none";
+  document.getElementById("outX").textContent = g.f(inA, inB);
+  document.getElementById("gateNote").textContent = g.note;
+}
+document.getElementById("inA").onclick = function(){ inA = inA ? 0 : 1; renderGate(); };
+document.getElementById("inB").onclick = function(){ inB = inB ? 0 : 1; renderGate(); };
+renderGate();
+
+var QUIZ = [
+{s:"lec123",q:"A computer is best defined as an electronic device operating under the control of…",ar:"الكمبيوتر بيتعرف إنه جهاز إلكتروني شغال تحت تحكم إيه؟",o:["instructions stored in its own memory","the user at all times","a printed manual","the Internet"],a:0,ex:"التعريف من المحاضرة: تعليمات <b>متخزنة في ذاكرته</b> — stored in its own memory هي الكلمة المفتاحية."},
+{s:"lec123",q:"Data that is organized, meaningful, and useful is called…",ar:"البيانات المنظمة وليها معنى ومفيدة اسمها إيه؟",o:["raw data","information","a program","hardware"],a:1,ex:"<b>organized, meaningful, and useful</b> = information. أما raw facts فهي data."},
+{s:"lec123",q:"Which of the following is an input device?",ar:"أيّ من اللي جاي جهاز إدخال؟",o:["monitor","speaker","keyboard","printer"],a:2,ex:"جهاز الإدخال بيدخّل البيانات والتعليمات — الكيبورد. الباقي كلهم إخراج."},
+{s:"lec123",q:"The motherboard is also called the…",ar:"الماذربورد اسمها التاني إيه؟",o:["system board","adapter card","chassis","drive bay"],a:0,ex:"Motherboard = <b>system board</b>. أما chassis فهو اسم الـ system unit."},
+{s:"lec123",q:"The \"brain\" of the computer is the…",ar:"«مخ» الكمبيوتر هو إيه؟",o:["RAM","hard disk","CPU","motherboard"],a:2,ex:"كلمة <b>brain</b> دايمًا = CPU، واسمه التاني processor."},
+{s:"lec123",q:"Which part of the CPU performs arithmetic, comparison, and logical operations?",ar:"أي جزء في الـ CPU بينفّذ العمليات الحسابية والمقارنات والمنطقية؟",o:["Control Unit","ALU","Register","System clock"],a:1,ex:"<b>arithmetic, comparison, logical</b> = ALU. أما CU فبتوجّه وتنسّق."},
+{s:"lec123",q:"The control unit…",ar:"وحدة التحكم بتعمل إيه؟",o:["stores files permanently","directs and coordinates operations in the computer","prints documents","connects to the Internet"],a:1,ex:"<b>directs and coordinates</b> — المدير اللي بيوجّه كل العمليات."},
+{s:"lec123",q:"Registers are…",ar:"الريجسترات هي إيه؟",o:["permanent storage devices","temporary high-speed storage areas in the CPU","types of printers","network cables"],a:1,ex:"<b>temporary high-speed storage</b> جوّه المعالج، بتحمل البيانات والتعليمات أثناء الشغل."},
+{s:"lec123",q:"Pipelining means the CPU…",ar:"الـ pipelining معناه إن الـ CPU…",o:["uses multiple processors","begins fetching the second instruction before completing the first","turns off between instructions","stores data on the hard disk"],a:1,ex:"يبدأ جلب التعليمة التانية قبل ما يخلّص دورة الأولى، فالمعالجة أسرع. أما أكتر من بروسيسور فده parallel processing."},
+{s:"lec123",q:"Clock speed is measured in…",ar:"سرعة الساعة بتتقاس بإيه؟",o:["bytes","gigahertz (GHz)","pixels","volts"],a:1,ex:"الـ GHz = مليار نبضة ticks في الثانية. وسرعة البروسيسور ممكن تتقاس كمان بـ MIPS."},
+{s:"lec123",q:"Which memory is volatile and loses everything when the power is turned off?",ar:"أي ذاكرة متطايرة وبتفقد كل حاجة لما الكهربا تقطع؟",o:["ROM","hard disk","RAM","flash storage"],a:2,ex:"<b>volatile</b> = RAM. عشان كده لازم تحفظ شغلك قبل ما تقفل."},
+{s:"lec123",q:"A program you are currently running is stored in…",ar:"البرنامج الشغال دلوقتي متخزن فين؟",o:["RAM","CD-ROM","the printer","ROM"],a:0,ex:"أي برنامج شغال، قدامك أو في الخلفية، موجود في <b>RAM</b> والـ CPU بياخد منه على طول."},
+{s:"lec123",q:"Which type of RAM needs to be refreshed thousands of times per second?",ar:"أي نوع RAM محتاج تحديث آلاف المرات في الثانية؟",o:["SRAM","DRAM","MRAM","ROM"],a:1,ex:"<b>DRAM</b> بيخزّن كل بت في مكثف، فمحتاج refresh مستمر. SRAM مش محتاج، وMRAM أصلًا non-volatile."},
+{s:"lec123",q:"SRAM is faster than DRAM and is typically used for…",ar:"الـ SRAM أسرع من DRAM وبيستخدم عادة في إيه؟",o:["hard disks","cache memory","printers","keyboards"],a:1,ex:"SRAM للـ <b>cache</b> (L1, L2, L3) لأنه أسرع ومش محتاج refresh، بس أغلى."},
+{s:"lec123",q:"MRAM is different from DRAM and SRAM because it is…",ar:"الـ MRAM مختلف عن DRAM وSRAM لأنه…",o:["slower than a hard disk","non-volatile — it retains data without power","made of paper","only for printers"],a:1,ex:"MRAM بيخزّن بحالات <b>مغناطيسية</b> فهو non-volatile، عكس DRAM وSRAM المتطايرين."},
+{s:"lec123",q:"Cache memory helps speed up the computer by storing…",ar:"ذاكرة الكاش بتسرّع الكمبيوتر بتخزين إيه؟",o:["all your files","frequently used instructions and data","the operating system only","deleted files"],a:1,ex:"<b>frequently used</b> — اللي بيتستخدم كتير يبقى قريب من البروسيسور."},
+{s:"lec123",q:"ROM is…",ar:"الـ ROM هي إيه؟",o:["volatile memory","nonvolatile memory storing permanent data and instructions","a type of printer","an input device"],a:1,ex:"ROM = بيانات وتعليمات <b>دائمة</b>، nonvolatile مش بتتمسح مع قطع الكهربا."},
+{s:"lec123",q:"EEPROM can be…",ar:"الـ EEPROM ممكن…",o:["never be changed","erased electrically and reprogrammed","used as a monitor","connected to USB only"],a:1,ex:"الاسم نفسه بيقول: <b>electrically erasable</b> — تتمسح كهربائيًا ويتكتب عليها تاني."},
+{s:"lec123",q:"A byte consists of…",ar:"البايت بيتكون من إيه؟",o:["4 bits","8 bits","16 bits","100 bits"],a:1,ex:"البايت = <b>8 bits</b>، وبيدي 2 أس 8 = 256 تركيبة."},
+{s:"lec123",q:"How many different characters can one byte represent?",ar:"البايت الواحد يمثل كام حرف مختلف؟",o:["8","64","256","1024"],a:2,ex:"2<sup>8</sup> = <b>256</b> تركيبة من الأصفار والواحدات."},
+{s:"lec123",q:"Which coding system can represent all languages of the world?",ar:"أي نظام ترميز يقدر يمثل كل لغات العالم؟",o:["ASCII","EBCDIC","Unicode","binary"],a:2,ex:"<b>all languages of the world</b> = Unicode. دي كلمته المفتاحية."},
+{s:"lec123",q:"In ASCII, the capital letter D is stored as…",ar:"حرف D الكبير في ASCII بيتخزن إزاي؟",o:["01000100","11110000","00000001","10101010"],a:0,ex:"مثال المحاضرة نفسه: D = <b>01000100</b>."},
+{s:"lec123",q:"Approximately, one gigabyte (GB) is…",ar:"الجيجابايت تقريبًا قد إيه؟",o:["one thousand bytes","one million bytes","one billion bytes","one trillion bytes"],a:2,ex:"KB ألف، MB مليون، <b>GB مليار</b>، TB تريليون."},
+{s:"lec123",q:"Flash storage (SSD) is faster than a traditional hard drive because the hard drive relies on…",ar:"التخزين الفلاش أسرع من الهارد التقليدي لأن الهارد بيعتمد على…",o:["light","spinning disks, motors, and magnetism","paper tape","the Internet"],a:1,ex:"أقراص بتلف وموتور ومغناطيسية — <b>spinning disks, motors, and magnetism</b>. عيوب الفلاش: غالي وحدود إعادة كتابة."},
+{s:"lec123",q:"Programs that perform specific tasks for users are called…",ar:"البرامج اللي بتنفّذ مهام محددة للمستخدم اسمها إيه؟",o:["system software","utility programs","application software","firmware"],a:2,ex:"<b>specific tasks for users</b> = application software زي Word."},
+{s:"lec123",q:"Utility programs allow the user to perform…",ar:"برامج الأدوات بتخلي المستخدم ينفّذ إيه؟",o:["maintenance-type tasks","word processing","games only","printing photos"],a:0,ex:"<b>maintenance</b> = صيانة وإدارة الجهاز وبرامجه = utility."},
+{s:"lec123",q:"The operating system is a set of programs that…",ar:"نظام التشغيل مجموعة برامج بتعمل إيه؟",o:["coordinates all activities among computer hardware devices","only plays music","is stored in the monitor","replaces the CPU"],a:0,ex:"<b>coordinates all activities</b> وبيخليك تشغّل التطبيقات — المدير والمشرف."},
+{s:"lec123",q:"A GUI allows you to interact with software using…",ar:"الواجهة الرسومية بتخليك تتفاعل مع السوفتوير باستخدام إيه؟",o:["only typed commands","graphics and icons","voice only","a printer"],a:1,ex:"GUI = <b>graphics and icons</b> رسوميات وأيقونات."},
+{s:"lec123",q:"When a program is \"not responding\", you can stop it using…",ar:"لما برنامج يعلّق، تقدر توقفه باستخدام إيه؟",o:["the keyboard only","Task Manager (Windows) or Activity Monitor (Mac)","the power supply","a USB cable"],a:1,ex:"الـ OS بيوقف البرنامج المعلّق، والأداة هي <b>Task Manager</b> أو Activity Monitor."},
+{s:"lec123",q:"Rebooting fixes some problems because it…",ar:"إعادة التشغيل بتصلّح بعض المشاكل لأنها…",o:["adds more RAM","wipes all data from RAM and starts the OS fresh","replaces the hard disk","updates the monitor"],a:1,ex:"الريبووت بيمسح الـ <b>RAM</b> ويبدأ الـ OS من جديد نضيف."},
+{s:"lec123",q:"Machine code is…",ar:"كود الآلة هو إيه؟",o:["human-readable text","binary instructions (1s and 0s) the machine understands","a type of hardware","printed code"],a:1,ex:"الآلة محتاجة كود <b>ثنائي</b> واحدات وأصفار، والـ CPU هو اللي بينفّذه."},
+{s:"lec123",q:"A compiled language converts source code to object code…",ar:"اللغة المترجمة بتحوّل الكود المصدري لكود هدف إزاي؟",o:["on the fly, line by line","once, and then it can run many times","never","only on paper"],a:1,ex:"<b>compiled once, run many times</b> — زي ترجمة كتاب. أما on the fly فده interpreted."},
+{s:"lec123",q:"An interpreted language generates machine code…",ar:"اللغة المفسّرة بتولّد كود الآلة إزاي؟",o:["once before running","on the fly — slower to run, but no compile step","in the printer","by hand"],a:1,ex:"<b>on the fly</b> زي مترجم فوري: أبطأ في التشغيل بس مفيش خطوة ترجمة."},
+{s:"lec123",q:"Forgetting a semicolon in your code is a…",ar:"نسيان الفاصلة المنقوطة في الكود ده إيه؟",o:["logic error","syntax error","hardware error","network error"],a:1,ex:"مخالفة قواعد اللغة = <b>syntax error</b>. أما الناتج الغلط أو القسمة على صفر فده logic error."},
+{s:"lec123",q:"Dividing by zero, causing the program to crash or give wrong output, is a…",ar:"القسمة على صفر اللي بتوقّع البرنامج أو تطلّع ناتج غلط دي إيه؟",o:["syntax error","logic error (runtime error)","typing error","storage error"],a:1,ex:"<b>logic error</b> نوع من أخطاء وقت التشغيل runtime."},
+{s:"lec123",q:"Open source means…",ar:"المصدر المفتوح معناه إيه؟",o:["the source code is given to everyone, free to use and modify","the program is broken","only companies can use it","the code is printed"],a:0,ex:"ادّي الكود المصدري للكل: مفيش تراخيص، وحق التعديل للجميع — وهو اللي وصّلنا لـ Linux."},
+{s:"lec123",q:"A serial port transmits…",ar:"المنفذ التسلسلي بينقل إيه؟",o:["many bits at a time","one bit of data at a time","only images","electricity only"],a:1,ex:"<b>one bit at a time</b> — لأجهزة بطيئة زي الماوس والكيبورد. أكتر من بت في المرة ده parallel."},
+{s:"lec123",q:"A USB port can connect up to how many peripherals?",ar:"منفذ USB يقدر يوصّل لحد كام جهاز طرفي؟",o:["4","16","127","1000"],a:2,ex:"<b>127</b> جهاز بنوع موصّل واحد، وبيتوصل ورا بعض daisy chain."},
+{s:"lec123",q:"The system bus connects…",ar:"باص النظام بيوصّل إيه بإيه؟",o:["the printer to the monitor","the processor and RAM","the keyboard to the mouse","two computers in different cities"],a:1,ex:"System bus = <b>processor ↔ RAM</b>. أما expansion bus فبيوصّل البروسيسور بالأجهزة الطرفية."},
+{s:"lec123",q:"Bus width determines…",ar:"عرض الباص بيحدد إيه؟",o:["the size of the monitor","the number of bits transmitted at one time","the price of the computer","the number of USB ports"],a:1,ex:"عدد البتات اللي بتتنقل في المرة. أما word size فهو عدد البتات اللي البروسيسور بينفّذها في المرة."},
+{s:"lec123",q:"The fastest, most powerful, and most expensive computer, used for complex mathematical calculations, is the…",ar:"أسرع وأقوى وأغلى كمبيوتر، وبيستخدم لحسابات رياضية معقدة، هو إيه؟",o:["mainframe","midrange server","supercomputer","notebook"],a:2,ex:"<b>fastest, most powerful, most expensive</b> = supercomputer."},
+{s:"lec123",q:"On a network, the server… and the client…",ar:"على الشبكة، السيرفر بيعمل إيه والعميل بيعمل إيه؟",o:["manages the resources / accesses the resources","prints / scans","stores nothing / stores everything","is the cable / is the plug"],a:0,ex:"السيرفر <b>بيدير</b> موارد الشبكة، والعميل <b>بيوصلها</b>."},
+{s:"lec123",q:"A Web site is…",ar:"الموقع الإلكتروني هو إيه؟",o:["a single Web page","a collection of related Web pages","the whole Internet","a network cable"],a:1,ex:"الموقع = <b>مجموعة صفحات ويب مرتبطة</b>. والـ WWW مليارات الصفحات."},
+{s:"gates",q:"In Boolean algebra, 1 + 1 equals…",ar:"في جبر بوليان، 1+1 بتساوي كام؟",o:["2","10","1","0"],a:2,ex:"الزائد هنا OR مش جمع حسابي: <b>1+1=1</b> لأن الناتج لازم يفضل 0 أو 1."},
+{s:"gates",q:"An AND gate outputs 1 only if…",ar:"بوابة AND بتطلّع 1 بس لو…",o:["at least one input is 1","both inputs are 1","the inputs are different","both inputs are 0"],a:1,ex:"<b>only if both inputs are 1</b> — دي جملة AND في المحاضرة."},
+{s:"gates",q:"An OR gate outputs 1 if…",ar:"بوابة OR بتطلّع 1 لو…",o:["both inputs are 1 only","at least one input is 1","the inputs are equal","the input is flipped"],a:1,ex:"<b>at least one</b> — واحد على الأقل 1 يكفي."},
+{s:"gates",q:"For A=1 and B=0, the XOR output is…",ar:"لو A=1 وB=0، مخرج XOR كام؟",o:["0","1","2","cannot tell"],a:1,ex:"XOR بتطلّع 1 لما المدخلين <b>مختلفين</b>، وهنا مختلفين فعلًا."},
+{s:"gates",q:"For A=1 and B=1, the NAND output is…",ar:"لو A=1 وB=1، مخرج NAND كام؟",o:["1","0","2","A"],a:1,ex:"NAND عكس AND: الـ AND هنا 1، فالعكس <b>0</b>. دي الحالة الوحيدة اللي NAND بتطلّع فيها 0."},
+{s:"gates",q:"A NOR gate outputs 1 only when…",ar:"بوابة NOR بتطلّع 1 بس لما…",o:["both inputs are 1","both inputs are 0","the inputs differ","one input is 1"],a:1,ex:"NOR عكس OR: الـ OR بتطلّع 0 بس لما الاتنين 0، فالعكس 1 في الحالة دي بس."},
+{s:"gates",q:"The NOT gate…",ar:"بوابة NOT بتعمل إيه؟",o:["adds two inputs","outputs the flipped input","outputs the same input","multiplies two inputs"],a:1,ex:"<b>flipped</b> — مدخل واحد والمخرج عكسه: ~1=0 و~0=1. اللي بيطلّع زي المدخل ده Buffer."},
+{s:"gates",q:"XNOR outputs 1 when the inputs are…",ar:"بوابة XNOR بتطلّع 1 لما المدخلين…",o:["different","the same","both flipped","unknown"],a:1,ex:"XNOR هي المساواة equivalence: 1 لما المدخلين <b>زي بعض</b>، عكس XOR بالظبط."},
+{s:"gates",q:"The Boolean function of a NAND gate is…",ar:"الدالة البوليانية لبوابة NAND هي إيه؟",o:["X = A+B","X = (AB)'","X = A⊕B","X = A'"],a:1,ex:"NAND = AND وبعدين قلب: <b>X = (AB)'</b>. الشرطة بره القوس هي الـ NOT."},
+{s:"gates",q:"XOR can be written using AND, OR, and NOT as…",ar:"الـ XOR بتتكتب بـ AND وOR وNOT إزاي؟",o:["x·y + x·y","x'·y + x·y'","x + y","(x + y)'"],a:1,ex:"<b>x'y + xy'</b>: (مش x وy) أو (x ومش y) — يعني مختلفين بس."},
+{s:"gates",q:"Logic gates are made up of…",ar:"البوابات المنطقية متكونة من إيه؟",o:["resistors only","transistors","batteries","cables"],a:1,ex:"الهاردوير دوائر، والدوائر بوابات، والبوابات متكونة من <b>ترانزستورات</b>."},
+{s:"gates",q:"In simplifying F = x'y'z + xy'(z' + z), the term (z' + z) equals…",ar:"في تبسيط المعادلة، الحد (z'+z) بيساوي كام؟",o:["0","z","1","z'"],a:2,ex:"أي متغير أو عكسه = <b>1</b> دايمًا. دي مفتاح التبسيط في مثال المحاضرة."},
+{s:"lec456",q:"An algorithm is…",ar:"الخوارزمية هي إيه؟",o:["a programming language","a step-by-step series of instructions for solving a problem","a type of computer","a flowchart symbol"],a:1,ex:"<b>step-by-step</b> — خطوات مرتبة لحل مشكلة، والوصفة مثال عليها."},
+{s:"lec456",q:"A programmer is a person who…",ar:"المبرمج هو شخص بيعمل إيه؟",o:["only uses programs","solves problems by writing programs on a computer","repairs hardware","sells computers"],a:1,ex:"بيحلل المشكلة، يطوّر خطة، وبعدين يكتب البرنامج ويختبره. اللي بيستخدم بس ده user."},
+{s:"lec456",q:"Most programs do three things:",ar:"أغلب البرامج بتعمل تلات حاجات:",o:["print, scan, copy","input, processing, and output","boot, shutdown, restart","save, delete, rename"],a:1,ex:"تاخد بيانات، تعالجها، تطلّع معلومة: <b>input, processing, output</b>."},
+{s:"lec456",q:"The first step in the program development cycle is…",ar:"أول خطوة في دورة تطوير البرنامج هي إيه؟",o:["Code","Design","Analyze: define the problem","Test and debug"],a:2,ex:"<b>Analyze</b> الأول: عرّف المشكلة والمدخلات والمعالجة والمخرجات، وبعدين Design."},
+{s:"lec456",q:"\"Translate the algorithm into a programming language\" is the step called…",ar:"«ترجمة الخوارزمية للغة برمجة» دي خطوة اسمها إيه؟",o:["Analyze","Code","Document","Design"],a:1,ex:"<b>Code</b> — بعد ما صممت الخوارزمية في خطوة Design."},
+{s:"lec456",q:"The last step in the program development cycle is…",ar:"آخر خطوة في دورة تطوير البرنامج هي إيه؟",o:["Test and debug","Complete the documentation","Code","Analyze"],a:1,ex:"التوثيق <b>documentation</b> آخر خطوة، بعد الاختبار والتصحيح."},
+{s:"lec456",q:"Which tool graphically depicts the logical steps to carry out a task?",ar:"أي أداة بترسم الخطوات المنطقية لتنفيذ مهمة؟",o:["Pseudocode","Hierarchy chart","Flowchart","Compiler"],a:2,ex:"<b>graphically depicts</b> = flowchart. أما pseudocode فجمل شبه إنجليزي."},
+{s:"lec456",q:"Pseudocode uses…",ar:"الـ pseudocode بيستخدم إيه؟",o:["only symbols and shapes","English-like phrases to outline the program","machine code","binary numbers"],a:1,ex:"<b>English-like phrases</b> مع شوية مصطلحات برمجة لعرض خطة البرنامج."},
+{s:"lec456",q:"A hierarchy chart shows…",ar:"المخطط الهرمي بيوري إيه؟",o:["how the different parts of a program relate to each other","the price of the program","the computer's memory","the network cables"],a:0,ex:"أجزاء البرنامج وعلاقتها ببعض. أسماؤه التانية: structure chart وHIPO وtop-down."},
+{s:"lec456",q:"Flowcharts, pseudocode, and hierarchy charts are planning tools that are…",ar:"الأدوات التلاتة دي أدوات تخطيط صفتها إيه؟",o:["dependent on the programming language","not dependent on the programming language being used","only for C++","only for beginners"],a:1,ex:"بتخطط بيهم قبل اختيار اللغة أصلًا — <b>مستقلين عن لغة البرمجة</b>."},
+{s:"lec456",q:"The divide-and-conquer method means…",ar:"طريقة فرّق تسد معناها إيه؟",o:["writing one huge program","breaking a large problem into smaller problems and solving the small ones first","deleting half the code","using two computers"],a:1,ex:"قسّم المشكلة الكبيرة لوحدات <b>modules</b> صغيرة وحلها الأول."},
+{s:"lec456",q:"Following instructions from one line to the next without skipping any lines is…",ar:"تنفيذ التعليمات سطر ورا سطر من غير نطّ أي سطر ده إيه؟",o:["Decision","Looping","Sequence","Unconditional branch"],a:2,ex:"<b>Sequence</b> — تسلسل عادي سطر ورا سطر."},
+{s:"lec456",q:"A series of instructions executed over and over is…",ar:"مجموعة تعليمات بتتنفذ مرة ورا مرة دي إيه؟",o:["Sequence","Looping","Decision","Documentation"],a:1,ex:"<b>over and over</b> = looping / repetition."},
+{s:"lec456",q:"Structured programming forbids…",ar:"البرمجة المهيكلة بتمنع إيه؟",o:["loops","decisions","the unconditional branch (Goto)","sequences"],a:2,ex:"بتستخدم sequence وdecision وloop، وبتمنع <b>Goto</b> النطّ العشوائي."},
+{s:"lec456",q:"Using the stamps rule (one stamp per 5 sheets or fraction), 12 sheets need…",ar:"بقاعدة الطوابع (طابع لكل 5 ورقات أو جزء منها)، 12 ورقة تحتاج كام طابع؟",o:["2 stamps","3 stamps","12 stamps","5 stamps"],a:1,ex:"12 ÷ 5 = 2.4 ونقرّب <b>لفوق</b> = 3. كلمة «أو جزء منها» هي سبب التقريب لفوق."},
+{s:"lec456",q:"In the NYC streets example, even-numbered streets are…",ar:"في مثال شوارع نيويورك، الشوارع الزوجية اتجاهها إيه؟",o:["Westbound","Eastbound","Northbound","closed"],a:1,ex:"زوجي = <b>Eastbound</b> شرق، فردي = Westbound غرب."},
+{s:"lec456",q:"In the class average algorithm, the average equals…",ar:"في خوارزمية متوسط الفصل، المتوسط بيساوي إيه؟",o:["Sum × Counter","Sum / Counter","Counter / Sum","Sum − Counter"],a:1,ex:"المجموع على العدد: <b>Sum / Counter</b>. الـ Counter بيعدّ والـ Sum بيجمع."},
+{s:"lec456",q:"Set x=1; WHILE x<=10: Print x; x=x+1. How many numbers are printed?",ar:"الحلقة دي بتطبع كام رقم؟",o:["9","10","11","infinite"],a:1,ex:"من 1 لـ 10 = <b>10 أرقام</b>. لما x تبقى 11 الشرط يبقى غلط وتقف."},
+{s:"lec456",q:"A DO WHILE loop is different from a WHILE loop because it…",ar:"حلقة DO WHILE مختلفة عن WHILE لأنها…",o:["never runs","executes its body at least once before checking the condition","needs no condition","only counts months"],a:1,ex:"الجسم بيتنفذ الأول وبعدين الشرط — <b>مرة على الأقل</b>، عشان كده بتنفع للتحقق من المدخلات."},
+{s:"lec456",q:"FOR month=1 to 12 STEP 1 prints how many lines?",ar:"حلقة FOR دي بتطبع كام سطر؟",o:["1","11","12","13"],a:2,ex:"من 1 لـ 12 بزيادة 1 = <b>12 سطر</b>. FOR لما عدد المرات معروف من الأول."},
+{s:"lec456",q:"In the multiples-of-5 pseudocode, the condition N % 5 == 0 means…",ar:"في كود مضاعفات 5، الشرط ده معناه إيه؟",o:["N divided by 5 equals 0","the remainder of N divided by 5 is 0, so N is a multiple of 5","N is less than 5","N equals 5"],a:1,ex:"علامة % هي <b>باقي القسمة</b>: باقي صفر يعني N من مضاعفات 5. و== للمقارنة غير = للإسناد."},
+{s:"lec456",q:"IF average is below 50 THEN Print \"FAIL\" ELSE Print \"PASS\". If the average is exactly 50, it prints…",ar:"لو المتوسط 50 بالظبط، هيطبع إيه؟",o:["FAIL","PASS","both","nothing"],a:1,ex:"<b>below</b> يعني أقل تمامًا من 50، فالـ 50 نفسها مش أقل — بتروح ELSE وتطبع PASS."},
+{s:"lec456",q:"For a car traveling 50 miles in 2 hours, the processing step is…",ar:"لعربية ماشية 50 ميل في ساعتين، خطوة المعالجة هي إيه؟",o:["speed = distance × time","speed = distance / time","speed = time / distance","speed = distance + time"],a:1,ex:"<b>speed = distance / time</b> = 50/2 = 25 ميل/ساعة. المخرج الأول، وبعدين المدخلات، وبعدين المعالجة."},
+{s:"lec810",q:"The C programming language was created by…",ar:"لغة C عملها مين؟",o:["Dennis Ritchie","Bill Gates","Steve Jobs","Alan Turing"],a:0,ex:"<b>Dennis Ritchie</b> في Bell Laboratories سنة 1972."},
+{s:"lec810",q:"C was created in the year…",ar:"لغة C اتعملت سنة كام؟",o:["1950","1972","1995","2010"],a:1,ex:"<b>1972</b> في معامل Bell Labs."},
+{s:"lec810",q:"C is strongly associated with UNIX because…",ar:"لغة C مرتبطة بقوة بـ UNIX لأن…",o:["it was developed to write the UNIX operating system","UNIX was written in Python","both were made in 2010","it only runs on phones"],a:0,ex:"اتطورت أصلًا عشان <b>يتكتب بيها نظام تشغيل UNIX</b>."},
+{s:"lec810",q:"C is very fast compared to Java and Python because it is a…",ar:"لغة C سريعة جدًا مقارنة بـ Java وPython لأنها إيه؟",o:["interpreted language","compiled programming language","markup language","database"],a:1,ex:"لغة <b>compiled</b> مترجمة: بتترجم مرة لـ machine code وتشتغل بسرعة."},
+{s:"lec810",q:"If you know C, learning Java, Python, C++, and C# is easier because…",ar:"لو عرفت C، تعلم اللغات دي أسهل لأن…",o:["they are the same language","the syntax is similar","they need no computer","they are older"],a:1,ex:"الصياغة <b>syntax متشابهة</b> بينهم."},
+{s:"lec810",q:"The main difference between C and C++ is that C++ supports…",ar:"الفرق الرئيسي بين C وC++ إن C++ بتدعم إيه؟",o:["classes and objects","printing","loops","variables"],a:0,ex:"<b>classes and objects</b> — دي كلمة C++ المفتاحية. الصياغة شبه واحدة في اللغتين، وC++ امتداد لـ C."}
+];
+document.getElementById("qcount").textContent = QUIZ.length;
+
+function shuffle(arr){ for(var i=arr.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=arr[i]; arr[i]=arr[j]; arr[j]=t; } return arr; }
+function prepare(q){
+  var idx = shuffle([0,1,2,3]);
+  return {s:q.s, q:q.q, ar:q.ar, ex:q.ex, o:idx.map(function(i){return q.o[i];}), a:idx.indexOf(q.a)};
+}
+var list = QUIZ.map(prepare), pos = 0, answers = {};
+function setFilter(f){
+  answers = {}; pos = 0;
+  if(f==="all") list = QUIZ.map(prepare);
+  else if(f==="random") list = shuffle(QUIZ.slice()).slice(0,15).map(prepare);
+  else list = QUIZ.filter(function(q){ return q.s===f; }).map(prepare);
+  renderQ();
+}
+document.getElementById("filters").addEventListener("click", function(e){
+  if(e.target.tagName!=="BUTTON") return;
+  Array.prototype.forEach.call(this.children, function(b){ b.className=""; });
+  e.target.className = "on";
+  setFilter(e.target.getAttribute("data-f"));
+});
+function scoreNow(){
+  var done=0, right=0;
+  list.forEach(function(q,i){ if(answers[i]!==undefined){ done++; if(answers[i]===q.a) right++; } });
+  return {done:done, right:right};
+}
+function renderQ(){
+  var q = list[pos], body = document.getElementById("qbody");
+  var sc = scoreNow();
+  document.getElementById("qpos").textContent = "Question " + (pos+1) + " of " + list.length + " • السؤال " + (pos+1) + " من " + list.length;
+  document.getElementById("qscore").textContent = "Answered " + sc.done + " — Correct " + sc.right + " • حليت " + sc.done + " — صح " + sc.right;
+  document.getElementById("qfill").style.width = (sc.done/list.length*100) + "%";
+  document.getElementById("qprev").disabled = pos===0;
+  document.getElementById("qnext").textContent = pos===list.length-1 ? "Result • النتيجة" : "Next • التالي";
+  var html = '<div class="qq"></div><p class="qar"></p><div class="opts"></div><div class="explain"></div>';
+  body.innerHTML = html;
+  body.querySelector(".qq").textContent = q.q;
+  body.querySelector(".qar").textContent = q.ar;
+  var opts = body.querySelector(".opts"), ex = body.querySelector(".explain");
+  var letters = ["A","B","C","D"];
+  q.o.forEach(function(opt,i){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = letters[i] + ".  " + opt;
+    if(answers[pos]!==undefined){
+      b.disabled = true;
+      if(i===q.a) b.className = "right";
+      else if(i===answers[pos]) b.className = "wrong";
+    }
+    b.onclick = function(){ answers[pos]=i; renderQ(); };
+    opts.appendChild(b);
+  });
+  if(answers[pos]!==undefined){
+    ex.className = "explain show";
+    ex.innerHTML = (answers[pos]===q.a ? "<b>Correct — صح يا مصطفي.</b> " : "<b>Wrong — غلط، الإجابة الصح " + letters[q.a] + ".</b> ") + q.ex;
+  }
+}
+function renderResult(){
+  var sc = scoreNow(), body = document.getElementById("qbody");
+  var pct = list.length ? Math.round(sc.right/list.length*100) : 0;
+  var msg = pct===100 ? "Full marks — you are ready for the exam. • علامة كاملة — انت جاهز للامتحان." : pct>=80 ? "Excellent — just review your mistakes. • ممتاز، راجع الغلطات بس وخلاص." : pct>=60 ? "Good — revisit the parts you missed and try again. • كويس، ارجع للشرح في الأجزاء اللي غلطت فيها وحل تاني." : "Early days — read the explanation part by part, then solve its quiz alone. • لسه بدري — ارجع اقرأ الشرح جزء جزء وحل الكويز بتاعه لوحده.";
+  document.getElementById("qpos").textContent = "Finished • خلصت";
+  document.getElementById("qscore").textContent = "Answered " + sc.done + " of " + list.length + " • حليت " + sc.done + " من " + list.length;
+  document.getElementById("qfill").style.width = "100%";
+  body.innerHTML = '<div class="scorebig"></div><p style="text-align:center;font-weight:800"></p><p style="text-align:center;color:var(--muted)"><span class="en">Tap Previous to review your answers, or pick another section above.</span><br>دوس «السابق» عشان تراجع إجاباتك سؤال سؤال، أو اختار قسم تاني من فوق.</p>';
+  body.querySelector(".scorebig").textContent = sc.right + " / " + list.length + "  (" + pct + "%)";
+  body.querySelectorAll("p")[0].textContent = msg;
+  document.getElementById("qnext").textContent = "Play Again • العب تاني من الأول";
+}
+document.getElementById("qnext").onclick = function(){
+  if(pos < list.length-1){ pos++; renderQ(); }
+  else if(document.getElementById("qnext").textContent.indexOf("Result") !== -1){ renderResult(); }
+  else { answers = {}; pos = 0; renderQ(); }
+};
+document.getElementById("qprev").onclick = function(){
+  if(document.getElementById("qnext").textContent.indexOf("Play Again") !== -1){ renderQ(); return; }
+  if(pos>0){ pos--; renderQ(); }
+};
+renderQ();
+</script>
+<script>
+(function(){
+  // Monday 11 January 2027, 1:30 PM Africa/Cairo (EET, UTC+2 in January)
+  var target = new Date("2027-01-11T13:30:00+02:00").getTime();
+  var box = document.getElementById("examCountdown");
+  var dEl = document.getElementById("cdDays"), hEl = document.getElementById("cdHours"),
+      mEl = document.getElementById("cdMins"), sEl = document.getElementById("cdSecs");
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+  function tick(){
+    var diff = target - Date.now();
+    if(diff <= 0){
+      dEl.textContent = "0"; hEl.textContent = "00"; mEl.textContent = "00"; sEl.textContent = "00";
+      box.classList.add("finished");
+      return false;
+    }
+    var totalSecs = Math.floor(diff / 1000);
+    var days = Math.floor(totalSecs / 86400);
+    var hours = Math.floor((totalSecs % 86400) / 3600);
+    var mins = Math.floor((totalSecs % 3600) / 60);
+    var secs = totalSecs % 60;
+    dEl.textContent = days;
+    hEl.textContent = pad(hours);
+    mEl.textContent = pad(mins);
+    sEl.textContent = pad(secs);
+    return true;
+  }
+  if(tick()){
+    var timer = setInterval(function(){ if(!tick()) clearInterval(timer); }, 1000);
+  }
+})();
+</script>
+
+<script>
+document.getElementById("downloadCheat").onclick = function(){
+  var sheet = document.getElementById("cheatSheet").innerHTML;
+  var html = "<!doctype html><html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\">" +
+    "<title>IT101 Cheat Sheet — ورقة غش IT</title>" +
+    "<style>body{font-family:system-ui,sans-serif;line-height:1.7;margin:24px;color:#12203c}" +
+    "table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}" +
+    "th,td{border:1px solid #cbd9ef;padding:7px 9px;text-align:right;vertical-align:top}" +
+    "th{background:#e5edfa}.en{direction:ltr;font-family:monospace}h3{margin:16px 0 6px}</style></head><body>" +
+    "<h1>IT101 Cheat Sheet — ورقة غش IT مصطفي</h1>" + sheet + "</body></html>";
+  var blob = new Blob([html], {type:"text/html;charset=utf-8"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "it101-cheat-sheet.html";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+};
+</script>
+</body>
+</html>
