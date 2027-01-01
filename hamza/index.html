@@ -52,6 +52,6 @@ document.getElementById('choosemodal').style.display='none';}
 <button class="tab" style="margin-top:8px" onclick="document.getElementById('choosemodal').style.display='none'">إلغاء</button>
 </div></div>
 
-<div id="lightbox" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:30;align-items:center;justify-content:center" onclick="this.style.display='none'">
-<img id="lightimg" style="max-width:96%;max-height:94%;border-radius:16px;border:3px solid #c9a227"></div>
+<div id="lightbox" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:30;align-items:center;justify-content:center" >
+<button id="lightclose" onclick="document.getElementById('lightbox').style.display='none'" style="position:absolute;top:18px;left:18px;width:48px;height:48px;border-radius:50%;border:2px solid #c9a227;background:#0a2447;color:#ffd76e;font-size:26px;cursor:pointer;z-index:31">✕</button><img id="lightimg" style="max-width:96%;max-height:94%;border-radius:16px;border:3px solid #c9a227"></div>
 </body></html>
