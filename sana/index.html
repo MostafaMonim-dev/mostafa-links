@@ -69,6 +69,11 @@ small{color:#9fc3e8}
 .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;justify-content:center}
 .badge{background:#071a2e;border:1px solid #355;border-radius:99px;padding:7px 12px;color:#7d97b5;font-size:14px}
 .badge.earned{border-color:#c9a227;color:#ffd76e;background:#2a2103}
+#adhkarToggle{display:block;width:100%;background:none;border:none;padding:4px;font-size:19px;font-weight:bold;color:#ffd76e;text-align:center;cursor:pointer}
+#adhkarToggle .chev{display:inline-block;transition:transform .25s;font-size:15px}
+#adhkar.open #adhkarToggle .chev{transform:rotate(180deg)}
+#adhkarBody{display:none;margin-top:10px}
+#adhkar.open #adhkarBody{display:block}
 .tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:6px}
 .tabs button.on{background:#c9a227;color:#241a00;font-weight:bold;border-color:#c9a227}
 .zikr{background:#071a2e;border:1px solid #1d4a7a;border-radius:12px;padding:12px;margin-top:10px;line-height:2}
@@ -113,10 +118,12 @@ small{color:#9fc3e8}
 <div class="bar"><i id="dhikrBar"></i></div>
 <div class="dhikr-meta"><span id="dhikrCount">0 / 100</span><span id="dhikrMsg"></span><button class="mini" id="dhikrReset">تصفير عداد النهاردة</button></div>
 </section>
-<section class="panel" id="adhkar"><h2>🤲 الأذكار</h2>
+<section class="panel" id="adhkar"><button id="adhkarToggle" aria-expanded="false">🤲 الأذكار <span class="chev">▼</span></button>
+<div id="adhkarBody">
 <div class="tabs"><button data-tab="morning" class="on">🌅 أذكار الصباح</button><button data-tab="evening">🌆 أذكار المساء</button><button data-tab="after">🕌 بعد الصلاة</button></div>
 <div id="adhkarList"></div>
 <div class="dhikr-meta" style="margin-top:10px"><span id="adhkarProg"></span><button class="mini" id="adhkarReset">تصفير القسم ده</button></div>
+</div>
 </section>
 <nav id="strip"></nav><main id="days"></main>
 <script>
@@ -531,6 +538,10 @@ document.getElementById("adhkarReset").addEventListener("click",function(){
   var tk=todayKey();
   if(adhkarState[tk]){delete adhkarState[tk][curTab];saveJSON(ADHKAR_KEY,adhkarState)}
   renderAdhkar();
+});
+document.getElementById("adhkarToggle").addEventListener("click",function(){
+  var sec=document.getElementById("adhkar"),open=sec.classList.toggle("open");
+  this.setAttribute("aria-expanded",open?"true":"false");
 });
 renderAdhkar();
 window.__sana={pointsFor:pointsFor,renderPoints:renderPoints,renderDhikr:renderDhikr};
