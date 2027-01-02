@@ -78,7 +78,7 @@ small{color:#9fc3e8}
 .tabs button.on{background:#c9a227;color:#241a00;font-weight:bold;border-color:#c9a227}
 .zikr{background:#071a2e;border:1px solid #1d4a7a;border-radius:12px;padding:12px;margin-top:10px;line-height:2}
 .zikr.done{border-color:#2ecc71;opacity:.85}
-.zikr .txt{font-size:17px}
+.zikr .txt{font-size:17px;white-space:pre-wrap}
 .zikr .virtue{color:#9fc3e8;font-size:13px;line-height:1.8}
 .zikr .row{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px}
 .zikr .cnt{color:#ffd76e;font-weight:bold}
@@ -97,6 +97,21 @@ small{color:#9fc3e8}
 #botSugg button{font-size:13px;padding:6px 10px;border-radius:99px}
 #botForm{display:flex;gap:8px;padding:10px;border-top:1px solid #1d4a7a}
 #botInput{flex:1;min-width:0}
+
+/* ===== Leaderboard ===== */
+#leaderboard{border-color:#c9a227}
+.lb-note{text-align:center;color:#9fc3e8;line-height:1.9}
+.lb-form{display:grid;gap:8px;max-width:420px;margin:10px auto}
+.lb-form input{width:100%;box-sizing:border-box;padding:11px;border-radius:10px;border:1px solid #1d4a7a;background:#071a2e;color:#fff;font-size:16px}
+.lb-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.lb-actions button{flex:1;min-width:130px}
+.lb-primary{background:#c9a227;color:#241a00;font-weight:bold;border-color:#c9a227}
+#lbMsg{text-align:center;color:#ffd76e;min-height:24px;line-height:1.8}
+.lb-table{width:100%;border-collapse:collapse;margin-top:10px}
+.lb-table th,.lb-table td{padding:10px 8px;border-bottom:1px solid #1d4a7a;text-align:center}
+.lb-table th{color:#9fc3e8}
+.lb-table tr.me{background:#2a2103;color:#ffd76e;font-weight:bold}
+.lb-user{text-align:center;color:#2ecc71;font-weight:bold;margin:8px 0}
 #adhanBtn.on{background:#2ecc71;color:#04240f;border-color:#2ecc71;font-weight:bold}
 </style></head><body>
 <header><h1>🕌 سنة مصطفي 2027 — صلاة وعادة وحديث</h1>
@@ -111,6 +126,10 @@ small{color:#9fc3e8}
 <div id="challenges"></div>
 <div class="badges" id="badges"></div>
 </section>
+
+<section class="panel" id="leaderboard"><h2>🏆 جدول الترتيب</h2>
+<div id="lbBody"><p class="lb-note">جاري تجهيز جدول الترتيب…</p></div>
+</section>
 <section id="times" hidden><h2>🕐 مواقيت الصلاة النهاردة — أسيوط</h2><div class="sub" id="timesDate"></div><div id="nextPrayer"></div><div class="times-grid" id="timesGrid"></div></section>
 <div class="actions"><button id="installBtn" hidden>📲 ثبّت التطبيق</button><button id="notifyBtn">🔔 فعّل تنبيه الصلاة</button></div>
 <section class="panel" id="dhikr"><h2>📿 عداد الذكر اليومي</h2>
@@ -120,7 +139,7 @@ small{color:#9fc3e8}
 </section>
 <section class="panel" id="adhkar"><button id="adhkarToggle" aria-expanded="false">🤲 الأذكار <span class="chev">▼</span></button>
 <div id="adhkarBody">
-<div class="tabs"><button data-tab="morning" class="on">🌅 أذكار الصباح</button><button data-tab="evening">🌆 أذكار المساء</button><button data-tab="after">🕌 بعد الصلاة</button></div>
+<p class="lb-note">أذكار مفصّلة من حصن المسلم: النص كامل، عدد المرات، الفضل والمصدر، وعدّاد لكل ذكر. أذكار الصباح بعد الفجر، والمساء بعد العصر/المغرب.</p><div class="tabs"><button data-tab="morning" class="on">🌅 أذكار الصباح</button><button data-tab="evening">🌆 أذكار المساء</button><button data-tab="after">🕌 بعد الصلاة</button></div>
 <div id="adhkarList"></div>
 <div class="dhikr-meta" style="margin-top:10px"><span id="adhkarProg"></span><button class="mini" id="adhkarReset">تصفير القسم ده</button></div>
 </div>
@@ -464,7 +483,7 @@ var MORNING_EVENING=[
   n:1,v:"رواه مسلم"},
  {t:"آية الكرسي: «اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ» [البقرة: 255]",
   n:1,v:"من قالها حين يصبح حُفظ من الجن حتى يمسي، ومن قالها حين يمسي حُفظ حتى يصبح — رواه الترمذي"},
- {t:"«قُلْ هُوَ اللَّهُ أَحَدٌ» و«قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ» و«قُلْ أَعُوذُ بِرَبِّ النَّاسِ» (المعوذات الثلاث كاملة)",n:3,v:"تكفيك من كل شيء — رواه أبو داود والترمذي"},
+ {t:"المعوذات الثلاث كاملة:\n«قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ» [الإخلاص]\n«قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ» [الفلق]\n«قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ» [الناس]",n:3,v:"تكفيك من كل شيء — رواه أبو داود والترمذي"},
  {t:"سيد الاستغفار: اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك عليّ، وأبوء بذنبي فاغفر لي، فإنه لا يغفر الذنوب إلا أنت.",
   n:1,v:"من قالها موقنًا بها حين يمسي فمات دخل الجنة، وكذلك حين يصبح — رواه البخاري"},
  {m:"اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور.",
@@ -488,8 +507,8 @@ var AFTER_PRAYER=[
  {t:"الحمد لله",n:33,v:"رواه مسلم"},
  {t:"الله أكبر",n:33,v:"رواه مسلم"},
  {t:"لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير. (تمام المائة)",n:1,v:"غُفرت خطاياه وإن كانت مثل زبد البحر — رواه مسلم"},
- {t:"آية الكرسي: «اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ...» [البقرة: 255] كاملة",n:1,v:"من قرأها دبر كل صلاة لم يمنعه من دخول الجنة إلا أن يموت — رواه النسائي"},
- {t:"«قُلْ هُوَ اللَّهُ أَحَدٌ» و«قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ» و«قُلْ أَعُوذُ بِرَبِّ النَّاسِ»",n:1,v:"تُقال ثلاث مرات بعد الفجر والمغرب — رواه أبو داود والترمذي والنسائي"},
+ {t:"آية الكرسي كاملة: «اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۖ وَهُوَ الْعَلِيُّ الْعَظِيمُ» [البقرة: 255]",n:1,v:"من قرأها دبر كل صلاة لم يمنعه من دخول الجنة إلا أن يموت — رواه النسائي"},
+ {t:"المعوذات: «قُلْ هُوَ اللَّهُ أَحَدٌ...» [الإخلاص]، «قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ...» [الفلق]، «قُلْ أَعُوذُ بِرَبِّ النَّاسِ...» [الناس] — تُقرأ كاملة كما في قسم أذكار الصباح والمساء",n:1,v:"تُقال ثلاث مرات بعد الفجر والمغرب — رواه أبو داود والترمذي والنسائي"},
  {t:"اللهم أعني على ذكرك وشكرك وحسن عبادتك.",n:1,v:"رواه أبو داود والنسائي"},
  {t:"اللهم لا مانع لما أعطيت، ولا معطي لما منعت، ولا ينفع ذا الجد منك الجد.",n:1,v:"متفق عليه"}
 ];
@@ -704,6 +723,197 @@ win.querySelector("#botForm").addEventListener("submit",function(e){
   input.value="";ask(q);
 });
 window.__sanaBot={answer:botAnswer,topics:KB.length};
+})();
+</script>
+
+<script>
+(function(){
+"use strict";
+/* ============================================================
+   جدول الترتيب — Firebase (Auth + Firestore)
+   الصق إعدادات مشروع Firebase هنا مكان null، مثال:
+   const FIREBASE_CONFIG = {
+     apiKey: "...", authDomain: "...firebaseapp.com",
+     projectId: "...", storageBucket: "...",
+     messagingSenderId: "...", appId: "..."
+   };
+   Paste your Firebase web config object here instead of null.
+   ============================================================ */
+const FIREBASE_CONFIG = null;
+
+var body=document.getElementById("lbBody");
+if(!body)return;
+if(!FIREBASE_CONFIG){
+  body.innerHTML='<p class="lb-note">🏆 جدول الترتيب هيتفعّل قريبًا إن شاء الله.<br>هتقدر تعمل حساب باسم مستعار وتنافس صحابك في النقط، واسمك المستعار بس هو اللي هيظهر للناس.</p>';
+  return;
+}
+
+/* ---------- Points (same rules as the site: full 5 prayers=10, 100 dhikr=10) ---------- */
+function loadJSON(k){try{return JSON.parse(localStorage.getItem(k)||"{}")}catch(e){return{}}}
+function dateKey(d){return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function parseKey(k){var a=k.split("-");return new Date(+a[0],+a[1]-1,+a[2])}
+function pointsFor(k,store,dhikr){
+  var e=store[k],full=!!(e&&e.p&&e.p.length===5&&e.p.every(function(x){return x}));
+  return (full?10:0)+(((dhikr[k]||0)>=100)?10:0);
+}
+function computePoints(now){
+  now=now||new Date();
+  var store=loadJSON("sana2027"),dhikr=loadJSON("sana2027_dhikr");
+  var keys={},k;
+  Object.keys(store).forEach(function(x){keys[x]=1});
+  Object.keys(dhikr).forEach(function(x){keys[x]=1});
+  var today=dateKey(now);
+  /* week = last 7 days including today */
+  var weekKeys={},d=new Date(now);
+  for(var i=0;i<7;i++){weekKeys[dateKey(d)]=1;d.setDate(d.getDate()-1)}
+  var monthPrefix=now.getFullYear()+"-"+(now.getMonth()+1)+"-";
+  var out={pointsToday:0,pointsWeek:0,pointsMonth:0,pointsTotal:0,
+           dayKey:today,monthKey:now.getFullYear()+"-"+(now.getMonth()+1),
+           weekStartKey:dateKey(new Date(now.getFullYear(),now.getMonth(),now.getDate()-6))};
+  Object.keys(keys).forEach(function(key){
+    var pts=pointsFor(key,store,dhikr);
+    out.pointsTotal+=pts;
+    if(key===today)out.pointsToday+=pts;
+    if(weekKeys[key])out.pointsWeek+=pts;
+    if(key.indexOf(monthPrefix)===0)out.pointsMonth+=pts;
+  });
+  return out;
+}
+window.__sanaLeaderboard={computePoints:computePoints,pointsFor:pointsFor};
+
+/* ---------- UI ---------- */
+body.innerHTML=
+ '<div class="tabs" id="lbTabs">'+
+ '<button data-period="pointsToday" class="on">اليوم</button>'+
+ '<button data-period="pointsWeek">الأسبوع</button>'+
+ '<button data-period="pointsMonth">الشهر</button>'+
+ '<button data-period="pointsTotal">الإجمالي</button></div>'+
+ '<div id="lbUser"></div>'+
+ '<div class="lb-form" id="lbAuth">'+
+ '<input id="lbName" type="text" maxlength="30" placeholder="الاسم المستعار (اللي هيظهر للناس)" autocomplete="nickname">'+
+ '<input id="lbEmail" type="email" placeholder="الإيميل" autocomplete="email" dir="ltr">'+
+ '<input id="lbPass" type="password" placeholder="كلمة السر (6 حروف على الأقل)" autocomplete="current-password" dir="ltr">'+
+ '<div class="lb-actions"><button id="lbSignup" class="lb-primary">إنشاء حساب</button>'+
+ '<button id="lbLogin">تسجيل دخول</button></div>'+
+ '<div class="lb-actions"><button id="lbReset">نسيت كلمة السر</button></div></div>'+
+ '<div id="lbMsg"></div><div id="lbTable"><p class="lb-note">سجّل دخولك عشان تشوف الترتيب وتنافس 🏆</p></div>';
+
+var period="pointsToday",currentUser=null,displayName="",fb=null,syncTimer=null,lastSig="";
+function msg(t){document.getElementById("lbMsg").textContent=t||""}
+function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function errText(e){
+  var c=(e&&e.code)||"";
+  if(c.indexOf("email-already-in-use")>-1)return "الإيميل ده مسجل قبل كده، سجّل دخولك.";
+  if(c.indexOf("invalid-email")>-1)return "اكتب إيميل صحيح.";
+  if(c.indexOf("weak-password")>-1)return "كلمة السر قصيرة، خليها 6 حروف على الأقل.";
+  if(c.indexOf("wrong-password")>-1||c.indexOf("invalid-credential")>-1)return "الإيميل أو كلمة السر غلط.";
+  if(c.indexOf("user-not-found")>-1)return "مفيش حساب بالإيميل ده، اعمل حساب جديد.";
+  if(c.indexOf("too-many-requests")>-1)return "محاولات كتير، استنى شوية وجرّب تاني.";
+  if(c.indexOf("network")>-1)return "في مشكلة في النت، جرّب تاني.";
+  return "حصلت مشكلة، جرّب تاني.";
+}
+
+/* ---------- Firebase (loaded only when config exists) ---------- */
+var SDK="https://www.gstatic.com/firebasejs/10.12.2/";
+Promise.all([
+  import(SDK+"firebase-app.js"),
+  import(SDK+"firebase-auth.js"),
+  import(SDK+"firebase-firestore.js")
+]).then(function(mods){
+  var appMod=mods[0],authMod=mods[1],fsMod=mods[2];
+  var app=appMod.initializeApp(FIREBASE_CONFIG);
+  fb={auth:authMod.getAuth(app),db:fsMod.getFirestore(app),authMod:authMod,fsMod:fsMod};
+  wire();
+  authMod.onAuthStateChanged(fb.auth,function(user){
+    currentUser=user;
+    if(user){
+      displayName=user.displayName||localStorage.getItem("sana2027_lb_name")||"مستخدم";
+      document.getElementById("lbAuth").style.display="none";
+      document.getElementById("lbUser").innerHTML='<div class="lb-user">أهلًا يا '+esc(displayName)+' 👋</div>'+
+        '<div class="lb-actions"><button id="lbLogout">تسجيل خروج</button></div>';
+      document.getElementById("lbLogout").onclick=function(){authMod.signOut(fb.auth)};
+      syncNow();loadTable();
+    }else{
+      document.getElementById("lbAuth").style.display="";
+      document.getElementById("lbUser").innerHTML="";
+      document.getElementById("lbTable").innerHTML='<p class="lb-note">سجّل دخولك عشان تشوف الترتيب وتنافس 🏆</p>';
+    }
+  });
+}).catch(function(){msg("مش قادر أوصل لخدمة الترتيب دلوقتي، باقي الموقع شغال عادي.")});
+
+function wire(){
+  var A=fb.authMod;
+  document.getElementById("lbSignup").onclick=function(){
+    var name=document.getElementById("lbName").value.trim();
+    var email=document.getElementById("lbEmail").value.trim();
+    var pass=document.getElementById("lbPass").value;
+    if(name.length<2)return msg("اكتب اسم مستعار من حرفين على الأقل.");
+    if(!email||pass.length<6)return msg("اكتب الإيميل وكلمة سر 6 حروف على الأقل.");
+    msg("جاري إنشاء الحساب…");
+    A.createUserWithEmailAndPassword(fb.auth,email,pass).then(function(cred){
+      localStorage.setItem("sana2027_lb_name",name);
+      return A.updateProfile(cred.user,{displayName:name}).then(function(){displayName=name;syncNow();loadTable();msg("اتعمل حسابك يا "+name+" 🎉")});
+    }).catch(function(e){msg(errText(e))});
+  };
+  document.getElementById("lbLogin").onclick=function(){
+    var email=document.getElementById("lbEmail").value.trim();
+    var pass=document.getElementById("lbPass").value;
+    if(!email||!pass)return msg("اكتب الإيميل وكلمة السر.");
+    msg("جاري تسجيل الدخول…");
+    A.signInWithEmailAndPassword(fb.auth,email,pass).then(function(){msg("")}).catch(function(e){msg(errText(e))});
+  };
+  document.getElementById("lbReset").onclick=function(){
+    var email=document.getElementById("lbEmail").value.trim();
+    if(!email)return msg("اكتب إيميلك الأول وبعدين اضغط نسيت كلمة السر.");
+    A.sendPasswordResetEmail(fb.auth,email).then(function(){msg("بعتنا لينك إعادة تعيين كلمة السر على إيميلك 📩")}).catch(function(e){msg(errText(e))});
+  };
+  document.querySelectorAll("#lbTabs button").forEach(function(b){
+    b.onclick=function(){
+      period=b.dataset.period;
+      document.querySelectorAll("#lbTabs button").forEach(function(x){x.classList.toggle("on",x===b)});
+      loadTable();
+    };
+  });
+}
+
+/* ---------- Sync my points ---------- */
+function syncNow(){
+  if(!fb||!currentUser)return;
+  var pts=computePoints();
+  var data={displayName:displayName||"مستخدم",
+    pointsToday:pts.pointsToday,pointsWeek:pts.pointsWeek,
+    pointsMonth:pts.pointsMonth,pointsTotal:pts.pointsTotal,
+    dayKey:pts.dayKey,weekStartKey:pts.weekStartKey,monthKey:pts.monthKey,
+    updatedAt:fb.fsMod.serverTimestamp()};
+  fb.fsMod.setDoc(fb.fsMod.doc(fb.db,"users",currentUser.uid),data,{merge:true})
+    .catch(function(){/* offline: will retry on next change */});
+}
+function scheduleSync(){
+  clearTimeout(syncTimer);
+  syncTimer=setTimeout(function(){syncNow();loadTable()},1500);
+}
+setInterval(function(){
+  var sig=(localStorage.getItem("sana2027")||"")+"|"+(localStorage.getItem("sana2027_dhikr")||"");
+  if(sig!==lastSig){lastSig=sig;if(currentUser)scheduleSync()}
+},2000);
+
+/* ---------- Leaderboard table (top 50) ---------- */
+function loadTable(){
+  if(!fb||!currentUser)return;
+  var F=fb.fsMod;
+  var q=F.query(F.collection(fb.db,"users"),F.orderBy(period,"desc"),F.limit(50));
+  F.getDocs(q).then(function(snap){
+    var rows=[],rank=0;
+    snap.forEach(function(docSnap){
+      var d=docSnap.data();rank++;
+      var medal=rank===1?"🥇":rank===2?"🥈":rank===3?"🥉":rank;
+      rows.push('<tr'+(docSnap.id===currentUser.uid?' class="me"':'')+'><td>'+medal+'</td><td>'+esc(d.displayName||"مستخدم")+(docSnap.id===currentUser.uid?" (انت)":"")+'</td><td>'+(d[period]||0)+' ⭐</td></tr>');
+    });
+    document.getElementById("lbTable").innerHTML=rows.length?
+      '<table class="lb-table"><thead><tr><th>المركز</th><th>الاسم المستعار</th><th>النقط</th></tr></thead><tbody>'+rows.join("")+"</tbody></table>":
+      '<p class="lb-note">لسه مفيش حد في الترتيب، كن أول واحد 🏆</p>';
+  }).catch(function(){msg("مش قادر أجيب الترتيب دلوقتي، جرّب تحدّث الصفحة.")});
+}
 })();
 </script>
 </body></html>
