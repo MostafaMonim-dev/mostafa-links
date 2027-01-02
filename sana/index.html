@@ -113,9 +113,75 @@ small{color:#9fc3e8}
 .lb-table tr.me{background:#2a2103;color:#ffd76e;font-weight:bold}
 .lb-user{text-align:center;color:#2ecc71;font-weight:bold;margin:8px 0}
 #adhanBtn.on{background:#2ecc71;color:#04240f;border-color:#2ecc71;font-weight:bold}
+
+/* ===== Icon bar / Quran / Announcements ===== */
+#iconBar{display:flex;gap:10px;justify-content:center;margin-top:10px}
+#iconBar button{position:relative;flex:1;max-width:220px;padding:12px;font-size:17px;font-weight:bold;background:#123a1f;border:2px solid #2ecc71;border-radius:14px;color:#eafff1}
+#iconBar button .ic{display:block;font-size:30px;line-height:1.2}
+#annBadge{position:absolute;top:-8px;inset-inline-start:-8px;background:#e74c3c;color:#fff;border-radius:99px;min-width:26px;height:26px;line-height:26px;font-size:14px;padding:0 6px;display:none}
+#quran,#announce{display:none}
+#quran.open,#announce.open{display:block}
+#qSearch{width:100%;box-sizing:border-box;padding:12px;font-size:17px;margin-bottom:10px}
+.surah-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.surah-btn{text-align:right;line-height:1.7;padding:10px 12px}
+.surah-btn b{color:#ffd76e;font-size:17px}
+.surah-btn small{display:block}
+#qReader{display:none}
+#qReader.open{display:block}
+#qTitle{text-align:center;color:#ffd76e;font-size:24px;margin:6px 0}
+#qBasmala{text-align:center;font-size:24px;color:#9fe8bb;margin:10px 0;line-height:2}
+#qText{line-height:2.4;text-align:justify;background:#071a2e;border:1px solid #1d4a7a;border-radius:14px;padding:18px}
+#qText .anum{color:#c9a227;font-weight:bold;white-space:nowrap}
+.q-tools{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin:10px 0}
+.ann-item{background:#071a2e;border:1px solid #1d4a7a;border-radius:12px;padding:12px;margin-top:10px;line-height:1.9}
+.ann-item.unread{border-color:#c9a227}
+.ann-item b{color:#ffd76e}
+.ann-item .when{color:#9fc3e8;font-size:13px}
+.ann-item .new{background:#e74c3c;color:#fff;border-radius:99px;padding:1px 9px;font-size:12px;font-weight:bold}
+
+/* ===== Admin panel ===== */
+#adminPanel{display:none;border-color:#e74c3c}
+#adminPanel.open{display:block}
+#adminPanel h2{color:#ff9d94}
+.adm-form{display:grid;gap:8px;max-width:520px;margin:10px auto}
+.adm-form input,.adm-form textarea{width:100%;box-sizing:border-box;padding:11px;border-radius:10px;border:1px solid #1d4a7a;background:#071a2e;color:#fff;font-size:16px;font-family:inherit}
+#admMsg{text-align:center;color:#ffd76e;min-height:24px;line-height:1.8}
+.adm-del{background:#5a1414;border-color:#e74c3c;color:#ffd7d4;padding:5px 10px;font-size:13px}
+.adm-scroll{overflow-x:auto}
 </style></head><body>
 <header><h1>🕌 سنة مصطفي 2027 — صلاة وعادة وحديث</h1>
-<div class="nav"><button id="prev">◀ الشهر اللي فات</button><select id="monthSel"></select><button id="next">الشهر اللي جاي ▶</button><button id="todayBtn">النهاردة</button></div></header>
+<div class="nav"><button id="prev">◀ الشهر اللي فات</button><select id="monthSel"></select><button id="next">الشهر اللي جاي ▶</button><button id="todayBtn">النهاردة</button></div><div id="iconBar"><button id="quranBtn" aria-expanded="false"><span class="ic">📖</span>المصحف</button><button id="annBtn" aria-expanded="false"><span class="ic">🔔</span>الإشعارات<span id="annBadge">0</span></button></div></header>
+
+<section class="panel" id="quran"><h2>📖 المصحف</h2>
+<div id="qListWrap">
+<button id="qContinue" class="lb-primary" style="display:none;width:100%;margin-bottom:10px;padding:12px"></button>
+<input id="qSearch" type="search" placeholder="🔎 دوّر على سورة بالاسم أو الرقم...">
+<div class="surah-list" id="qList"></div>
+</div>
+<div id="qReader">
+<div class="q-tools"><button id="qBack">▶ رجوع للسور</button><span><button id="qFontMinus" aria-label="تصغير الخط">A−</button> <button id="qFontPlus" aria-label="تكبير الخط">A+</button></span></div>
+<div id="qTitle"></div><div id="qMeta" class="lb-note"></div>
+<div id="qBody"><p class="lb-note">جاري تحميل السورة…</p></div>
+<div class="q-tools"><button id="qPrev">▶ السورة اللي قبلها</button><button id="qNext">السورة اللي بعدها ◀</button></div>
+</div>
+</section>
+<section class="panel" id="announce"><h2>🔔 الإشعارات</h2>
+<div id="annList"><p class="lb-note">جاري تحميل الإشعارات…</p></div>
+</section>
+
+<section class="panel" id="adminPanel"><h2>🛠️ لوحة الأدمن — متابعة الكل</h2>
+<p class="lb-note" id="admCount">جاري التحميل…</p>
+<div class="adm-scroll"><table class="lb-table"><thead><tr><th>#</th><th>الاسم المستعار</th><th>اليوم</th><th>الأسبوع</th><th>الشهر</th><th>الإجمالي</th><th>آخر تحديث</th><th></th></tr></thead><tbody id="admUsers"></tbody></table></div>
+<h2 style="margin-top:18px">📢 نشر إعلان للمستخدمين</h2>
+<div class="adm-form">
+<input id="admAnnTitle" type="text" maxlength="120" placeholder="عنوان الإعلان">
+<textarea id="admAnnBody" rows="3" maxlength="1000" placeholder="نص الإعلان اللي هيوصل للمستخدمين..."></textarea>
+<button id="admAnnSend" class="lb-primary">نشر الإعلان 🔔</button>
+</div>
+<div id="admMsg"></div>
+<h2 style="margin-top:18px">الإعلانات المنشورة</h2>
+<div id="admAnnList"><p class="lb-note">جاري التحميل…</p></div>
+</section>
 <section id="summary"></section><div id="motivation"></div><section class="panel" id="points"><h2>🏆 نقطي ومسابقاتي</h2>
 <div class="points-grid">
 <div class="pcard"><b id="ptsToday">0</b><span>نقط النهاردة</span></div>
@@ -921,6 +987,266 @@ function loadTable(){
       '<p class="lb-note">لسه مفيش حد في الترتيب، كن أول واحد 🏆</p>';
   }).catch(function(){msg("مش قادر أجيب الترتيب دلوقتي، جرّب تحدّث الصفحة.")});
 }
+})();
+</script>
+
+<script>
+(function(){
+"use strict";
+/* ===== Icon bar toggles ===== */
+function togglePanel(id,btnId){
+  var p=document.getElementById(id),b=document.getElementById(btnId);
+  var open=p.classList.toggle("open");
+  b.setAttribute("aria-expanded",open?"true":"false");
+  if(open)p.scrollIntoView({behavior:"smooth",block:"start"});
+  return open;
+}
+document.getElementById("quranBtn").addEventListener("click",function(){togglePanel("quran","quranBtn")});
+document.getElementById("annBtn").addEventListener("click",function(){
+  if(togglePanel("announce","annBtn"))markAnnRead();
+});
+
+/* ===== Quran ===== */
+var SURAHS=[[1, "الفاتحة", 7, "مكية"], [2, "البقرة", 286, "مدنية"], [3, "آل عمران", 200, "مدنية"], [4, "النساء", 176, "مدنية"], [5, "المائـدة", 120, "مدنية"], [6, "الأنعام", 165, "مكية"], [7, "الأعراف", 206, "مكية"], [8, "الأنفال", 75, "مدنية"], [9, "التوبة", 129, "مدنية"], [10, "يونس", 109, "مكية"], [11, "هود", 123, "مكية"], [12, "يوسف", 111, "مكية"], [13, "الرعد", 43, "مدنية"], [14, "إبراهيم", 52, "مكية"], [15, "الحجر", 99, "مكية"], [16, "النحل", 128, "مكية"], [17, "الإسراء", 111, "مكية"], [18, "الكهف", 110, "مكية"], [19, "مريم", 98, "مكية"], [20, "طه", 135, "مكية"], [21, "الأنبياء", 112, "مكية"], [22, "الحج", 78, "مدنية"], [23, "المؤمنون", 118, "مكية"], [24, "النور", 64, "مدنية"], [25, "الفرقان", 77, "مكية"], [26, "الشعراء", 227, "مكية"], [27, "النمل", 93, "مكية"], [28, "القصص", 88, "مكية"], [29, "العنكبوت", 69, "مكية"], [30, "الروم", 60, "مكية"], [31, "لقمان", 34, "مكية"], [32, "السجدة", 30, "مكية"], [33, "الأحزاب", 73, "مدنية"], [34, "سبإ", 54, "مكية"], [35, "فاطر", 45, "مكية"], [36, "يسٓ", 83, "مكية"], [37, "الصافات", 182, "مكية"], [38, "صٓ", 88, "مكية"], [39, "الزمر", 75, "مكية"], [40, "غافر", 85, "مكية"], [41, "فصلت", 54, "مكية"], [42, "الشورى", 53, "مكية"], [43, "الزخرف", 89, "مكية"], [44, "الدخان", 59, "مكية"], [45, "الجاثية", 37, "مكية"], [46, "الأحقاف", 35, "مكية"], [47, "محمد", 38, "مدنية"], [48, "الفتح", 29, "مدنية"], [49, "الحجرات", 18, "مدنية"], [50, "قٓ", 45, "مكية"], [51, "الذاريات", 60, "مكية"], [52, "الطور", 49, "مكية"], [53, "النجم", 62, "مكية"], [54, "القمر", 55, "مكية"], [55, "الرحمن", 78, "مدنية"], [56, "الواقعة", 96, "مكية"], [57, "الحديد", 29, "مدنية"], [58, "المجادلة", 22, "مدنية"], [59, "الحشر", 24, "مدنية"], [60, "الممتحنة", 13, "مدنية"], [61, "الصف", 14, "مدنية"], [62, "الجمعة", 11, "مدنية"], [63, "المنافقون", 11, "مدنية"], [64, "التغابن", 18, "مدنية"], [65, "الطلاق", 12, "مدنية"], [66, "التحريم", 12, "مدنية"], [67, "الملك", 30, "مكية"], [68, "القلم", 52, "مكية"], [69, "الحاقة", 52, "مكية"], [70, "المعارج", 44, "مكية"], [71, "نوح", 28, "مكية"], [72, "الجن", 28, "مكية"], [73, "المزمل", 20, "مكية"], [74, "المدثر", 56, "مكية"], [75, "القيامة", 40, "مكية"], [76, "الإنسان", 31, "مدنية"], [77, "المرسلات", 50, "مكية"], [78, "النبإ", 40, "مكية"], [79, "النازعات", 46, "مكية"], [80, "عبس", 42, "مكية"], [81, "التكوير", 29, "مكية"], [82, "الانفطار", 19, "مكية"], [83, "المطففين", 36, "مكية"], [84, "الانشقاق", 25, "مكية"], [85, "البروج", 22, "مكية"], [86, "الطارق", 17, "مكية"], [87, "الأعلى", 19, "مكية"], [88, "الغاشية", 26, "مكية"], [89, "الفجر", 30, "مكية"], [90, "البلد", 20, "مكية"], [91, "الشمس", 15, "مكية"], [92, "الليل", 21, "مكية"], [93, "الضحى", 11, "مكية"], [94, "الشرح", 8, "مكية"], [95, "التين", 8, "مكية"], [96, "العلق", 19, "مكية"], [97, "القدر", 5, "مكية"], [98, "البينة", 8, "مدنية"], [99, "الزلزلة", 8, "مدنية"], [100, "العاديات", 11, "مكية"], [101, "القارعة", 11, "مكية"], [102, "التكاثر", 8, "مكية"], [103, "العصر", 3, "مكية"], [104, "الهمزة", 9, "مكية"], [105, "الفيل", 5, "مكية"], [106, "قريش", 4, "مكية"], [107, "الماعون", 7, "مكية"], [108, "الكوثر", 3, "مكية"], [109, "الكافرون", 6, "مكية"], [110, "النصر", 3, "مدنية"], [111, "المسد", 5, "مكية"], [112, "الإخلاص", 4, "مكية"], [113, "الفلق", 5, "مكية"], [114, "الناس", 6, "مكية"]];
+var qList=document.getElementById("qList"),qSearch=document.getElementById("qSearch"),
+    qListWrap=document.getElementById("qListWrap"),qReader=document.getElementById("qReader"),
+    qBody=document.getElementById("qBody"),qTitle=document.getElementById("qTitle"),qMeta=document.getElementById("qMeta"),
+    qContinue=document.getElementById("qContinue");
+var curSurah=0;
+var qFont=parseInt(localStorage.getItem("sana2027_quran_font")||"24",10)||24;
+function normAr(t){return String(t||"").replace(/[\u064b-\u0652\u0670\u06d6-\u06ed]/g,"").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").trim()}
+function escQ(s){return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function arNum(n){return String(n).replace(/\d/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]})}
+function renderSurahList(filter){
+  var f=normAr(filter),html="";
+  SURAHS.forEach(function(su){
+    if(f && normAr(su[1]).indexOf(f)===-1 && String(su[0])!==f)return;
+    html+='<button class="surah-btn" data-surah="'+su[0]+'"><b>'+su[0]+'. سورة '+escQ(su[1])+'</b><small>'+su[3]+' • '+su[2]+' آية</small></button>';
+  });
+  qList.innerHTML=html||'<p class="lb-note">مفيش سورة بالاسم ده.</p>';
+  Array.prototype.forEach.call(qList.querySelectorAll("[data-surah]"),function(b){
+    b.addEventListener("click",function(){openSurah(+b.getAttribute("data-surah"))});
+  });
+}
+qSearch.addEventListener("input",function(){renderSurahList(qSearch.value)});
+function updateContinue(){
+  var last=parseInt(localStorage.getItem("sana2027_quran_last")||"0",10);
+  if(last>=1&&last<=114){
+    qContinue.style.display="block";
+    qContinue.textContent="📖 كمّل من حيث وقفت: سورة "+SURAHS[last-1][1];
+    qContinue.onclick=function(){openSurah(last)};
+  }else qContinue.style.display="none";
+}
+function showSurahText(n,ayahs){
+  var su=SURAHS[n-1];
+  qTitle.textContent="سورة "+su[1];
+  qMeta.textContent=su[3]+" • "+su[2]+" آية";
+  var html='<div id="qText" style="font-size:'+qFont+'px">';
+  ayahs.forEach(function(a){
+    html+=escQ(a.t)+' <span class="anum">﴿'+arNum(a.n)+'﴾</span> ';
+  });
+  html+="</div>";
+  qBody.innerHTML=html;
+  document.getElementById("qPrev").style.visibility=n>1?"visible":"hidden";
+  document.getElementById("qNext").style.visibility=n<114?"visible":"hidden";
+}
+function openSurah(n){
+  if(n<1||n>114)return;
+  curSurah=n;
+  localStorage.setItem("sana2027_quran_last",String(n));
+  updateContinue();
+  qListWrap.style.display="none";qReader.classList.add("open");
+  var su=SURAHS[n-1];
+  qTitle.textContent="سورة "+su[1];qMeta.textContent=su[3]+" • "+su[2]+" آية";
+  var cached=null;
+  try{cached=JSON.parse(localStorage.getItem("sana2027_quran_"+n)||"null")}catch(e){}
+  if(cached&&cached.length){showSurahText(n,cached);return}
+  qBody.innerHTML='<p class="lb-note">جاري تحميل سورة '+escQ(su[1])+'…</p>';
+  fetch("https://api.alquran.cloud/v1/surah/"+n+"/quran-uthmani")
+    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+    .then(function(j){
+      var ayahs=(j&&j.data&&j.data.ayahs||[]).map(function(a){return{t:a.text,n:a.numberInSurah}});
+      if(!ayahs.length)throw new Error("empty");
+      try{var str=JSON.stringify(ayahs);if(str.length<400000)localStorage.setItem("sana2027_quran_"+n,str)}catch(e){}
+      if(curSurah===n)showSurahText(n,ayahs);
+    })
+    .catch(function(){
+      if(curSurah!==n)return;
+      qBody.innerHTML='<p class="lb-note">معلش، معرفناش نحمّل السورة دلوقتي. اتأكد من النت وجرّب تاني.</p><div style="text-align:center"><button id="qRetry">🔄 إعادة المحاولة</button></div>';
+      document.getElementById("qRetry").addEventListener("click",function(){openSurah(n)});
+    });
+}
+document.getElementById("qBack").addEventListener("click",function(){
+  qReader.classList.remove("open");qListWrap.style.display="block";
+  document.getElementById("quran").scrollIntoView({behavior:"smooth",block:"start"});
+});
+document.getElementById("qPrev").addEventListener("click",function(){openSurah(curSurah-1)});
+document.getElementById("qNext").addEventListener("click",function(){openSurah(curSurah+1)});
+function setFont(d){
+  qFont=Math.min(40,Math.max(16,qFont+d));
+  localStorage.setItem("sana2027_quran_font",String(qFont));
+  var t=document.getElementById("qText");if(t)t.style.fontSize=qFont+"px";
+}
+document.getElementById("qFontPlus").addEventListener("click",function(){setFont(2)});
+document.getElementById("qFontMinus").addEventListener("click",function(){setFont(-2)});
+renderSurahList("");updateContinue();
+window.__sanaQuran={surahs:SURAHS.length,openSurah:openSurah};
+
+/* ===== Announcements (Firestore: announcements) ===== */
+const ANN_CONFIG = {
+     apiKey: "...", authDomain: "...firebaseapp.com",
+     projectId: "...", storageBucket: "...",
+     messagingSenderId: "...", appId: "..."
+   };
+var annList=document.getElementById("annList"),annBadge=document.getElementById("annBadge");
+var annItems=[],annFirstLoad=true;
+function readIds(){try{return JSON.parse(localStorage.getItem("sana2027_ann_read")||"[]")}catch(e){return[]}}
+function unreadCount(){var r=readIds();return annItems.filter(function(a){return r.indexOf(a.id)===-1}).length}
+function updateBadge(){
+  var c=unreadCount();
+  annBadge.textContent=c>99?"99+":String(c);
+  annBadge.style.display=c>0?"block":"none";
+}
+function markAnnRead(){
+  try{localStorage.setItem("sana2027_ann_read",JSON.stringify(annItems.map(function(a){return a.id})))}catch(e){}
+  updateBadge();renderAnn();
+}
+function fmtWhen(ts){
+  if(!ts)return"";
+  var d=new Date(ts);if(isNaN(d))return"";
+  return d.toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric"})+" — "+d.toLocaleTimeString("ar-EG",{hour:"numeric",minute:"2-digit"});
+}
+function renderAnn(){
+  if(!annItems.length){annList.innerHTML='<p class="lb-note">مفيش إشعارات جديدة 🔔</p>';return}
+  var r=readIds();
+  annList.innerHTML=annItems.map(function(a){
+    var unread=r.indexOf(a.id)===-1;
+    return '<div class="ann-item'+(unread?" unread":"")+'">'+(unread?'<span class="new">جديد</span> ':"")+
+      "<b>"+escQ(a.title)+"</b>"+(a.when?'<div class="when">'+escQ(fmtWhen(a.when))+"</div>":"")+
+      "<div>"+escQ(a.body)+"</div></div>";
+  }).join("");
+}
+function annEmpty(){annItems=[];renderAnn();updateBadge()}
+var SDK="https://www.gstatic.com/firebasejs/10.12.2/";
+Promise.all([import(SDK+"firebase-app.js"),import(SDK+"firebase-firestore.js")])
+.then(function(mods){
+  var appMod=mods[0],fsMod=mods[1],app;
+  try{app=appMod.getApp()}catch(e){app=appMod.initializeApp(ANN_CONFIG)}
+  var db=fsMod.getFirestore(app);
+  var q=fsMod.query(fsMod.collection(db,"announcements"),fsMod.orderBy("createdAt","desc"),fsMod.limit(30));
+  fsMod.onSnapshot(q,function(snap){
+    var prevIds=annItems.map(function(a){return a.id});
+    annItems=snap.docs.map(function(doc){
+      var d=doc.data()||{},when=0;
+      if(d.createdAt&&typeof d.createdAt.toMillis==="function")when=d.createdAt.toMillis();
+      else if(typeof d.createdAt==="number")when=d.createdAt;
+      else if(d.createdAt)when=Date.parse(d.createdAt)||0;
+      return{id:doc.id,title:d.title||"إشعار",body:d.body||"",when:when};
+    });
+    renderAnn();updateBadge();
+    if(!annFirstLoad&&window.Notification&&Notification.permission==="granted"){
+      annItems.forEach(function(a){
+        if(prevIds.indexOf(a.id)===-1){
+          try{new Notification("🔔 "+a.title,{body:a.body})}catch(e){}
+        }
+      });
+    }
+    annFirstLoad=false;
+  },function(){annEmpty()});
+})
+.catch(function(){annEmpty()});
+window.__sanaAnn={items:function(){return annItems},unread:unreadCount};
+})();
+</script>
+
+<script>
+(function(){
+"use strict";
+/* ===== Admin panel — visible only to the admin account ===== */
+const ADMIN_EMAIL = "mostafahamza9517532000@gmail.com";
+const ADMIN_CONFIG = {
+     apiKey: "...", authDomain: "...firebaseapp.com",
+     projectId: "...", storageBucket: "...",
+     messagingSenderId: "...", appId: "..."
+   };
+var panel=document.getElementById("adminPanel");
+if(!panel)return;
+function escA(s){return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function admMsg(t){document.getElementById("admMsg").textContent=t||""}
+function fmtWhenA(ts){
+  if(!ts)return"—";var d=new Date(ts);if(isNaN(d))return"—";
+  return d.toLocaleDateString("ar-EG",{day:"numeric",month:"short"})+" "+d.toLocaleTimeString("ar-EG",{hour:"numeric",minute:"2-digit"});
+}
+var SDK="https://www.gstatic.com/firebasejs/10.12.2/";
+Promise.all([import(SDK+"firebase-app.js"),import(SDK+"firebase-auth.js"),import(SDK+"firebase-firestore.js")])
+.then(function(mods){
+  var appMod=mods[0],authMod=mods[1],fsMod=mods[2],app;
+  try{app=appMod.getApp()}catch(e){app=appMod.initializeApp(ADMIN_CONFIG)}
+  var auth=authMod.getAuth(app),db=fsMod.getFirestore(app);
+  var unsubs=[];
+  authMod.onAuthStateChanged(auth,function(user){
+    unsubs.forEach(function(u){try{u()}catch(e){}});unsubs=[];
+    if(!user||(user.email||"").toLowerCase()!==ADMIN_EMAIL.toLowerCase()){
+      panel.classList.remove("open");return;
+    }
+    panel.classList.add("open");
+    /* all users, live */
+    unsubs.push(fsMod.onSnapshot(fsMod.collection(db,"users"),function(snap){
+      var users=snap.docs.map(function(doc){var d=doc.data()||{};d._id=doc.id;return d});
+      users.sort(function(a,b){return (b.pointsTotal||0)-(a.pointsTotal||0)});
+      document.getElementById("admCount").textContent="عدد المسجلين: "+users.length+" مستخدم 👥";
+      document.getElementById("admUsers").innerHTML=users.length?users.map(function(u,i){
+        var when=0;
+        if(u.updatedAt&&typeof u.updatedAt.toMillis==="function")when=u.updatedAt.toMillis();
+        else if(typeof u.updatedAt==="number")when=u.updatedAt;
+        return "<tr><td>"+(i+1)+"</td><td>"+escA(u.displayName||"مستخدم")+"</td><td>"+(u.pointsToday||0)+"</td><td>"+(u.pointsWeek||0)+"</td><td>"+(u.pointsMonth||0)+"</td><td><b>"+(u.pointsTotal||0)+"</b></td><td>"+escA(fmtWhenA(when))+'</td><td><button class="adm-del" data-del-user="'+escA(u._id)+'">حذف</button></td></tr>';
+      }).join(""):'<tr><td colspan="8">مفيش مسجلين لسه.</td></tr>';
+      Array.prototype.forEach.call(panel.querySelectorAll("[data-del-user]"),function(b){
+        b.addEventListener("click",function(){
+          if(!confirm("متأكد إنك عاوز تحذف المستخدم ده من جدول الترتيب؟"))return;
+          fsMod.deleteDoc(fsMod.doc(db,"users",b.getAttribute("data-del-user")))
+            .then(function(){admMsg("اتحذف المستخدم ✅")})
+            .catch(function(){admMsg("معرفناش نحذف، اتأكد إن قواعد Firestore محدثة.")});
+        });
+      });
+    },function(){document.getElementById("admCount").textContent="معرفناش نقرأ المستخدمين، اتأكد من قواعد Firestore."}));
+    /* announcements management, live */
+    var q=fsMod.query(fsMod.collection(db,"announcements"),fsMod.orderBy("createdAt","desc"),fsMod.limit(30));
+    unsubs.push(fsMod.onSnapshot(q,function(snap){
+      var list=document.getElementById("admAnnList");
+      if(!snap.docs.length){list.innerHTML='<p class="lb-note">مفيش إعلانات منشورة لسه.</p>';return}
+      list.innerHTML=snap.docs.map(function(doc){
+        var d=doc.data()||{},when=0;
+        if(d.createdAt&&typeof d.createdAt.toMillis==="function")when=d.createdAt.toMillis();
+        else if(typeof d.createdAt==="number")when=d.createdAt;
+        return '<div class="ann-item"><b>'+escA(d.title||"إشعار")+'</b><div class="when">'+escA(fmtWhenA(when))+"</div><div>"+escA(d.body||"")+'</div><div style="margin-top:8px"><button class="adm-del" data-del-ann="'+escA(doc.id)+'">حذف الإعلان</button></div></div>';
+      }).join("");
+      Array.prototype.forEach.call(list.querySelectorAll("[data-del-ann]"),function(b){
+        b.addEventListener("click",function(){
+          if(!confirm("متأكد إنك عاوز تحذف الإعلان ده؟"))return;
+          fsMod.deleteDoc(fsMod.doc(db,"announcements",b.getAttribute("data-del-ann")))
+            .then(function(){admMsg("اتحذف الإعلان ✅")})
+            .catch(function(){admMsg("معرفناش نحذف، اتأكد إن قواعد Firestore محدثة.")});
+        });
+      });
+    },function(){document.getElementById("admAnnList").innerHTML='<p class="lb-note">معرفناش نقرأ الإعلانات، اتأكد من قواعد Firestore.</p>'}));
+    /* publish announcement */
+    document.getElementById("admAnnSend").onclick=function(){
+      var title=document.getElementById("admAnnTitle").value.trim();
+      var body=document.getElementById("admAnnBody").value.trim();
+      if(!title||!body){admMsg("اكتب عنوان الإعلان ونصه الأول.");return}
+      admMsg("جاري النشر…");
+      fsMod.addDoc(fsMod.collection(db,"announcements"),{
+        title:title,body:body,createdAt:fsMod.serverTimestamp()
+      }).then(function(){
+        document.getElementById("admAnnTitle").value="";
+        document.getElementById("admAnnBody").value="";
+        admMsg("اتنشر الإعلان ووصل للمستخدمين 🔔✅");
+      }).catch(function(){admMsg("معرفناش ننشر، اتأكد إن قواعد Firestore محدثة وإنك مسجل بإيميل الأدمن.")});
+    };
+  });
+}).catch(function(){panel.classList.remove("open")});
+window.__sanaAdmin={email:ADMIN_EMAIL,visible:function(){return panel.classList.contains("open")}};
 })();
 </script>
 </body></html>
