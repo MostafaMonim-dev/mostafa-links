@@ -888,23 +888,41 @@ function errText(e){
 
 /* ---------- Firebase (loaded only when config exists) ---------- */
 var SDK="https://www.gstatic.com/firebasejs/10.12.2/";
-Promise.all([
-  import(SDK+"firebase-app.js"),
-  import(SDK+"firebase-auth.js"),
-  import(SDK+"firebase-firestore.js")
-]).then(function(mods){
-  var appMod=mods[0],authMod=mods[1],fsMod=mods[2];
-  var app=appMod.initializeApp(FIREBASE_CONFIG);
+var pendingAction=null,fbReady=false,fbFailed=false;
+function renderGreeting(){
+  if(!currentUser)return;
+  document.getElementById("lbUser").innerHTML='<div class="lb-user">أهلًا يا '+esc(displayName||"مستخدم")+' 👋</div>'+
+    '<div class="lb-actions"><button id="lbLogout">تسجيل خروج</button></div>';
+  document.getElementById("lbLogout").onclick=function(){if(fb)fb.authMod.signOut(fb.auth)};
+}
+function loadSDK(attempt){
+  var bust=attempt?("?retry="+attempt):"";
+  return Promise.all([
+    import(SDK+"firebase-app.js"+bust),
+    import(SDK+"firebase-auth.js"+bust),
+    import(SDK+"firebase-firestore.js"+bust)
+  ]).catch(function(err){
+    if(attempt>=3)throw err;
+    return new Promise(function(r){setTimeout(r,800*Math.pow(2,attempt))}).then(function(){return loadSDK(attempt+1)});
+  });
+}
+loadSDK(0).then(function(mods){
+  var appMod=mods[0],authMod=mods[1],fsMod=mods[2],app;
+  try{app=appMod.getApp()}catch(e){app=appMod.initializeApp(FIREBASE_CONFIG)}
   fb={auth:authMod.getAuth(app),db:fsMod.getFirestore(app),authMod:authMod,fsMod:fsMod};
-  wire();
+  fbReady=true;
   authMod.onAuthStateChanged(fb.auth,function(user){
     currentUser=user;
     if(user){
-      displayName=user.displayName||localStorage.getItem("sana2027_lb_name")||"مستخدم";
+      displayName=user.displayName||localStorage.getItem("sana2027_lb_name")||"";
       document.getElementById("lbAuth").style.display="none";
-      document.getElementById("lbUser").innerHTML='<div class="lb-user">أهلًا يا '+esc(displayName)+' 👋</div>'+
-        '<div class="lb-actions"><button id="lbLogout">تسجيل خروج</button></div>';
-      document.getElementById("lbLogout").onclick=function(){authMod.signOut(fb.auth)};
+      renderGreeting();
+      if(!displayName){
+        fsMod.getDoc(fsMod.doc(fb.db,"users",user.uid)).then(function(snap){
+          var d=snap.exists()?snap.data():null;
+          if(d&&d.displayName){displayName=d.displayName;localStorage.setItem("sana2027_lb_name",displayName);renderGreeting();syncNow()}
+        }).catch(function(){});
+      }
       syncNow();loadTable();
     }else{
       document.getElementById("lbAuth").style.display="";
@@ -912,34 +930,22 @@ Promise.all([
       document.getElementById("lbTable").innerHTML='<p class="lb-note">سجّل دخولك عشان تشوف الترتيب وتنافس 🏆</p>';
     }
   });
-}).catch(function(){msg("مش قادر أوصل لخدمة الترتيب دلوقتي، باقي الموقع شغال عادي.")});
-
+  if(pendingAction){var a=pendingAction;pendingAction=null;a()}
+}).catch(function(){
+  fbFailed=true;
+  msg("مش قادر أوصل لخدمة الترتيب دلوقتي، اتأكد من النت وحدّث الصفحة. باقي الموقع شغال عادي.");
+});
+function whenReady(fn){
+  if(fbReady){fn();return}
+  if(fbFailed){msg("خدمة الترتيب مش متاحة دلوقتي، حدّث الصفحة وجرّب تاني.");return}
+  pendingAction=fn;
+  msg("جاري الاتصال… استنى ثواني وهيتنفذ طلبك لوحده ⏳");
+}
+wire();
 function wire(){
-  var A=fb.authMod;
-  document.getElementById("lbSignup").onclick=function(){
-    var name=document.getElementById("lbName").value.trim();
-    var email=document.getElementById("lbEmail").value.trim();
-    var pass=document.getElementById("lbPass").value;
-    if(name.length<2)return msg("اكتب اسم مستعار من حرفين على الأقل.");
-    if(!email||pass.length<6)return msg("اكتب الإيميل وكلمة سر 6 حروف على الأقل.");
-    msg("جاري إنشاء الحساب…");
-    A.createUserWithEmailAndPassword(fb.auth,email,pass).then(function(cred){
-      localStorage.setItem("sana2027_lb_name",name);
-      return A.updateProfile(cred.user,{displayName:name}).then(function(){displayName=name;syncNow();loadTable();msg("اتعمل حسابك يا "+name+" 🎉")});
-    }).catch(function(e){msg(errText(e))});
-  };
-  document.getElementById("lbLogin").onclick=function(){
-    var email=document.getElementById("lbEmail").value.trim();
-    var pass=document.getElementById("lbPass").value;
-    if(!email||!pass)return msg("اكتب الإيميل وكلمة السر.");
-    msg("جاري تسجيل الدخول…");
-    A.signInWithEmailAndPassword(fb.auth,email,pass).then(function(){msg("")}).catch(function(e){msg(errText(e))});
-  };
-  document.getElementById("lbReset").onclick=function(){
-    var email=document.getElementById("lbEmail").value.trim();
-    if(!email)return msg("اكتب إيميلك الأول وبعدين اضغط نسيت كلمة السر.");
-    A.sendPasswordResetEmail(fb.auth,email).then(function(){msg("بعتنا لينك إعادة تعيين كلمة السر على إيميلك 📩")}).catch(function(e){msg(errText(e))});
-  };
+  document.getElementById("lbSignup").onclick=function(){whenReady(doSignup)};
+  document.getElementById("lbLogin").onclick=function(){whenReady(doLogin)};
+  document.getElementById("lbReset").onclick=function(){whenReady(doReset)};
   document.querySelectorAll("#lbTabs button").forEach(function(b){
     b.onclick=function(){
       period=b.dataset.period;
@@ -947,6 +953,35 @@ function wire(){
       loadTable();
     };
   });
+}
+function doSignup(){
+  var A=fb.authMod;
+    var name=document.getElementById("lbName").value.trim();
+    var email=document.getElementById("lbEmail").value.trim();
+    var pass=document.getElementById("lbPass").value;
+    if(name.length<2)return msg("اكتب اسم مستعار من حرفين على الأقل.");
+    if(!email||pass.length<6)return msg("اكتب الإيميل وكلمة سر 6 حروف على الأقل.");
+    msg("جاري إنشاء الحساب…");
+    localStorage.setItem("sana2027_lb_name",name);
+    displayName=name;
+    A.createUserWithEmailAndPassword(fb.auth,email,pass).then(function(cred){
+      currentUser=cred.user;
+      return A.updateProfile(cred.user,{displayName:name}).then(function(){displayName=name;renderGreeting();syncNow();loadTable();msg("اتعمل حسابك يا "+name+" 🎉")});
+    }).catch(function(e){msg(errText(e))});
+}
+function doLogin(){
+  var A=fb.authMod;
+    var email=document.getElementById("lbEmail").value.trim();
+    var pass=document.getElementById("lbPass").value;
+    if(!email||!pass)return msg("اكتب الإيميل وكلمة السر.");
+    msg("جاري تسجيل الدخول…");
+    A.signInWithEmailAndPassword(fb.auth,email,pass).then(function(){msg("")}).catch(function(e){msg(errText(e))});
+}
+function doReset(){
+  var A=fb.authMod;
+    var email=document.getElementById("lbEmail").value.trim();
+    if(!email)return msg("اكتب إيميلك الأول وبعدين اضغط نسيت كلمة السر.");
+    A.sendPasswordResetEmail(fb.auth,email).then(function(){msg("بعتنا لينك إعادة تعيين كلمة السر على إيميلك 📩")}).catch(function(e){msg(errText(e))});
 }
 
 /* ---------- Sync my points ---------- */
@@ -1094,10 +1129,13 @@ window.__sanaQuran={surahs:SURAHS.length,openSurah:openSurah};
 
 /* ===== Announcements (Firestore: announcements) ===== */
 const ANN_CONFIG = {
-     apiKey: "...", authDomain: "...firebaseapp.com",
-     projectId: "...", storageBucket: "...",
-     messagingSenderId: "...", appId: "..."
-   };
+  apiKey: "AIzaSyDxRWE6gXNDWrEgh2voIgYRcw5pidX0t6A",
+  authDomain: "sana-tracker-22df0.firebaseapp.com",
+  projectId: "sana-tracker-22df0",
+  storageBucket: "sana-tracker-22df0.firebasestorage.app",
+  messagingSenderId: "641777963580",
+  appId: "1:641777963580:web:d322a9d8e9082b7dade939"
+};
 var annList=document.getElementById("annList"),annBadge=document.getElementById("annBadge");
 var annItems=[],annFirstLoad=true;
 function readIds(){try{return JSON.parse(localStorage.getItem("sana2027_ann_read")||"[]")}catch(e){return[]}}
@@ -1165,10 +1203,13 @@ window.__sanaAnn={items:function(){return annItems},unread:unreadCount};
 /* ===== Admin panel — visible only to the admin account ===== */
 const ADMIN_EMAIL = "mostafahamza9517532000@gmail.com";
 const ADMIN_CONFIG = {
-     apiKey: "...", authDomain: "...firebaseapp.com",
-     projectId: "...", storageBucket: "...",
-     messagingSenderId: "...", appId: "..."
-   };
+  apiKey: "AIzaSyDxRWE6gXNDWrEgh2voIgYRcw5pidX0t6A",
+  authDomain: "sana-tracker-22df0.firebaseapp.com",
+  projectId: "sana-tracker-22df0",
+  storageBucket: "sana-tracker-22df0.firebasestorage.app",
+  messagingSenderId: "641777963580",
+  appId: "1:641777963580:web:d322a9d8e9082b7dade939"
+};
 var panel=document.getElementById("adminPanel");
 if(!panel)return;
 function escA(s){return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
